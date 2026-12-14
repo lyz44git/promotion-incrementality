@@ -19,6 +19,16 @@
     },
     "share_bought_mens": 0.551,
     "share_bought_womens": 0.55,
+    "share_bought_both": 0.101,
+    "history_segment_shares": {
+      "1) $0 - $100": 0.359,
+      "2) $100 - $200": 0.223,
+      "3) $200 - $350": 0.192,
+      "4) $350 - $500": 0.1,
+      "5) $500 - $750": 0.077,
+      "6) $750 - $1,000": 0.029,
+      "7) $1,000 +": 0.02
+    },
     "share_new_customer": 0.502,
     "zip_code_shares": {
       "Surburban": 0.45,
@@ -76,6 +86,32 @@
         "max": 162
       }
     },
+    "coupon_codes_per_campaign_by_type": {
+      "Type A": {
+        "min": 181,
+        "max": 209
+      },
+      "Type B": {
+        "min": 8,
+        "max": 33
+      },
+      "Type C": {
+        "min": 1,
+        "max": 34
+      }
+    },
+    "campaigns_starting_2016": [
+      24,
+      25,
+      26
+    ],
+    "campaigns_ending_2018": [
+      15,
+      20,
+      21,
+      22,
+      23
+    ],
     "receipts_by_type": {
       "Type A": 3647,
       "Type B": 2368,

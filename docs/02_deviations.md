@@ -6,6 +6,8 @@ unchanged, not when the analysis was run. This file lists every difference betwe
 
 - **Version 1**: 2026-12-13, first release.
 - **Version 2**: 2026-12-14, after an external review of version 1.
+- **Version 2.1**: 2026-12-14, a text revision (below).
+- **Version 2.2**: 2026-12-14, after two further external reviews (below).
 
 "Before results" means the decision was taken before any treated–control comparison was seen. "After results"
 means it was taken after.
@@ -23,9 +25,9 @@ means it was taken after.
 | 7 | Part B: per-dollar ratio = ATT(total spend, during) / ATT(campaign coupon dollars, during), both per week. The framework says "ATT on spend in the promotion window ÷ mean promotion dollars redeemed … in that window". | Weekly ratio only. | Weekly ratio kept as planned. Adds the ratio of campaign totals (post hoc); campaigns last 5–9 weeks, so the two weight stacks differently. | After results (v2) | 1.1 (CI −42 to 44) weekly; −1.4 (CI −45 to 41) on totals. |
 | 8 | Ratio intervals: percentile. | After the first run, ratio draws with a zero denominator gave NaN. The interval was switched to order statistics, without interpolation, before version 1 was released. | Also reports the shares of draws with a non-positive denominator or a non-finite ratio, and flags unbounded interval ends. Infinite values are written as null; results files are strict JSON (tested). | v1: after the first run; v2: after results | Bottom-third and top − bottom ratios are reported as unbounded. Point estimates are unchanged. |
 | 9 | Pre-trend Wald test "for total spend"; version 1 computed it for every outcome. | Campaign coupons are zero before the campaign, so the test is degenerate; the JSON reported p = 1.0. | Marked "not computable" when the pre-period covariance is rank-deficient. | After results (v2) | None (the README showed "–"). |
-| 10 | Part B heterogeneity: "the estimands above by tercile", with top − bottom differences. | Saved: spend by third; θ, ratio and spend top − bottom. Not saved: follow-on campaign shares by third; top − bottom for promoted-product spend, other spend and coupon value. | Saved and reported (Section 6). | After results (v2) | New numbers only. |
-| 11 | "A design-stage minimum detectable effect … from the bootstrap SE." | Reported as power. | Labelled approximate: 2.8 × the realized bootstrap SE. This is not a design-stage calculation. | After results (v2) | Wording only ($2.77). |
-| 12 | Tables. | Typed by hand. One upper bound was mis-rounded (0.70 [0.26, 1.15]; the bound is 1.1447). Tercile cut points were rounded to $91 and $255 with exact inequality signs. | All README tables are generated from `results/` by `code/d1_tables.py`. Cut points are $91.14 and $254.61. | After results (v2) | Rounding only. |
+| 10 | Part B heterogeneity: "the estimands above by tercile", with top − bottom differences. | Saved: spend by third; θ, ratio and spend top − bottom. Not saved: follow-on campaign shares by third; top − bottom for promoted-product spend, other spend and coupon value. | Saved and reported (Section 6). The top − bottom difference in follow-on campaign shares, with its bootstrap interval, was still missing and was added in version 2.2. | After results (v2, v2.2) | New numbers only. |
+| 11 | "A design-stage minimum detectable effect … from the bootstrap SE." | Reported as power. | Labeled approximate: 2.8 × the realized bootstrap SE. This is not a design-stage calculation. | After results (v2) | Wording only ($2.77). |
+| 12 | Tables. | Typed by hand. One upper bound was mis-rounded (0.70 [0.26, 1.15]; the bound is 1.1447). Tercile cut points were rounded to $91 and $255 with exact inequality signs. | The 11 results tables in the README are generated from `results/` by `code/d1_tables.py`; the data, prediction and summary tables are written by hand. Cut points are $91.14 and $254.61. | After results (v2) | Rounding only. |
 | 13 | – | 6 tests. | 19 test cases (the strict-JSON check runs once per results file): valuation, three-arm bootstrap, households in two stacks, ratio flags, strict JSON, degenerate pre-trend test, complete event weeks. | v2 | – |
 
 ## Post hoc analyses (not in the plan)
@@ -69,7 +71,7 @@ The ratio-of-means version replaced it. This is recorded in `code/b5_posthoc_sen
   collapsed household-stack data used here. It does not hold for a regression on raw household-weeks when campaign
   lengths differ.
 
-## Text revision of version 2 (2026-12-14)
+## Version 2.1: text revision (2026-12-14)
 
 The README prose was rewritten for clarity, and the data section was expanded. No estimate, table of results or
 figure changed.
@@ -85,3 +87,74 @@ figure changed.
 - **E-mail content.** "The e-mails carried no stated discount" became "the source describes no discount in the
   e-mails", which is what the source supports. "A US retailer" became "a retailer", because the source does not
   name the retailer's country. The hashed plan's wording is left as it was.
+
+## Version 2.2: changes after two further reviews (2026-12-14)
+
+Two external reviews of version 2.1 checked the text against the results files. Every point below was verified
+against the code and data before it was changed. No planned estimate changed.
+
+**Planned outputs that were missing or not shown.**
+- Part B, estimand 4 by third: the top − bottom difference in the share of treated households starting another
+  campaign, with its bootstrap interval, was not computed. `code/b2_estimate.py` now computes it on the same
+  household cluster draws as the other estimates: +23 points during the campaign (CI 16 to 30), +38 in weeks 1–4
+  after (CI 29 to 44) and +41 in weeks 5–8 after (CI 30 to 51). Shown in Section 6.
+- Part B, R4: the winsorized total-spend estimates were computed in version 1 but only the R4 ratio was shown. The
+  R4 row is now in the persistence table: −0.06 during (CI −1.73 to 1.64), pre-trend p = 0.48.
+- Part A: the overall differences in conversion and visits, with HC2 intervals, are now in the main table. The
+  θ_conv top − bottom difference for each e-mail is now in the by-arm table. The remaining results by third for each
+  e-mail are in `results/a1_by_tercile.csv`, as the README now says.
+
+**Implementation checks.**
+- Same-day campaigns: the plan defines promoted products as the union over all campaigns starting on a stack's
+  date. The code takes the campaigns starting on that date that the stack's households received. In the 12 usable
+  stacks the two sets are identical (checked); the only shared start date is 12 July 2017 (campaigns 11 and 12).
+- Spend thirds: the code breaks ties by row order, which puts treated households first. No pre-window spend value is
+  tied across a cut point in any stack (checked), so the thirds do not depend on it.
+- The linear-trend intervals hold the treated households' average distance from the pre period at its sample value.
+  The README now says so.
+
+**Data description corrected.**
+- Type B and C campaigns cover 18 to 825 products each; 898 is the union of campaigns 11 and 12, which start on the
+  same day.
+- Three of the 27 campaigns started in 2016; the text no longer says all ran in 2017.
+- The retailer match is 14% of the combined coupon discount (manufacturer plus match), not of the manufacturer
+  discount alone.
+- Redemption value: version 2 called it "face value". It is the manufacturer discount plus the retailer match on the
+  matched lines, with imputation for unmatched redemptions, and is now called the estimated redemption value.
+  Unmatched redemptions fall back to the overall mean when their campaign has no match, as the plan says.
+- Hillstrom buyers spent $116 each on average over the two weeks; version 2.1 called this an amount per purchase.
+- Added: the overlap of the `mens` and `womens` indicators, the `history_segment` variable, the definitions of a
+  transaction line and a basket, coupon codes per campaign, the two separate records of coupons, the sample flow
+  from 1,559 targeted households to 949, and the sources of the Section 3 figures.
+
+**Claims narrowed.**
+- "Effect" on total spend in the abstract became "estimated change", and the abstract now gives all three trend
+  assumptions (+$0.05, +$4.31, −$1.04).
+- The no-split placebo (−$2.49), which version 2 put in the abstract and version 2.1 dropped, is back.
+- θ_spend is described as a ratio of totals; randomization identifies marginal means, not which purchases would
+  have happened anyway.
+- The spend-per-coupon-dollar ratio is described as computed but uninformative, not "not estimable"; profit per
+  coupon dollar is not identified.
+- "Rules out increases larger than about 5%" became "the interval excludes increases larger than about 5% of
+  promoted-product spend".
+- The trend-adjusted total is no longer described as "almost all" in non-promoted products: +$4.89 there is partly
+  offset by −$0.58 on promoted products.
+- The placebo "weakens the case for a causal reading" of R1; it no longer "shows that the comparison is biased".
+- "Common percentage trends fit the pre-period worse" became "the joint test rejects common percentage trends".
+- R2 selects treated households on campaigns received after the event and is described as descriptive.
+- The pre-trend test is planned for total spend only; p-values for other outcomes, including trips, are marked post
+  hoc.
+- "One campaign supplies most of the precision" became "dominates the estimate": stack 11 holds 80% of the
+  denominator of θ.
+- Break-even: a promotion dollar breaks even at $4 of incremental spend at a 25% margin and pays off only above it.
+- The model's predictions about heavy and light buyers are stated as predictions.
+
+**Labels.** Post hoc labels were added to the first-campaign coupon split, the chi-square balance tests, the θ
+without stack 11, and the pre-trend p-values other than total spend. Spelling is American throughout the README.
+Figure 2 now describes the shaded weeks as analysis windows, and Figure 3B's axis covers both the placebo and R1.
+
+**Not changed, with reasons.**
+- Section order: Framework stays before Data because the plan, written before any data were opened, defines the
+  estimands first.
+- Literature review: kept at its length; it motivates the two measurement problems the results illustrate.
+- The panel θ keeps the plan's symbol θ and is called "the panel θ" where it could be confused with θ_spend.

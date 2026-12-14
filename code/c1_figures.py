@@ -66,7 +66,7 @@ def fig2():
     fig, axes = plt.subplots(1, 3, figsize=(12, 3.6))
     for ax, o, title in [(axes[0], "spend", "A. Total weekly spend ($)"),
                          (axes[1], "spend_P", "B. Spend on promoted products ($)"),
-                         (axes[2], "coupon_campaign", "C. Campaign coupon value redeemed ($)")]:
+                         (axes[2], "coupon_campaign", "C. Estimated campaign coupon value ($)")]:
         ax.axvspan(-0.5, st["D_weeks"].min() - 0.5, color=BLUE, alpha=0.07, lw=0)
         ax.fill_between(e["k"], e[f"{o}_lo"], e[f"{o}_hi"], color=BLUE, alpha=0.18, lw=0)
         ax.plot(e["k"], e[f"{o}_beta"], color=BLUE, lw=2, marker="o", ms=4)
@@ -75,10 +75,10 @@ def fig2():
         ax.set_title(title, loc="left", fontsize=10.5, color=INK)
         ax.set_xlabel("Weeks since first campaign start")
     axes[0].set_ylabel("Treated − control, relative to week −1")
-    axes[0].text(0, axes[0].get_ylim()[1] * 0.92, " every stack in campaign", fontsize=8, color=INK2)
+    axes[0].text(0, axes[0].get_ylim()[1] * 0.92, " inside every stack's window", fontsize=8, color=INK2)
     fig.text(0.01, -0.07, f"The Complete Journey (84.51°), {int(st['n_treated'].sum())} households first targeted "
-             "March–August 2017 in 12 stacks; controls never or not yet targeted. Campaigns last 5–9 weeks by stack (shaded: "
-             "weeks 0–4, when all are running),\nso later weeks mix campaign and post-campaign weeks across stacks. Week −1 is "
+             "March–August 2017 in 12 stacks; controls never or not yet targeted. Campaign windows last 5–9 weeks by stack, "
+             "rounding campaign length up to whole weeks\n(shaded: weeks 0–4, inside every stack's window), so later weeks mix campaign and post-campaign weeks across stacks. Week −1 is "
              "the reference. Band: pointwise 95% household-cluster bootstrap interval (999 draws). Targeting is not "
              "random.", fontsize=8.5, color=INK2, va="top")
     fig.savefig(F / "fig2_event_study.png")
@@ -130,13 +130,15 @@ def fig3():
         yy = len(pl) - 1 - i
         ax2.errorbar(r["est"], yy, xerr=[[r["est"] - r["ci"][0]], [r["ci"][1] - r["est"]]], fmt=mk, color=col,
                      ms=7, lw=2, capsize=0, markeredgecolor="white")
-        ax2.annotate(f"{r['est']:+.1f}", (r["est"], yy), xytext=(0, 8), textcoords="offset points", ha="center",
+        near0 = abs(r["est"]) < 1.0  # keep the label clear of the zero line
+        ax2.annotate(f"{r['est']:+.1f}", (r["est"], yy), xytext=(10 if near0 else 0, 8), textcoords="offset points",
+                     ha="left" if near0 else "center",
                      fontsize=9, color=INK)
     ax2.axvline(0, color=INK2, lw=1)
     ax2.set_yticks(range(len(pl) - 1, -1, -1), [p[0] for p in pl], fontsize=8.5)
     ax2.set_ylim(-0.6, len(pl) - 0.4)
-    ax2.set_xlabel("Difference with no campaign yet ($/week)")
-    ax2.set_title("B. Post hoc placebo, weeks −4..−1 vs −8..−5", loc="left", fontsize=10.5, color=INK)
+    ax2.set_xlabel("Difference in weekly spend per household ($)")
+    ax2.set_title("B. Post hoc placebo (weeks −4..−1 vs −8..−5) and R1", loc="left", fontsize=10.5, color=INK)
     ax2.grid(axis="y", visible=False)
     fig.text(0.01, -0.06, "95% household-cluster bootstrap intervals (999 draws). Rows below the dotted line in A are post "
              "hoc and not in the analysis plan. B: with no campaign yet, the within-third comparison still shows a "

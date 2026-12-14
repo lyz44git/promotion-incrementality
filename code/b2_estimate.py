@@ -234,6 +234,26 @@ def main():
         f"{o}|{per}": {"est": res["tercile_3"][f"att_{o}|{per}"]["est"] - res["tercile_1"][f"att_{o}|{per}"]["est"],
                        "ci": [float(x) for x in ci(dr[3][f"att|{o}|{per}"] - dr[1][f"att|{o}|{per}"])]}
         for o in ["spend", "spend_P", "spend_other", "coupon_campaign", "coupon_all"] for per in PERIODS}
+    # planned (estimand 4 by third): share of treated households starting another campaign, top minus bottom, on
+    # the same household cluster draws as the estimates above (same seed and household order as Stacked)
+    hh_u, hh_ix = np.unique(meta["household_id"].to_numpy(), return_inverse=True)
+    rng = np.random.default_rng(SEED)
+    T_, terc = meta["treated"].to_numpy(), meta["tercile"].to_numpy()
+    flags = {w: (meta[f"new_camp_{w}"].to_numpy() > 0) for w in ["during", "post1", "post2"]}
+    sh_draws = {w: [] for w in flags}
+    for _ in range(B):
+        cnt = np.bincount(rng.integers(0, len(hh_u), len(hh_u)), minlength=len(hh_u)).astype(float)[hh_ix]
+        for w, f in flags.items():
+            sh = []
+            for g in (1, 3):
+                wgt = cnt * T_ * (terc == g)
+                sh.append((wgt * f).sum() / wgt.sum() if wgt.sum() > 0 else np.nan)
+            sh_draws[w].append(sh[1] - sh[0])
+    for w in flags:
+        x = np.asarray(sh_draws[w], float)
+        res["top_minus_bottom"][f"share_new_campaign|{w}"] = {
+            "est": res["tercile_3"]["treated_share_new_campaign"][w] - res["tercile_1"]["treated_share_new_campaign"][w],
+            "ci": [float(v) for v in ci(x[~np.isnan(x)])]}
     for per in ["during", "post1", "post2"]:
         res[f"spend_{per}_top_minus_bottom"] = {
             "est": res["tercile_3"][f"att_spend|{per}"]["est"] - res["tercile_1"][f"att_spend|{per}"]["est"],

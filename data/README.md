@@ -10,14 +10,17 @@ as read-only.
 - File: `http://www.minethatdata.com/Kevin_Hillstrom_MineThatData_E-MailAnalytics_DataMiningChallenge_2008.03.20.csv`
 - Save as: `data/raw/hillstrom/hillstrom_2008.03.20.csv` (64,001 lines including the header; 3,964,977 bytes)
 - SHA-256: `0e5893329d8b93cefecc571777672028290ab69865718020c78c7284f291aece`
-- Terms: posted publicly for an open analytics challenge; no licence is stated. Used here for analysis only.
+- Terms: posted publicly for an open analytics challenge; no license is stated. Used here for analysis only.
 - Checked 2026-12-13: the post describes random assignment of thirds to a men's e-mail, a women's e-mail and no
   e-mail, with outcomes tracked for two weeks.
+- Checked again 2026-12-14: the post describes each e-mail only by the merchandise it featured (men's or women's),
+  mentions no discount or offer, and does not name the retailer or its country. The file has one row per customer
+  and no dates.
 
 ## B. The Complete Journey (84.51°)
 
 - Source: the GitHub data folder of the CRAN package `completejourney` 1.1.1
-  (https://github.com/bradleyboehmke/completejourney/tree/master/data). The package (licence CC0) states that the
+  (https://github.com/bradleyboehmke/completejourney/tree/master/data). The package (license CC0) states that the
   data originate from the 84.51° Complete Journey 2.0 source files. The original 84.51° page
   (https://www.8451.com/area51) redirected to the company home page when checked on 2026-12-13, so no separate
   84.51° terms could be read. The full transaction file is the one the package's `get_transactions()` downloads.

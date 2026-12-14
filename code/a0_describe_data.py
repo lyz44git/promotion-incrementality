@@ -27,6 +27,8 @@ out["hillstrom"] = {
                          "min": round(float(h.history.min()), 2), "max": round(float(h.history.max()), 2)},
     "share_bought_mens": round(float(h.mens.mean()), 3),
     "share_bought_womens": round(float(h.womens.mean()), 3),
+    "share_bought_both": round(float(((h.mens == 1) & (h.womens == 1)).mean()), 3),
+    "history_segment_shares": h.history_segment.value_counts(normalize=True).sort_index().round(3).to_dict(),
     "share_new_customer": round(float(h.newbie.mean()), 3),
     "zip_code_shares": h.zip_code.value_counts(normalize=True).round(3).to_dict(),
     "channel_shares": h.channel.value_counts(normalize=True).round(3).to_dict(),
@@ -69,6 +71,12 @@ out["complete_journey"] = {
     "campaigns_by_type": cd.campaign_type.value_counts().sort_index().to_dict(),
     "campaign_days_inclusive_by_type": {t: {"min": int(g.min()), "max": int(g.max())}
                                         for t, g in cd.groupby("campaign_type").days_inclusive},
+    "coupon_codes_per_campaign_by_type": {t: {"min": int(g.min()), "max": int(g.max())} for t, g in
+                                          cp.merge(cd[["campaign_id", "campaign_type"]], on="campaign_id")
+                                          .groupby(["campaign_type", "campaign_id"]).coupon_upc.nunique()
+                                          .groupby(level=0)},
+    "campaigns_starting_2016": sorted(int(c) for c in cd.loc[pd.to_datetime(cd.start_date).dt.year == 2016, "campaign_id"]),
+    "campaigns_ending_2018": sorted(int(c) for c in cd.loc[pd.to_datetime(cd.end_date).dt.year == 2018, "campaign_id"]),
     "receipts_by_type": ca.merge(cd, on="campaign_id").campaign_type.value_counts().sort_index().to_dict(),
     "campaigns_per_targeted_household": {"mean": round(float(per_hh.mean()), 1), "median": float(per_hh.median()),
                                          "max": int(per_hh.max())},
