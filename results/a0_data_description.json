@@ -1,0 +1,100 @@
+{
+  "hillstrom": {
+    "customers": 64000,
+    "arms": {
+      "Womens E-Mail": 21387,
+      "Mens E-Mail": 21307,
+      "No E-Mail": 21306
+    },
+    "recency_months": {
+      "min": 1,
+      "median": 6.0,
+      "max": 12
+    },
+    "prior_year_spend": {
+      "mean": 242.09,
+      "median": 158.11,
+      "min": 29.99,
+      "max": 3345.93
+    },
+    "share_bought_mens": 0.551,
+    "share_bought_womens": 0.55,
+    "share_new_customer": 0.502,
+    "zip_code_shares": {
+      "Surburban": 0.45,
+      "Urban": 0.401,
+      "Rural": 0.149
+    },
+    "channel_shares": {
+      "Web": 0.441,
+      "Phone": 0.438,
+      "Multichannel": 0.121
+    },
+    "pooled_visit_rate": 0.1468,
+    "pooled_conversion_rate": 0.009,
+    "buyers": 578,
+    "spend_among_buyers": {
+      "mean": 116.36,
+      "median": 80.8,
+      "max": 499.0
+    }
+  },
+  "complete_journey": {
+    "transaction_lines": 1469307,
+    "households": 2469,
+    "stores": 457,
+    "baskets": 155848,
+    "products_bought": 68509,
+    "products_in_product_table": 92331,
+    "households_with_demographics": 801,
+    "days_covered": 365,
+    "sales_value_total": 4596040,
+    "retail_disc_total": 791651,
+    "coupon_disc_total": 26360,
+    "coupon_match_disc_total": 4543,
+    "coupon_disc_share_of_sales": 0.0057,
+    "weekly_spend_per_household": {
+      "mean": 35.7,
+      "median": 23.2
+    },
+    "campaigns_by_type": {
+      "Type A": 4,
+      "Type B": 17,
+      "Type C": 6
+    },
+    "campaign_days_inclusive_by_type": {
+      "Type A": {
+        "min": 47,
+        "max": 56
+      },
+      "Type B": {
+        "min": 33,
+        "max": 62
+      },
+      "Type C": {
+        "min": 33,
+        "max": 162
+      }
+    },
+    "receipts_by_type": {
+      "Type A": 3647,
+      "Type B": 2368,
+      "Type C": 574
+    },
+    "campaigns_per_targeted_household": {
+      "mean": 4.2,
+      "median": 4.0,
+      "max": 15
+    },
+    "coupon_rows": 116204,
+    "coupon_rows_unique": 111332,
+    "coupon_upcs": 981,
+    "redemptions": 2102,
+    "redeeming_households": 410,
+    "redemptions_by_type": {
+      "Type A": 1718,
+      "Type B": 323,
+      "Type C": 61
+    }
+  }
+}

@@ -26,7 +26,7 @@ means it was taken after.
 | 10 | Part B heterogeneity: "the estimands above by tercile", with top − bottom differences. | Saved: spend by third; θ, ratio and spend top − bottom. Not saved: follow-on campaign shares by third; top − bottom for promoted-product spend, other spend and coupon value. | Saved and reported (Section 6). | After results (v2) | New numbers only. |
 | 11 | "A design-stage minimum detectable effect … from the bootstrap SE." | Reported as power. | Labelled approximate: 2.8 × the realized bootstrap SE. This is not a design-stage calculation. | After results (v2) | Wording only ($2.77). |
 | 12 | Tables. | Typed by hand. One upper bound was mis-rounded (0.70 [0.26, 1.15]; the bound is 1.1447). Tercile cut points were rounded to $91 and $255 with exact inequality signs. | All README tables are generated from `results/` by `code/d1_tables.py`. Cut points are $91.14 and $254.61. | After results (v2) | Rounding only. |
-| 13 | – | 6 tests. | 18 tests: valuation, three-arm bootstrap, households in two stacks, ratio flags, strict JSON, degenerate pre-trend test, complete event weeks. | v2 | – |
+| 13 | – | 6 tests. | 19 test cases (the strict-JSON check runs once per results file): valuation, three-arm bootstrap, households in two stacks, ratio flags, strict JSON, degenerate pre-trend test, complete event weeks. | v2 | – |
 
 ## Post hoc analyses (not in the plan)
 
@@ -68,3 +68,20 @@ The ratio-of-means version replaced it. This is recorded in `code/b5_posthoc_sen
 - **Equivalence of the estimator.** The equality with the weighted fixed-effects regression is stated for the
   collapsed household-stack data used here. It does not hold for a regression on raw household-weeks when campaign
   lengths differ.
+
+## Text revision of version 2 (2026-12-14)
+
+The README prose was rewritten for clarity, and the data section was expanded. No estimate, table of results or
+figure changed.
+- **Data description.** Section 3 now describes both datasets: the Hillstrom test design and variables, as given in
+  the source post, and the Complete Journey tables, campaign types and money fields, as given in the package
+  documentation. The new figures (sample composition, coverage, campaign counts) come from
+  `code/a0_describe_data.py`, which writes `results/a0_data_description.json`. The script is descriptive, pools all
+  customers and households, and was added after the plan.
+- **Type A coupons.** The package documentation states that each household in a Type A campaign received 16 coupons
+  from the campaign's pool, selected on its prior purchases, and that the data do not record which 16. Promoted
+  products for the Type A stacks are therefore the whole pool. The README now says so in Sections 3.2, 6 and 10: an
+  effect concentrated on a household's 16 coupons would be diluted in promoted-product spend.
+- **E-mail content.** "The e-mails carried no stated discount" became "the source describes no discount in the
+  e-mails", which is what the source supports. "A US retailer" became "a retailer", because the source does not
+  name the retailer's country. The hashed plan's wording is left as it was.
