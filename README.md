@@ -151,8 +151,8 @@ redistributed here.
   - chi-square tests for zip type and channel: p = 0.58 and p = 0.46;
   - smallest p for a single indicator: 0.22.
   These results are consistent with random assignment; they do not prove it.
-- The Lin (2013) adjustment (centered covariates fully interacted with treatment) changes the spend differences by
-  less than $0.003.
+- The Lin (2013) adjustment, with centered covariates fully interacted with treatment, changes the spend
+  differences by less than $0.003.
 
 **Panel part.**
 - **Event.** A household's event is the start of its first campaign.
