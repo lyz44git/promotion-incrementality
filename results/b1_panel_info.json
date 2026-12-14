@@ -1,0 +1,14 @@
+{
+  "redemption_valuation": {
+    "redemptions": 2102,
+    "linked": 1130,
+    "mean_linked_value": 1.2214867256637167,
+    "total_value": 2572.2612123330564
+  },
+  "panel_rows": 249632,
+  "household_stacks": 11387,
+  "treated_households": 949,
+  "distinct_households": 1967,
+  "distinct_control_households": 1157,
+  "feasible_stacks": 12
+}

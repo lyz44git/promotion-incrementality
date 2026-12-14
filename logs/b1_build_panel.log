@@ -1,0 +1,26 @@
+{'stack': 4, 'start': datetime.date(2017, 3, 3), 'campaigns': '1', 'D_weeks': 6, 'window_start': datetime.date(2017, 1, 6), 'window_end': datetime.date(2017, 6, 8), 'feasible': True, 'cohort_size': 2, 'n_treated': 2, 'n_controls': 909, 'n_controls_never': 644, 'dropped_inactive_treated': 0, 'n_promoted_products': 383}
+{'stack': 5, 'start': datetime.date(2017, 3, 8), 'campaigns': '2', 'D_weeks': 5, 'window_start': datetime.date(2017, 1, 11), 'window_end': datetime.date(2017, 6, 6), 'feasible': True, 'cohort_size': 14, 'n_treated': 14, 'n_controls': 921, 'n_controls_never': 653, 'dropped_inactive_treated': 0, 'n_promoted_products': 301}
+{'stack': 6, 'start': datetime.date(2017, 3, 13), 'campaigns': '3', 'D_weeks': 9, 'window_start': datetime.date(2017, 1, 16), 'window_end': datetime.date(2017, 7, 9), 'feasible': True, 'cohort_size': 3, 'n_treated': 3, 'n_controls': 912, 'n_controls_never': 653, 'dropped_inactive_treated': 0, 'n_promoted_products': 506}
+{'stack': 7, 'start': datetime.date(2017, 3, 29), 'campaigns': '4', 'D_weeks': 5, 'window_start': datetime.date(2017, 2, 1), 'window_end': datetime.date(2017, 6, 27), 'feasible': True, 'cohort_size': 55, 'n_treated': 55, 'n_controls': 931, 'n_controls_never': 655, 'dropped_inactive_treated': 0, 'n_promoted_products': 200}
+{'stack': 8, 'start': datetime.date(2017, 4, 3), 'campaigns': '5', 'D_weeks': 5, 'window_start': datetime.date(2017, 2, 6), 'window_end': datetime.date(2017, 7, 2), 'feasible': True, 'cohort_size': 103, 'n_treated': 103, 'n_controls': 933, 'n_controls_never': 665, 'dropped_inactive_treated': 0, 'n_promoted_products': 443}
+{'stack': 9, 'start': datetime.date(2017, 4, 19), 'campaigns': '6', 'D_weeks': 5, 'window_start': datetime.date(2017, 2, 22), 'window_end': datetime.date(2017, 7, 18), 'feasible': True, 'cohort_size': 25, 'n_treated': 25, 'n_controls': 915, 'n_controls_never': 663, 'dropped_inactive_treated': 0, 'n_promoted_products': 18}
+{'stack': 10, 'start': datetime.date(2017, 4, 24), 'campaigns': '7', 'D_weeks': 5, 'window_start': datetime.date(2017, 2, 27), 'window_end': datetime.date(2017, 7, 23), 'feasible': True, 'cohort_size': 82, 'n_treated': 81, 'n_controls': 919, 'n_controls_never': 669, 'dropped_inactive_treated': 1, 'n_promoted_products': 259}
+{'stack': 11, 'start': datetime.date(2017, 5, 8), 'campaigns': '8', 'D_weeks': 7, 'window_start': datetime.date(2017, 3, 13), 'window_end': datetime.date(2017, 8, 20), 'feasible': True, 'cohort_size': 511, 'n_treated': 504, 'n_controls': 801, 'n_controls_never': 656, 'dropped_inactive_treated': 7, 'n_promoted_products': 17178}
+{'stack': 12, 'start': datetime.date(2017, 5, 31), 'campaigns': '9', 'D_weeks': 5, 'window_start': datetime.date(2017, 4, 5), 'window_end': datetime.date(2017, 8, 29), 'feasible': True, 'cohort_size': 23, 'n_treated': 23, 'n_controls': 833, 'n_controls_never': 679, 'dropped_inactive_treated': 0, 'n_promoted_products': 825}
+{'stack': 13, 'start': datetime.date(2017, 6, 28), 'campaigns': '10', 'D_weeks': 5, 'window_start': datetime.date(2017, 5, 3), 'window_end': datetime.date(2017, 9, 26), 'feasible': True, 'cohort_size': 10, 'n_treated': 10, 'n_controls': 831, 'n_controls_never': 679, 'dropped_inactive_treated': 0, 'n_promoted_products': 393}
+{'stack': 14, 'start': datetime.date(2017, 7, 12), 'campaigns': '11,12', 'D_weeks': 7, 'window_start': datetime.date(2017, 5, 17), 'window_end': datetime.date(2017, 10, 24), 'feasible': True, 'cohort_size': 26, 'n_treated': 26, 'n_controls': 819, 'n_controls_never': 695, 'dropped_inactive_treated': 0, 'n_promoted_products': 898}
+{'stack': 15, 'start': datetime.date(2017, 8, 8), 'campaigns': '13', 'D_weeks': 7, 'window_start': datetime.date(2017, 6, 13), 'window_end': datetime.date(2017, 11, 20), 'feasible': True, 'cohort_size': 104, 'n_treated': 103, 'n_controls': 714, 'n_controls_never': 699, 'dropped_inactive_treated': 1, 'n_promoted_products': 35616}
+{
+  "redemption_valuation": {
+    "redemptions": 2102,
+    "linked": 1130,
+    "mean_linked_value": 1.2214867256637167,
+    "total_value": 2572.2612123330564
+  },
+  "panel_rows": 249632,
+  "household_stacks": 11387,
+  "treated_households": 949,
+  "distinct_households": 1967,
+  "distinct_control_households": 1157,
+  "feasible_stacks": 12
+}

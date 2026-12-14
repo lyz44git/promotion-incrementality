@@ -1,0 +1,7 @@
+data/raw/
+data/interim/
+data/derived/
+__pycache__/
+.pytest_cache/
+.DS_Store
+RESUME_BULLETS_DRAFT.md
