@@ -301,40 +301,40 @@ Hillstrom file. The analysis ran with Python 3.13, pandas 2.2, statsmodels 0.15,
 ## References
 
 - Anderson, E. T., and Simester, D. I. (2004). Long-run effects of promotion depth on new versus established
-  customers: Three field studies. *Marketing Science*, 23(1), 4–20.
+  customers: Three field studies. *Marketing Science*, 23(1), 4–20. [doi:10.1287/mksc.1030.0040](https://doi.org/10.1287/mksc.1030.0040)
 - Ascarza, E. (2018). Retention futility: Targeting high-risk customers might be ineffective. *Journal of Marketing
-  Research*, 55(1), 80–98.
+  Research*, 55(1), 80–98. [doi:10.1509/jmr.16.0163](https://doi.org/10.1509/jmr.16.0163)
 - Callaway, B., and Sant'Anna, P. H. C. (2021). Difference-in-differences with multiple time periods. *Journal of
-  Econometrics*, 225(2), 200–230.
+  Econometrics*, 225(2), 200–230. [doi:10.1016/j.jeconom.2020.12.001](https://doi.org/10.1016/j.jeconom.2020.12.001)
 - Cengiz, D., Dube, A., Lindner, A., and Zipperer, B. (2019). The effect of minimum wages on low-wage jobs.
-  *Quarterly Journal of Economics*, 134(3), 1405–1454.
+  *Quarterly Journal of Economics*, 134(3), 1405–1454. [doi:10.1093/qje/qjz014](https://doi.org/10.1093/qje/qjz014)
 - Goodman-Bacon, A. (2021). Difference-in-differences with variation in treatment timing. *Journal of
-  Econometrics*, 225(2), 254–277.
+  Econometrics*, 225(2), 254–277. [doi:10.1016/j.jeconom.2021.03.014](https://doi.org/10.1016/j.jeconom.2021.03.014)
 - Gordon, B. R., Zettelmeyer, F., Bhargava, N., and Chapsky, D. (2019). A comparison of approaches to advertising
-  measurement: Evidence from big field experiments at Facebook. *Marketing Science*, 38(2), 193–225.
+  measurement: Evidence from big field experiments at Facebook. *Marketing Science*, 38(2), 193–225. [doi:10.1287/mksc.2018.1135](https://doi.org/10.1287/mksc.2018.1135)
 - Hillstrom, K. (2008). The MineThatData e-mail analytics and data mining challenge. MineThatData blog, 20 March
-  2008.
+  2008. [Link](https://blog.minethatdata.com/2008/03/minethatdata-e-mail-analytics-and-data.html)
 - Hitsch, G. J., Misra, S., and Zhang, W. W. (2024). Heterogeneous treatment effects and optimal targeting policy
-  evaluation. *Quantitative Marketing and Economics*, 22, 115–168.
+  evaluation. *Quantitative Marketing and Economics*, 22(2), 115–168. [doi:10.1007/s11129-023-09278-5](https://doi.org/10.1007/s11129-023-09278-5)
 - Lewis, R. A., and Rao, J. M. (2015). The unfavorable economics of measuring the returns to advertising.
-  *Quarterly Journal of Economics*, 130(4), 1941–1973.
+  *Quarterly Journal of Economics*, 130(4), 1941–1973. [doi:10.1093/qje/qjv023](https://doi.org/10.1093/qje/qjv023)
 - Lin, W. (2013). Agnostic notes on regression adjustments to experimental data: Reexamining Freedman's critique.
-  *Annals of Applied Statistics*, 7(1), 295–318.
+  *Annals of Applied Statistics*, 7(1), 295–318. [doi:10.1214/12-AOAS583](https://doi.org/10.1214/12-AOAS583)
 - Pauwels, K., Hanssens, D. M., and Siddarth, S. (2002). The long-term effects of price promotions on category
-  incidence, brand choice, and purchase quantity. *Journal of Marketing Research*, 39(4), 421–439.
+  incidence, brand choice, and purchase quantity. *Journal of Marketing Research*, 39(4), 421–439. [doi:10.1509/jmkr.39.4.421.19114](https://doi.org/10.1509/jmkr.39.4.421.19114)
 - Roth, J., Sant'Anna, P. H. C., Bilinski, A., and Poe, J. (2023). What's trending in difference-in-differences? A
-  synthesis of the recent econometrics literature. *Journal of Econometrics*, 235(2), 2218–2244.
+  synthesis of the recent econometrics literature. *Journal of Econometrics*, 235(2), 2218–2244. [doi:10.1016/j.jeconom.2023.03.008](https://doi.org/10.1016/j.jeconom.2023.03.008)
 - Sahni, N. S., Zou, D., and Chintagunta, P. K. (2017). Do targeted discount offers serve as advertising? Evidence
-  from 70 field experiments. *Management Science*, 63(8), 2688–2705.
+  from 70 field experiments. *Management Science*, 63(8), 2688–2705. [doi:10.1287/mnsc.2016.2450](https://doi.org/10.1287/mnsc.2016.2450)
 - Sun, L., and Abraham, S. (2021). Estimating dynamic treatment effects in event studies with heterogeneous
-  treatment effects. *Journal of Econometrics*, 225(2), 175–199.
+  treatment effects. *Journal of Econometrics*, 225(2), 175–199. [doi:10.1016/j.jeconom.2020.09.006](https://doi.org/10.1016/j.jeconom.2020.09.006)
 - Wing, C., Freedman, S. M., and Hollingsworth, A. (2024). Stacked difference-in-differences. NBER Working Paper
-  32054.
+  32054. [doi:10.3386/w32054](https://doi.org/10.3386/w32054)
 
 ## Data terms
 
 The Hillstrom file was posted publicly for an open analytics challenge without a stated licence. The Complete
-Journey data originate from 84.51° and are distributed through the CRAN package `completejourney` (package licence
+Journey data originate from 84.51° and are distributed through the CRAN package [`completejourney`](https://cran.r-project.org/package=completejourney) (package licence
 CC0). Neither is redistributed here.
 
 ## Licence
