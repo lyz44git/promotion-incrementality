@@ -1,0 +1,207 @@
+"""Write the README tables from the saved results, so no table number is typed by hand.
+
+Run from the project root after a1, b1, b2, b4, b5: python3 -I code/d1_tables.py
+Each table replaces the text between `<!-- table:NAME -->` and `<!-- /table:NAME -->` in README.md and is also
+written to results/tables.md.
+"""
+import json
+import re
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parents[1]
+R = ROOT / "results"
+
+
+def load(name):
+    return json.loads((R / name).read_text())
+
+
+def num(x, d=2):
+    if x is None:
+        return "n/a"
+    s = f"{x:.{d}f}"
+    if float(s) == 0:
+        s = f"{0:.{d}f}" if abs(x) < 0.5 * 10 ** -(d + 2) else f"{x:.{d + 1}f}"   # keep the sign of small values
+    return s.replace("-", "−")
+
+
+def ci(c, d=2, unbounded=(False, False)):
+    lo = "−∞" if (unbounded[0] or c[0] is None) else num(c[0], d)
+    hi = "+∞" if (unbounded[1] or c[1] is None) else num(c[1], d)
+    return f"[{lo}, {hi}]"
+
+
+def ec(e, d=2):
+    return f"{num(e['est'], d)} {ci(e['ci'], d, e.get('ci_unbounded', (False, False)))}"
+
+
+def pct(x, d=2):
+    return f"{100 * x:.{d}f}%"
+
+
+def table(header, rows):
+    out = ["| " + " | ".join(header) + " |", "|" + "---|" * len(header)]
+    out += ["| " + " | ".join(r) + " |" for r in rows]
+    return "\n".join(out)
+
+
+def build():
+    a, b1 = load("a1_hillstrom.json"), load("b1_panel_info.json")
+    b2, b4, b5 = load("b2_estimates.json"), load("b4_posthoc_placebo.json"), load("b5_posthoc_sensitivity.json")
+    T = {}
+
+    arms = [("any", "Any e-mail"), ("M", "Men's e-mail"), ("W", "Women's e-mail")]
+    T["randomized_main"] = table(
+        [""] + [n for _, n in arms],
+        [["Mean spend, e-mail / no e-mail ($, 2 weeks)"] +
+         [f"{num(a[k]['spend']['mean_T'])} / {num(a[k]['spend']['mean_C'])}" for k, _ in arms],
+         ["Difference in mean spend ($), HC2 interval"] +
+         [f"{num(a[k]['spend']['diff'])} {ci(a[k]['spend']['ci'])}" for k, _ in arms],
+         ["Conversion, e-mail / no e-mail"] +
+         [f"{pct(a[k]['conversion']['mean_T'])} / {pct(a[k]['conversion']['mean_C'])}" for k, _ in arms],
+         ["Visit, e-mail / no e-mail"] +
+         [f"{pct(a[k]['visit']['mean_T'], 1)} / {pct(a[k]['visit']['mean_C'], 1)}" for k, _ in arms],
+         ["θ_spend: mean spend, no e-mail / e-mail"] +
+         [f"{num(a[k]['theta_spend'])} {ci(a[k]['theta_spend_ci'])}" for k, _ in arms],
+         ["θ_conv: conversion, no e-mail / e-mail"] +
+         [f"{num(a[k]['theta_conv'])} {ci(a[k]['theta_conv_ci'])}" for k, _ in arms]])
+
+    by = a["any"]["by_tercile"]
+    q = a["history_tercile_cutpoints"]
+    labels = {"1": f"Bottom third (≤ ${q[0]:.2f})", "2": "Middle third", "3": f"Top third (> ${q[1]:.2f})"}
+    rows = [[labels[k], f"{num(by[k]['att_spend'])} {ci(by[k]['att_spend_ci'])}",
+             f"{num(by[k]['theta_spend'])} {ci(by[k]['theta_spend_ci'])}",
+             f"{num(by[k]['theta_conv'])} {ci(by[k]['theta_conv_ci'])}",
+             f"{num(100 * by[k]['att_conv'])} {ci([100 * x for x in by[k]['att_conv_ci']])}",
+             f"{num(100 * by[k]['att_visit'], 1)} {ci([100 * x for x in by[k]['att_visit_ci']], 1)}"] for k in "123"]
+    s = a["any"]
+    rows.append(["Top − bottom", ec(s["att_spend_top_minus_bottom"]), ec(s["P1_theta_spend_top_minus_bottom"]),
+                 ec(s["P1_theta_conv_top_minus_bottom"]),
+                 f"{num(100 * s['att_conv_top_minus_bottom']['est'])} "
+                 f"{ci([100 * x for x in s['att_conv_top_minus_bottom']['ci']])}",
+                 f"{num(100 * s['att_visit_top_minus_bottom']['est'], 1)} "
+                 f"{ci([100 * x for x in s['att_visit_top_minus_bottom']['ci']], 1)}"])
+    T["randomized_by_third"] = table(["Prior-year spend", "Difference in mean spend ($)", "θ_spend", "θ_conv",
+                                      "Difference in conversion (pp)", "Difference in visits (pp)"], rows)
+
+    rows = []
+    for k, n in arms[1:]:
+        s = a[k]
+        rows.append([n, " / ".join(num(s["by_tercile"][t]["theta_spend"]) for t in "123"),
+                     ec(s["P1_theta_spend_top_minus_bottom"]),
+                     " / ".join(num(s["by_tercile"][t]["att_spend"]) for t in "123"),
+                     ec(s["att_spend_top_minus_bottom"]),
+                     f"{num(100 * s['att_visit_top_minus_bottom']['est'], 1)} "
+                     f"{ci([100 * x for x in s['att_visit_top_minus_bottom']['ci']], 1)}"])
+    T["randomized_by_arm"] = table(["", "θ_spend by third (bottom / middle / top)", "θ_spend, top − bottom",
+                                    "Spend difference by third ($)", "Spend difference, top − bottom ($)",
+                                    "Visit difference, top − bottom (pp)"], rows)
+
+    m = b2["main"]
+    es = m["event_study"]
+
+    def prow(label, o, d=2):
+        p = es[o]["pretrend_p"]
+        return [label] + [ec(m[f"att_{o}|{w}"], d) for w in ("during", "post1", "post2")] + [num(p) if p is not None else "n/a"]
+
+    T["panel_main"] = table(
+        ["Outcome per household-week", "During campaign", "Weeks 1–4 after", "Weeks 5–8 after", "Pre-trend p"],
+        [prow("Total spend ($)", "spend"), prow("Spend on promoted products ($)", "spend_P"),
+         prow("Spend on other products ($)", "spend_other"), prow("Trips (baskets, count)", "trips", 3),
+         prow("Campaign coupon value redeemed, any campaign ($)", "coupon_campaign", 3),
+         prow("of which coupons of the first campaign ($)", "coupon_first", 3),
+         prow("Coupon value redeemed, any source ($)", "coupon_all", 3)])
+
+    def rrow(label, key, src=m):
+        r = src[key]
+        return [label, num(r["est"], 1), ci(r["ci"], 0, r["ci_unbounded"]), pct(r["share_draws_denominator_le_0"], 1)]
+
+    T["panel_ratio"] = table(
+        ["Ratio of spend difference to coupon value", "Estimate", "95% interval", "Draws with denominator ≤ 0"],
+        [rrow("Planned: weekly averages, campaign coupons", "ratio_spend_per_coupon_dollar"),
+         rrow("R4: spend winsorized at the 99th percentile", "ratio_R4_winsorized"),
+         rrow("R5: coupons from any source as denominator", "ratio_R5_all_coupon_denominator"),
+         rrow("Post hoc: totals over the campaign instead of weekly averages", "posthoc_ratio_cumulative"),
+         rrow("Post hoc: first-campaign coupons only, weekly", "posthoc_ratio_first_campaign_coupons"),
+         rrow("Post hoc: first-campaign coupons only, totals", "posthoc_ratio_cumulative_first_campaign_coupons"),
+         rrow("Post hoc: shared lines split between redemptions", "posthoc_ratio_split_valuation")])
+
+    specs = [("Planned (main)", m), ("R1: within prior-spend third", b2["R1_within_tercile"]),
+             ("R2: no follow-on campaign", b2["R2_no_followon_campaign"]),
+             ("R3: never-targeted controls only", b2["R3_never_treated_controls"])]
+    T["panel_robustness"] = table(
+        ["Total spend ($ per week)", "During campaign", "Weeks 1–4 after", "Weeks 5–8 after", "Pre-trend p"],
+        [[n] + [ec(r[f"att_spend|{w}"]) for w in ("during", "post1", "post2")]
+         + [num(r["event_study"]["spend"]["pretrend_p"])] for n, r in specs])
+
+    rows = []
+    for g, n in [(1, "Bottom third"), (2, "Middle third"), (3, "Top third")]:
+        r = b2[f"tercile_{g}"]
+        rows.append([n, str(r["n_treated"]), num(r["treated_mean_spend_pre"], 1)]
+                    + [ec(r[f"att_spend|{w}"]) for w in ("during", "post1", "post2")]
+                    + [ec(r["theta_inframarginal"]),
+                       f"{num(r['ratio_spend_per_coupon_dollar']['est'], 0)} "
+                       f"{ci(r['ratio_spend_per_coupon_dollar']['ci'], 0, r['ratio_spend_per_coupon_dollar']['ci_unbounded'])}",
+                       " / ".join(pct(r["treated_share_new_campaign"][w], 0) for w in ("during", "post1", "post2"))])
+    tb = b2["top_minus_bottom"]
+    p2 = b2["P2_ratio_top_minus_bottom"]
+    rows.append(["Top − bottom", "", ""] + [ec(tb[f"spend|{w}"]) for w in ("during", "post1", "post2")]
+                + [ec(b2["P1_theta_top_minus_bottom"]), f"{num(p2['est'], 0)} {ci(p2['ci'], 0, p2['ci_unbounded'])}", ""])
+    T["panel_by_third"] = table(
+        ["Pre-window spend", "Treated households", "Pre spend ($/week)", "Spend, during", "Spend, weeks 1–4 after",
+         "Spend, weeks 5–8 after", "θ", "Ratio to coupon value", "Starting another campaign (during / 1–4 / 5–8)"], rows)
+    T["panel_by_third_other"] = table(
+        ["Top − bottom third", "During campaign", "Weeks 1–4 after", "Weeks 5–8 after"],
+        [[n] + [ec(tb[f"{o}|{w}"], d) for w in ("during", "post1", "post2")]
+         for n, o, d in [("Spend on promoted products ($)", "spend_P", 2), ("Spend on other products ($)", "spend_other", 2),
+                         ("Campaign coupon value ($)", "coupon_campaign", 3), ("Coupon value, any source ($)", "coupon_all", 3)]])
+
+    sfx = "_sample_active_in_base_weeks"
+    n = b4["n_household_stacks"]
+    T["placebo"] = table(
+        ["Placebo: weeks −4..−1 against weeks −8..−5, no campaign yet", "Main sample", "Sample active in weeks −8..−5"],
+        [["Household-stacks", f"{n['main']:,}", f"{n['active_in_base_weeks']:,}"],
+         ["No split", ec(b4["overall_by_stack"][0]), ec(b4["overall_by_stack" + sfx][0])],
+         ["Within prior-spend third", ec(b4["overall_within_tercile"][0]), ec(b4["overall_within_tercile" + sfx][0])],
+         ["Bottom / middle / top third", " / ".join(num(x["est"]) for x in b4["by_tercile"]),
+          " / ".join(num(x["est"]) for x in b4["by_tercile" + sfx])]])
+
+    lt, pr = b5["linear_pretrend_adjusted"], b5["proportional"]
+    T["trend_sensitivity"] = table(
+        ["Assumption about the untreated trend", "During campaign", "Weeks 1–4 after", "Weeks 5–8 after"],
+        [["Planned: common dollar trends, total spend"] + [ec(m[f"att_spend|{w}"]) for w in ("during", "post1", "post2")],
+         ["Post hoc: linear pre-trend continues, total spend"] + [ec(lt[f"spend|{w}"]) for w in ("during", "post1", "post2")],
+         ["… promoted products"] + [ec(lt[f"spend_P|{w}"]) for w in ("during", "post1", "post2")],
+         ["… other products"] + [ec(lt[f"spend_other|{w}"]) for w in ("during", "post1", "post2")],
+         ["Post hoc: common percentage trends, total spend"] + [ec(pr[w]) for w in ("during", "post1", "post2")]])
+
+    ty, lo = b5["theta_by_campaign_type"], b5["theta_leave_one_stack_out"]
+    T["theta_concentration"] = table(
+        ["Sample", "Treated households", "θ"],
+        [["All 12 stacks", str(b2["n_treated"]), ec(m["theta_inframarginal"])],
+         ["Type A stacks only (11, 15)", str(ty["A"]["n_treated"]), ec(ty["A"]["theta"])],
+         ["Type B and C stacks only", str(ty["BC"]["n_treated"]), ec(ty["BC"]["theta"])],
+         [f"Without stack 11 ({pct(lo['11']['share_of_treated_promoted_spend'], 0)} of treated promoted-product spend)",
+          str(b2["n_treated"] - lo["11"]["n_treated_dropped"]), ec(lo["11"]["theta"])],
+         [f"Without stack 15 ({pct(lo['15']['share_of_treated_promoted_spend'], 0)} of treated promoted-product spend)",
+          str(b2["n_treated"] - lo["15"]["n_treated_dropped"]), ec(lo["15"]["theta"])]])
+    return T
+
+
+def main():
+    T = build()
+    (R / "tables.md").write_text("\n\n".join(f"### {k}\n\n{v}" for k, v in T.items()) + "\n", encoding="utf-8")
+    p = ROOT / "README.md"
+    s = p.read_text(encoding="utf-8")
+    for k, v in T.items():
+        pat = re.compile(rf"(<!-- table:{k} -->\n).*?(<!-- /table:{k} -->)", re.S)  # blank lines keep the table a block
+        if not pat.search(s):
+            print("no marker in README for", k)
+            continue
+        s = pat.sub(lambda mm: mm.group(1) + "\n" + v + "\n\n" + mm.group(2), s)
+    p.write_text(s, encoding="utf-8")
+    print("tables written:", ", ".join(T))
+
+
+if __name__ == "__main__":
+    main()

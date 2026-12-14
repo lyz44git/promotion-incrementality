@@ -12,6 +12,10 @@ import statsmodels.api as sm
 import statsmodels.formula.api as smf
 from scipy import stats
 
+import sys
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+from jsonio import write_json  # noqa: E402
+
 ROOT = Path(__file__).resolve().parents[1]
 CFG = json.loads((ROOT / "code" / "config.json").read_text())
 RES = ROOT / "results"
@@ -48,7 +52,11 @@ def balance(h):
     null = sm.MNLogit(y, np.ones((len(y), 1))).fit(disp=0)
     lr = 2 * (full.llf - null.llf)
     dof = (Xc.shape[1] - 1) * 2
-    return bal, {"lr_stat": lr, "df": dof, "p": float(stats.chi2.sf(lr, dof))}
+    cat = {}
+    for c in COVS_CAT:  # one test per whole categorical variable
+        chi2, pval, df_c, _ = stats.chi2_contingency(pd.crosstab(h["arm"], h[c]))
+        cat[c] = {"chi2": float(chi2), "df": int(df_c), "p": float(pval)}
+    return bal, {"lr_stat": lr, "df": dof, "p": float(stats.chi2.sf(lr, dof)), "categorical_chi2": cat}
 
 
 def diff_hc2(y_t, y_c):
@@ -84,28 +92,33 @@ def summarize(h, treat_arms):
 
 
 def bootstrap(h, treat_arms, B, seed):
-    """Arm-stratified bootstrap of theta and ATT overall and by tercile."""
+    """Bootstrap of theta and ATT overall and by tercile, stratified by the original randomization arms: each of
+    the men's, women's and no-e-mail arms is resampled at its own size, so the pooled "any e-mail" group keeps the
+    realized mix of the two e-mail arms in every draw."""
     rng = np.random.default_rng(seed)
     d = h[h["arm"].isin(treat_arms + ["C"])].reset_index(drop=True)
-    T = d["arm"].isin(treat_arms).to_numpy()
-    spend = d["spend"].to_numpy(float)
-    conv = d["conversion"].to_numpy(float)
+    arm = d["arm"].to_numpy()
+    y = {"spend": d["spend"].to_numpy(float), "conv": d["conversion"].to_numpy(float),
+         "visit": d["visit"].to_numpy(float)}
     terc = d["tercile"].to_numpy()
-    idx_t, idx_c = np.flatnonzero(T), np.flatnonzero(~T)
+    idx_arms = [np.flatnonzero(arm == a) for a in treat_arms]
+    idx_c = np.flatnonzero(arm == "C")
     keys = ["all", 1, 2, 3]
-    draws = {k: {"theta_spend": [], "theta_conv": [], "att_spend": [], "att_conv": []} for k in keys}
+    names = ["theta_spend", "theta_conv", "att_spend", "att_conv", "att_visit"]
+    draws = {k: {n: [] for n in names} for k in keys}
     for _ in range(B):
-        it = rng.choice(idx_t, size=len(idx_t), replace=True)
+        it = np.concatenate([rng.choice(ix, size=len(ix), replace=True) for ix in idx_arms])
         ic = rng.choice(idx_c, size=len(idx_c), replace=True)
         for k in keys:
             st = it if k == "all" else it[terc[it] == k]
             sc = ic if k == "all" else ic[terc[ic] == k]
-            ms_t, ms_c = spend[st].mean(), spend[sc].mean()
-            mc_t, mc_c = conv[st].mean(), conv[sc].mean()
+            ms_t, ms_c = y["spend"][st].mean(), y["spend"][sc].mean()
+            mc_t, mc_c = y["conv"][st].mean(), y["conv"][sc].mean()
             draws[k]["theta_spend"].append(ms_c / ms_t)
             draws[k]["theta_conv"].append(mc_c / mc_t)
             draws[k]["att_spend"].append(ms_t - ms_c)
             draws[k]["att_conv"].append(mc_t - mc_c)
+            draws[k]["att_visit"].append(y["visit"][st].mean() - y["visit"][sc].mean())
     draws = {k: {m: np.array(v) for m, v in dd.items()} for k, dd in draws.items()}
     return draws
 
@@ -141,6 +154,8 @@ def main():
                      "att_spend": sk["spend"]["diff"], "att_spend_ci": pct_ci(dr[k]["att_spend"]),
                      "conv_T": sk["conversion"]["mean_T"], "conv_C": sk["conversion"]["mean_C"],
                      "att_conv": sk["conversion"]["diff"], "att_conv_ci": pct_ci(dr[k]["att_conv"]),
+                     "visit_T": sk["visit"]["mean_T"], "visit_C": sk["visit"]["mean_C"],
+                     "att_visit": sk["visit"]["diff"], "att_visit_ci": pct_ci(dr[k]["att_visit"]),
                      "theta_spend": sk["theta_spend"], "theta_spend_ci": pct_ci(dr[k]["theta_spend"]),
                      "theta_conv": sk["theta_conv"], "theta_conv_ci": pct_ci(dr[k]["theta_conv"])}
             rows.append({"arm": name, "tercile": k, **{kk: (vv if not isinstance(vv, list) else None)
@@ -148,7 +163,8 @@ def main():
                          "theta_spend_lo": by[k]["theta_spend_ci"][0], "theta_spend_hi": by[k]["theta_spend_ci"][1],
                          "theta_conv_lo": by[k]["theta_conv_ci"][0], "theta_conv_hi": by[k]["theta_conv_ci"][1],
                          "att_spend_lo": by[k]["att_spend_ci"][0], "att_spend_hi": by[k]["att_spend_ci"][1],
-                         "att_conv_lo": by[k]["att_conv_ci"][0], "att_conv_hi": by[k]["att_conv_ci"][1]})
+                         "att_conv_lo": by[k]["att_conv_ci"][0], "att_conv_hi": by[k]["att_conv_ci"][1],
+                         "att_visit_lo": by[k]["att_visit_ci"][0], "att_visit_hi": by[k]["att_visit_ci"][1]})
         dts = dr[3]["theta_spend"] - dr[1]["theta_spend"]
         dtc = dr[3]["theta_conv"] - dr[1]["theta_conv"]
         das = dr[3]["att_spend"] - dr[1]["att_spend"]
@@ -156,9 +172,12 @@ def main():
         s["P1_theta_spend_top_minus_bottom"] = {"est": by[3]["theta_spend"] - by[1]["theta_spend"], "ci": pct_ci(dts)}
         s["P1_theta_conv_top_minus_bottom"] = {"est": by[3]["theta_conv"] - by[1]["theta_conv"], "ci": pct_ci(dtc)}
         s["att_spend_top_minus_bottom"] = {"est": by[3]["att_spend"] - by[1]["att_spend"], "ci": pct_ci(das)}
+        for nm in ["att_conv", "att_visit"]:
+            s[f"{nm}_top_minus_bottom"] = {"est": by[3][nm] - by[1][nm], "ci": pct_ci(dr[3][nm] - dr[1][nm])}
+        s["bootstrap"] = {"draws": B, "strata": "original randomization arms: " + ", ".join(arms + ["C"])}
         res[name] = s
     pd.DataFrame(rows).to_csv(RES / "a1_by_tercile.csv", index=False)
-    (RES / "a1_hillstrom.json").write_text(json.dumps(res, indent=2, default=float))
+    write_json(RES / "a1_hillstrom.json", res)
     # compact console summary for the log
     for name in ["any", "M", "W"]:
         s = res[name]

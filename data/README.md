@@ -36,7 +36,8 @@ as read-only.
 | `products.rda` | 869,019 | `a80c6df33623b4af296ae9f317a6647e369db7e8ce7e7baed0e1bf44b9d979e5` |
 | `transactions.rds` | 12,775,661 | `1fa0700033f1e5d9bb6b09e2be063d8d68474d346e95c50f2833e09d083e0007` |
 
-The five small `.rda` files are byte-identical to those in the CRAN source tarball `completejourney_1.1.1.tar.gz`.
+The six `.rda` files are byte-identical to those in the CRAN source tarball `completejourney_1.1.1.tar.gz` (checked
+2026-12-13 and again 2026-12-14). The full transaction file `transactions.rds` is not in the tarball.
 
 ```bash
 mkdir -p data/raw/completejourney data/raw/hillstrom

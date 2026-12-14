@@ -40,6 +40,51 @@
       ]
     }
   ],
+  "overall_by_stack_sample_active_in_base_weeks": [
+    {
+      "est": -0.15578436487157063,
+      "ci": [
+        -2.4833734011436315,
+        2.5372880081601648
+      ]
+    }
+  ],
+  "overall_within_tercile_sample_active_in_base_weeks": [
+    {
+      "est": 7.857774549451689,
+      "ci": [
+        4.720688395688335,
+        10.938311194193094
+      ]
+    }
+  ],
+  "by_tercile_sample_active_in_base_weeks": [
+    {
+      "est": 5.714232494852123,
+      "ci": [
+        2.272901498302033,
+        9.887543088444087
+      ]
+    },
+    {
+      "est": 10.983197251101123,
+      "ci": [
+        7.207774093783783,
+        14.638165090577951
+      ]
+    },
+    {
+      "est": 7.094428594778289,
+      "ci": [
+        2.4666724110005016,
+        11.763570767934844
+      ]
+    }
+  ],
+  "n_household_stacks": {
+    "main": 11387,
+    "active_in_base_weeks": 9308
+  },
   "planned_tercile_composition": {
     "t1_control": {
       "mean": 2.94,

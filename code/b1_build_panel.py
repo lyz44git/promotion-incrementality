@@ -10,6 +10,10 @@ from pathlib import Path
 import numpy as np
 import pandas as pd
 
+import sys
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+from jsonio import write_json  # noqa: E402
+
 ROOT = Path(__file__).resolve().parents[1]
 CFG = json.loads((ROOT / "code" / "config.json").read_text())["complete_journey"]
 I = ROOT / "data" / "interim"
@@ -35,21 +39,47 @@ def load():
 
 
 def value_redemptions(tr, cp, cr):
-    """Value each campaign coupon redemption; unlinked ones get the campaign mean linked value."""
-    key = ["household_id", "coupon_upc", "campaign_id", "redemption_date"]
-    lines = tr.loc[tr["coupon_disc"] > 0, ["household_id", "date", "product_id", "coupon_all"]]
-    link = (cr.merge(cp, on=["coupon_upc", "campaign_id"])
+    """Value each campaign coupon redemption (plan: sum of coupon_disc + coupon_match_disc on the household's
+    same-day transaction lines whose product the coupon covers); unlinked redemptions get the campaign mean linked
+    value. Lines and redemptions carry unique ids, so the result does not depend on row order.
+
+    value        the plan's rule. A line covered by two coupons redeemed on the same day counts for both.
+    value_split  post hoc sensitivity: such a line's discount is split equally between the redemptions it matches,
+                 so linked values add up to the discounts on the matched lines."""
+    tr = tr.reset_index(drop=True)
+    lines = tr.loc[tr["coupon_disc"] > 0, ["household_id", "date", "product_id", "coupon_all"]].copy()
+    lines["line_id"] = lines.index
+    cr = cr.reset_index(drop=True)
+    cr["red_id"] = cr.index
+    cpu = cp.drop_duplicates(["coupon_upc", "campaign_id", "product_id"])  # the coupon table repeats some rows
+    link = (cr.merge(cpu, on=["coupon_upc", "campaign_id"])
               .merge(lines, left_on=["household_id", "redemption_date", "product_id"],
-                     right_on=["household_id", "date", "product_id"]))
-    # a transaction line can match more than one coupon of the same household-day; count each line once per coupon
-    linked = link.drop_duplicates(key + ["product_id"]).groupby(key)["coupon_all"].sum().rename("value")
-    cr = cr.merge(linked.reset_index(), on=key, how="left")
+                     right_on=["household_id", "date", "product_id"])
+              .drop_duplicates(["red_id", "line_id"]))
+    n_red = link.groupby("line_id")["red_id"].transform("nunique")
+    link["split"] = link["coupon_all"] / n_red
+    v = link.groupby("red_id").agg(value=("coupon_all", "sum"), value_split=("split", "sum"))
+    cr = cr.merge(v, left_on="red_id", right_index=True, how="left")
     cr["linked"] = cr["value"].notna()
-    camp_mean = cr.groupby("campaign_id")["value"].mean()
-    overall = cr["value"].mean()
-    cr["value"] = cr["value"].fillna(cr["campaign_id"].map(camp_mean)).fillna(overall)
-    return cr, {"redemptions": int(len(cr)), "linked": int(cr["linked"].sum()),
-                "mean_linked_value": float(overall), "total_value": float(cr["value"].sum())}
+    for c in ["value", "value_split"]:
+        camp_mean = cr.groupby("campaign_id")[c].mean()
+        cr[c] = cr[c].fillna(cr["campaign_id"].map(camp_mean)).fillna(cr.loc[cr["linked"], c].mean())
+    info = {"redemptions": int(len(cr)), "linked": int(cr["linked"].sum()),
+            "mean_linked_value": float(cr.loc[cr["linked"], "value"].mean()),
+            "total_value": float(cr["value"].sum()),
+            "mean_linked_value_split": float(cr.loc[cr["linked"], "value_split"].mean()),
+            "total_value_split": float(cr["value_split"].sum()),
+            "duplicate_rows_in_coupon_table": int(len(cp) - len(cpu)),
+            "duplicate_redemption_keys": int(cr.duplicated(["household_id", "coupon_upc", "campaign_id",
+                                                             "redemption_date"]).sum()),
+            "matched_lines": int(link["line_id"].nunique()),
+            "matched_lines_shared_by_two_or_more_redemptions": int((link.groupby("line_id")["red_id"].nunique() > 1).sum()),
+            "redemption_product_pairs_with_more_than_one_line": int((link.groupby(["red_id", "product_id"]).size() > 1).sum()),
+            "lines_per_linked_redemption": float(len(link) / link["red_id"].nunique()),
+            "retailer_match_share_of_linked_discount": float(
+                tr.loc[link["line_id"].unique(), "coupon_match_disc"].sum()
+                / tr.loc[link["line_id"].unique(), ["coupon_disc", "coupon_match_disc"]].sum().sum())}
+    return cr, info
 
 
 def main():
@@ -62,7 +92,13 @@ def main():
     starts = sorted(first.dropna().unique())
 
     hh_day = tr.groupby(["household_id", "date"]).agg(trips=("basket_id", "nunique")).reset_index()
-    red_day = cr.groupby(["household_id", "redemption_date"])["value"].sum().rename("coupon_campaign").reset_index()
+    # redemptions per household, day and campaign: value under the plan's rule, the split rule, and the imputed part
+    cr["imputed_value"] = np.where(cr["linked"], 0.0, cr["value"])
+    red_day = (cr.groupby(["household_id", "redemption_date", "campaign_id"])
+                 .agg(coupon_campaign=("value", "sum"), coupon_campaign_split=("value_split", "sum"),
+                      coupon_imputed=("imputed_value", "sum"), n_red=("value", "size"),
+                      n_unlinked=("linked", lambda x: int((~x).sum()))).reset_index())
+    main_red = []
 
     stack_rows, panels, attrs = [], [], []
     for sid, s in enumerate(starts):
@@ -101,7 +137,15 @@ def main():
         r = red_day[(red_day["redemption_date"] >= w0) & (red_day["redemption_date"] <= w1)
                     & red_day["household_id"].isin(keep)].copy()
         r["k"] = ((r["redemption_date"] - s).dt.days // 7).astype(int)
-        g = g.join(r.groupby(["household_id", "k"])["coupon_campaign"].sum(), how="outer")
+        # coupon_campaign: coupons of any direct-marketing campaign (plan). coupon_first: only the coupons of the
+        # campaigns that start on s, the household's first campaign(s) (post hoc split of the same total).
+        r["coupon_first"] = np.where(r["campaign_id"].isin(cids), r["coupon_campaign"], 0.0)
+        g = g.join(r.groupby(["household_id", "k"])[["coupon_campaign", "coupon_campaign_split", "coupon_first"]].sum(),
+                   how="outer")
+        rd = r[(r["k"] >= 0) & (r["k"] < Ds) & r["household_id"].isin(cohort)]
+        main_red.append({"stack": sid, "n_red": int(rd["n_red"].sum()), "n_unlinked": int(rd["n_unlinked"].sum()),
+                         "value": float(rd["coupon_campaign"].sum()), "imputed": float(rd["coupon_imputed"].sum()),
+                         "value_first": float(rd["coupon_first"].sum())})
         full = pd.MultiIndex.from_product([keep, range(-PRE, H)], names=["household_id", "k"])
         g = g.reindex(full).fillna(0.0).reset_index()
         g["spend_other"] = g["spend"] - g["spend_P"]
@@ -137,12 +181,21 @@ def main():
     attrs.to_parquet(D / "hh_stack.parquet", index=False)
     st = pd.DataFrame(stack_rows)
     st.to_csv(ROOT / "results" / "b1_stacks.csv", index=False)
-    info = {"redemption_valuation": red_info, "panel_rows": int(len(panel)),
+    mr = pd.DataFrame(main_red)
+    tr_hh = set(attrs.loc[attrs["treated"], "household_id"])
+    co_hh = set(attrs.loc[~attrs["treated"], "household_id"])
+    during = {"redemptions_by_treated_in_during_window": int(mr["n_red"].sum()),
+              "share_of_those_redemptions_unlinked": float(mr["n_unlinked"].sum() / mr["n_red"].sum()),
+              "share_of_their_value_imputed": float(mr["imputed"].sum() / mr["value"].sum()),
+              "share_of_their_value_from_first_campaign": float(mr["value_first"].sum() / mr["value"].sum())}
+    info = {"redemption_valuation": red_info, "main_sample_redemptions": during,
+            "households_treated_in_one_stack_and_control_in_another": int(len(tr_hh & co_hh)),
+            "panel_rows": int(len(panel)),
             "household_stacks": int(len(attrs)), "treated_households": int(attrs["treated"].sum()),
             "distinct_households": int(attrs["household_id"].nunique()),
             "distinct_control_households": int(attrs.loc[~attrs["treated"], "household_id"].nunique()),
             "feasible_stacks": int(st["feasible"].sum())}
-    (ROOT / "results" / "b1_panel_info.json").write_text(json.dumps(info, indent=2))
+    write_json(ROOT / "results" / "b1_panel_info.json", info)
     print(json.dumps(info, indent=2))
 
 

@@ -20,6 +20,7 @@ from scipy import stats
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "code"))
 from stacked import Stacked, ci  # noqa: E402
+from jsonio import write_json  # noqa: E402
 import b2_estimate as b2  # noqa: E402
 
 CFG = json.loads((ROOT / "code" / "config.json").read_text())
@@ -92,7 +93,7 @@ def trend_adjusted(meta, delta, level, names):
             "post2": float((Dt + 5.5).mean())}
     pre_k = np.array([k for k in KS if k < 0], float)
     out = {"kbar": kbar}
-    for o in ["spend", "spend_P"]:
+    for o in ["spend", "spend_P", "spend_other"]:
         cols = [ix[f"{o}|k{int(k)}"] for k in pre_k]
 
         def slope(b):
@@ -132,13 +133,33 @@ def theta_by_type(meta, delta, level, names):
     return out
 
 
+def theta_leave_one_stack_out(meta, delta, level, names):
+    """Added after the first release: theta with each stack dropped in turn, and each stack's share of the
+    treated households' promoted-product spend (the denominator of theta)."""
+    full = b2.run(meta, delta, level, names)
+    i = full["ix"]["spend_P|during"]
+    tr = meta["treated"].to_numpy()
+    lvl = level[:, i]
+    tot = lvl[tr].sum()
+    out = {}
+    for sid in sorted(meta["stack"].unique()):
+        rows = meta["stack"] != sid
+        s, _ = b2.summ(b2.run(meta, delta, level, names, rows=rows))
+        m = (meta["stack"] == sid).to_numpy() & tr
+        out[str(int(sid))] = {"n_treated_dropped": int(m.sum()),
+                              "share_of_treated_promoted_spend": float(lvl[m].sum() / tot),
+                              "theta": s["theta_inframarginal"], "att_spend_during": s["att_spend|during"]}
+    return out
+
+
 def main():
     meta, delta, level, names, _ = b2.build_features()
     res = {"note": "POST HOC; not in the analysis plan",
            "proportional": proportional(),
            "linear_pretrend_adjusted": trend_adjusted(meta, delta, level, names),
-           "theta_by_campaign_type": theta_by_type(meta, delta, level, names)}
-    (ROOT / "results" / "b5_posthoc_sensitivity.json").write_text(json.dumps(res, indent=2))
+           "theta_by_campaign_type": theta_by_type(meta, delta, level, names),
+           "theta_leave_one_stack_out": theta_leave_one_stack_out(meta, delta, level, names)}
+    write_json(ROOT / "results" / "b5_posthoc_sensitivity.json", res)
     pr = res["proportional"]
     print("multiplicative:", {k: (round(v["est"], 3), [round(x, 3) for x in v["ci"]]) for k, v in pr.items()
                               if k.split("_")[0] in ("during", "post1", "post2", "placebo")},
@@ -146,6 +167,10 @@ def main():
     print("multiplicative pre coefs:", [round(pr[f"k{k}"]["est"], 2) for k in KS if k < 0])
     print("trend-adjusted:", json.dumps(res["linear_pretrend_adjusted"], indent=1))
     print("theta by type:", json.dumps(res["theta_by_campaign_type"], indent=1))
+    print("theta leave-one-stack-out:", {k: (v["n_treated_dropped"], round(v["share_of_treated_promoted_spend"], 3),
+                                             round(v["theta"]["est"], 3), [round(x, 3) for x in v["theta"]["ci"]],
+                                             round(v["att_spend_during"]["est"], 2))
+                                         for k, v in res["theta_leave_one_stack_out"].items()})
 
 
 if __name__ == "__main__":

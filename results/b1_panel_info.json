@@ -3,8 +3,24 @@
     "redemptions": 2102,
     "linked": 1130,
     "mean_linked_value": 1.2214867256637167,
-    "total_value": 2572.2612123330564
+    "total_value": 2572.2612123330564,
+    "mean_linked_value_split": 1.1773805309734513,
+    "total_value_split": 2482.541025090016,
+    "duplicate_rows_in_coupon_table": 4872,
+    "duplicate_redemption_keys": 0,
+    "matched_lines": 1173,
+    "matched_lines_shared_by_two_or_more_redemptions": 47,
+    "redemption_product_pairs_with_more_than_one_line": 0,
+    "lines_per_linked_redemption": 1.079646017699115,
+    "retailer_match_share_of_linked_discount": 0.1355265927061724
   },
+  "main_sample_redemptions": {
+    "redemptions_by_treated_in_during_window": 222,
+    "share_of_those_redemptions_unlinked": 0.5315315315315315,
+    "share_of_their_value_imputed": 0.5497392881683882,
+    "share_of_their_value_from_first_campaign": 0.8507456890094087
+  },
+  "households_treated_in_one_stack_and_control_in_another": 139,
   "panel_rows": 249632,
   "household_stacks": 11387,
   "treated_households": 949,

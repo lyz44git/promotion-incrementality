@@ -14,11 +14,13 @@ from scipy import stats
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "code"))
 from stacked import Stacked, ci  # noqa: E402
+from jsonio import write_json  # noqa: E402
 
 CFG = json.loads((ROOT / "code" / "config.json").read_text())
 CJ = CFG["complete_journey"]
 B, SEED = CJ["bootstrap_draws"], CFG["seed"]
-OUT = ["spend", "spend_P", "spend_other", "trips", "coupon_all", "coupon_campaign", "spend_w"]
+OUT = ["spend", "spend_P", "spend_other", "trips", "coupon_all", "coupon_campaign", "spend_w",
+       "coupon_first", "coupon_campaign_split"]  # the last two were added after the first release (post hoc)
 PERIODS = ["during", "post1", "post2"]
 KS = list(range(-CJ["pre_weeks"], 13))  # all stacks cover k = -8..12
 
@@ -55,10 +57,11 @@ def build_features():
             cols_delta.append(f[(o, k)] - f[(o, -1)])
             cols_level.append(f[(o, k)])
     # share of treated households redeeming any campaign coupon in the during window
-    names.append("any_redemption|during")
-    anyred = (f[("coupon_campaign", "during")] > 0).astype(float)
-    cols_delta.append(anyred)
-    cols_level.append(anyred)
+    for nm, col in [("any_redemption|during", "coupon_campaign"), ("any_first_redemption|during", "coupon_first")]:
+        names.append(nm)
+        anyred = (f[(col, "during")] > 0).astype(float)
+        cols_delta.append(anyred)
+        cols_level.append(anyred)
     delta = np.column_stack([np.asarray(c, float) for c in cols_delta])
     level = np.column_stack([np.asarray(c, float) for c in cols_level])
     meta = pd.DataFrame({c: f[(c, "")].to_numpy() for c in
@@ -76,6 +79,16 @@ def qci(x):
     x = np.asarray(x, float)
     x = x[~np.isnan(x)]
     return [float(v) for v in np.percentile(x, [2.5, 97.5], method="inverted_cdf")]
+
+
+def ratio_summary(est, draws, den_draws):
+    """Ratio estimate with a percentile interval and the diagnostics needed to read it: an interval end that is
+    infinite is written as null and flagged, and the shares of draws with a non-positive denominator and with a
+    non-finite ratio are reported."""
+    lo, hi = qci(draws)
+    return {"est": float(est), "ci": [lo, hi], "ci_unbounded": [bool(np.isinf(lo)), bool(np.isinf(hi))],
+            "share_draws_denominator_le_0": float((den_draws <= 0).mean()),
+            "share_draws_not_finite": float((~np.isfinite(draws)).mean())}
 
 
 def run(meta, delta, level, names, rows=None, cell="stack", groups=None):
@@ -115,12 +128,20 @@ def summ(r, g=0):
     def ratio(num, den):
         with np.errstate(divide="ignore", invalid="ignore"):
             r = batt[:, num] / batt[:, den]
-        return {"est": float(att[num] / att[den]), "ci": qci(r),
-                "share_draws_denominator_le_0": float((batt[:, den] <= 0).mean())}, r
+            e = att[num] / att[den]
+        return ratio_summary(e, r, batt[:, den]), r
 
     out["ratio_spend_per_coupon_dollar"], brat = ratio(i_s, i_c)
     out["ratio_R4_winsorized"], _ = ratio(i_w, i_c)
     out["ratio_R5_all_coupon_denominator"], _ = ratio(i_s, i_a)
+    # POST HOC (added after the first release): the same ratio on campaign totals instead of weekly averages
+    # (campaigns last 5 to 9 weeks, so the two weight stacks differently), and with other coupon denominators
+    out["posthoc_ratio_cumulative"], _ = ratio(ix["spend|cum_during"], ix["coupon_campaign|cum_during"])
+    out["posthoc_ratio_first_campaign_coupons"], _ = ratio(i_s, ix["coupon_first|during"])
+    out["posthoc_ratio_cumulative_first_campaign_coupons"], _ = ratio(ix["spend|cum_during"],
+                                                                      ix["coupon_first|cum_during"])
+    out["posthoc_ratio_split_valuation"], _ = ratio(i_s, ix["coupon_campaign_split|during"])
+    out["treated_share_redeeming_first_campaign_during"] = tmean("any_first_redemption|during")
     th = 1 - att[i_p] / tm[i_p]
     bth = 1 - batt[:, i_p] / btm[:, i_p]
     out["theta_inframarginal"] = {"est": float(th), "ci": [float(x) for x in ci(bth)]}
@@ -133,15 +154,21 @@ def summ(r, g=0):
         pre_idx = [j for j, k in enumerate(KS) if k <= -2]
         v = np.cov(bb[:, pre_idx], rowvar=False)
         bp = b[pre_idx]
-        wald = float(bp @ np.linalg.pinv(v) @ bp)
-        es[o] = {"k": KS, "beta": b.tolist(), "lo": ci(bb)[0].tolist(), "hi": ci(bb)[1].tolist(),
-                 "pretrend_wald": wald, "pretrend_df": len(pre_idx),
-                 "pretrend_p": float(stats.chi2.sf(wald, len(pre_idx)))}
+        es[o] = {"k": KS, "beta": b.tolist(), "lo": ci(bb)[0].tolist(), "hi": ci(bb)[1].tolist()}
+        rank = int(np.linalg.matrix_rank(v))
+        if rank < len(pre_idx):  # no pre-period variation (campaign coupons are zero before the campaign)
+            es[o].update({"pretrend_wald": None, "pretrend_df": rank, "pretrend_p": None,
+                          "pretrend_status": "not computable: pre-period covariance is rank-deficient"})
+        else:
+            wald = float(bp @ np.linalg.pinv(v) @ bp)
+            es[o].update({"pretrend_wald": wald, "pretrend_df": len(pre_idx),
+                          "pretrend_p": float(stats.chi2.sf(wald, len(pre_idx))), "pretrend_status": "ok"})
     out["event_study"] = es
     se = out["att_spend|during"]["se"]
-    out["mde_spend_during_80pct"] = float(2.8 * se)
+    out["mde_spend_during_80pct"] = float(2.8 * se)  # approximate: 2.8 x the realized bootstrap SE
     draws = {"ratio": brat, "theta": bth, "spend_during": batt[:, i_s], "spend_post1": batt[:, ix["spend|post1"]],
              "spend_post2": batt[:, ix["spend|post2"]]}
+    draws.update({f"att|{o}|{p}": batt[:, ix[f"{o}|{p}"]] for o in OUT for p in PERIODS})
     return out, draws
 
 
@@ -182,6 +209,9 @@ def main():
         s, d = summ(het, g)
         s["treated_mean_spend_pre"] = float(tr.loc[tr["tercile"] == g + 1, "pre_mean_spend"].mean())
         s["n_treated"] = int((tr["tercile"] == g + 1).sum())
+        tg = tr[tr["tercile"] == g + 1]
+        s["treated_share_new_campaign"] = {w: float((tg[f"new_camp_{w}"] > 0).mean())
+                                           for w in ["during", "post1", "post2"]}
         res[f"tercile_{g + 1}"] = s
         dr[g + 1] = d
         rows.append({"tercile": g + 1, "n_treated": s["n_treated"], "pre_mean_spend": s["treated_mean_spend_pre"],
@@ -192,10 +222,18 @@ def main():
     res["P1_theta_top_minus_bottom"] = {"est": res["tercile_3"]["theta_inframarginal"]["est"]
                                         - res["tercile_1"]["theta_inframarginal"]["est"],
                                         "ci": [float(x) for x in ci(dr[3]["theta"] - dr[1]["theta"])]}
+    with np.errstate(invalid="ignore"):
+        d_ratio = dr[3]["ratio"] - dr[1]["ratio"]
+    lo, hi = qci(d_ratio)
     res["P2_ratio_top_minus_bottom"] = {"est": res["tercile_3"]["ratio_spend_per_coupon_dollar"]["est"]
                                         - res["tercile_1"]["ratio_spend_per_coupon_dollar"]["est"],
-                                        "ci": qci(dr[3]["ratio"] - dr[1]["ratio"]),
-                                        "share_draws_undefined": float(np.isnan(dr[3]["ratio"] - dr[1]["ratio"]).mean())}
+                                        "ci": [lo, hi], "ci_unbounded": [bool(np.isinf(lo)), bool(np.isinf(hi))],
+                                        "share_draws_not_finite": float((~np.isfinite(d_ratio)).mean())}
+    # the other planned estimands, top minus bottom third
+    res["top_minus_bottom"] = {
+        f"{o}|{per}": {"est": res["tercile_3"][f"att_{o}|{per}"]["est"] - res["tercile_1"][f"att_{o}|{per}"]["est"],
+                       "ci": [float(x) for x in ci(dr[3][f"att|{o}|{per}"] - dr[1][f"att|{o}|{per}"])]}
+        for o in ["spend", "spend_P", "spend_other", "coupon_campaign", "coupon_all"] for per in PERIODS}
     for per in ["during", "post1", "post2"]:
         res[f"spend_{per}_top_minus_bottom"] = {
             "est": res["tercile_3"][f"att_spend|{per}"]["est"] - res["tercile_1"][f"att_spend|{per}"]["est"],
@@ -206,13 +244,13 @@ def main():
                                                                "coupon_all", "coupon_campaign"]
                               for s in ["beta", "lo", "hi"]}}).to_csv(ROOT / "results" / "b2_event_study.csv",
                                                                        index=False)
-    (ROOT / "results" / "b2_estimates.json").write_text(json.dumps(res, indent=2))
+    write_json(ROOT / "results" / "b2_estimates.json", res)
 
     m = res["main"]
     print("treated", res["n_treated"], "stacks", res["stacks"], "pre mean spend treated", round(m["treated_mean_spend_pre"], 2))
     for o in ["spend", "spend_P", "spend_other", "trips", "coupon_all", "coupon_campaign", "spend_w"]:
         print(o, {p: (round(m[f"att_{o}|{p}"]["est"], 3), [round(x, 3) for x in m[f"att_{o}|{p}"]["ci"]])
-                  for p in PERIODS}, "| pretrend p", round(m["event_study"][o]["pretrend_p"], 3))
+                  for p in PERIODS}, "| pretrend p", m["event_study"][o]["pretrend_p"])
     print("cum during spend", m["att_spend|cum_during"], "campaign coupon $ cum", m["att_coupon_campaign|cum_during"])
     print("ratio", m["ratio_spend_per_coupon_dollar"], "theta", m["theta_inframarginal"],
           "share redeeming", round(m["treated_share_redeeming_during"], 3), "MDE", round(m["mde_spend_during_80pct"], 2))
@@ -223,6 +261,11 @@ def main():
               "pretrend p", round(r["event_study"]["spend"]["pretrend_p"], 3),
               "ratio", round(r["ratio_spend_per_coupon_dollar"]["est"], 2), "theta", round(r["theta_inframarginal"]["est"], 3))
     print("R4 winsorized ratio", m["ratio_R4_winsorized"], "R5", m["ratio_R5_all_coupon_denominator"])
+    for k in ["posthoc_ratio_cumulative", "posthoc_ratio_first_campaign_coupons",
+              "posthoc_ratio_cumulative_first_campaign_coupons", "posthoc_ratio_split_valuation"]:
+        print(k, m[k])
+    print("first-campaign coupons: cum", m["att_coupon_first|cum_during"], "share redeeming",
+          round(m["treated_share_redeeming_first_campaign_during"], 3))
     for g in [1, 2, 3]:
         r = res[f"tercile_{g}"]
         print(f"tercile {g}: n {r['n_treated']} pre {r['treated_mean_spend_pre']:.1f}",

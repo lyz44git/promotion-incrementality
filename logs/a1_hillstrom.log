@@ -1,8 +1,8 @@
-[any] spend T 1.250 C 0.653 ATT 0.597 (SE 0.113); conv ATT 0.0050; theta_spend 0.522 [0.394 0.674]; theta_conv 0.536 [0.438 0.646]
-   tercile 1: ATT spend 0.602 [0.234 0.967] theta_spend 0.458 [0.246 0.756] theta_conv 0.492 [0.317 0.713]
-   tercile 2: ATT spend 0.488 [0.16  0.812] theta_spend 0.510 [0.301 0.816] theta_conv 0.529 [0.349 0.776]
-   tercile 3: ATT spend 0.699 [0.26  1.145] theta_spend 0.574 [0.366 0.823] theta_conv 0.567 [0.41  0.744]
-   P1 spend top-bottom 0.116 [-0.243  0.451] | conv 0.075 [-0.191  0.321]
+[any] spend T 1.250 C 0.653 ATT 0.597 (SE 0.113); conv ATT 0.0050; theta_spend 0.522 [0.394 0.669]; theta_conv 0.536 [0.433 0.649]
+   tercile 1: ATT spend 0.602 [0.243 0.972] theta_spend 0.458 [0.241 0.747] theta_conv 0.492 [0.311 0.704]
+   tercile 2: ATT spend 0.488 [0.162 0.796] theta_spend 0.510 [0.304 0.804] theta_conv 0.529 [0.344 0.753]
+   tercile 3: ATT spend 0.699 [0.271 1.154] theta_spend 0.574 [0.367 0.825] theta_conv 0.567 [0.41  0.742]
+   P1 spend top-bottom 0.116 [-0.235  0.44 ] | conv 0.075 [-0.184  0.312]
 [M] spend T 1.423 C 0.653 ATT 0.770 (SE 0.145); conv ATT 0.0068; theta_spend 0.459 [0.34  0.611]; theta_conv 0.457 [0.367 0.563]
    tercile 1: ATT spend 0.556 [0.114 1.017] theta_spend 0.478 [0.24  0.858] theta_conv 0.461 [0.279 0.699]
    tercile 2: ATT spend 0.711 [0.285 1.175] theta_spend 0.417 [0.242 0.7  ] theta_conv 0.435 [0.288 0.64 ]
@@ -13,4 +13,4 @@
    tercile 2: ATT spend 0.267 [-0.069  0.612] theta_spend 0.656 [0.369 1.121] theta_conv 0.672 [0.429 1.039]
    tercile 3: ATT spend 0.356 [-0.133  0.866] theta_spend 0.726 [0.452 1.124] theta_conv 0.718 [0.51  0.996]
    P1 spend top-bottom 0.286 [-0.153  0.737] | conv 0.189 [-0.157  0.524]
-balance: min p 0.218 channel_Phone joint {'lr_stat': np.float64(11.130115421547089), 'df': 18, 'p': 0.8887537346083328}
+balance: min p 0.218 channel_Phone joint {'lr_stat': np.float64(11.130115421547089), 'df': 18, 'p': 0.8887537346083328, 'categorical_chi2': {'zip_code': {'chi2': 2.871942208925141, 'df': 4, 'p': 0.5794791381657297}, 'channel': {'chi2': 3.6324016175409097, 'df': 4, 'p': 0.45803390781197906}}}

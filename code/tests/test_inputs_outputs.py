@@ -1,0 +1,119 @@
+"""Checks of redemption valuation, the randomized-test bootstrap, ratio intervals and the saved results.
+Run from the project root: python3 -m pytest -q code/tests
+Synthetic data here are test fixtures only; no reported result uses them.
+"""
+import json
+import sys
+from pathlib import Path
+
+import numpy as np
+import pandas as pd
+import pytest
+
+ROOT = Path(__file__).resolve().parents[2]
+sys.path.insert(0, str(ROOT / "code"))
+import a1_hillstrom as a1  # noqa: E402
+import b1_build_panel as b1  # noqa: E402
+import b2_estimate as b2  # noqa: E402
+from stacked import Stacked  # noqa: E402
+
+
+def _valuation_fixture():
+    d = pd.Timestamp("2017-05-01")
+    tr = pd.DataFrame({
+        "household_id": ["h1", "h1", "h1", "h1", "h2"],
+        "date": [d, d, d, d, d],
+        "product_id": ["p1", "p1", "p2", "p9", "p1"],        # h1 buys p1 on two lines
+        "coupon_disc": [1.0, 0.5, 2.0, 0.0, 0.0],
+        "coupon_match_disc": [0.0, 0.25, 0.0, 0.0, 0.0]})
+    tr["coupon_all"] = tr["coupon_disc"] + tr["coupon_match_disc"]
+    cp = pd.DataFrame({"coupon_upc": ["u1", "u1", "u2", "u2", "u3"], "campaign_id": ["c1", "c1", "c1", "c1", "c2"],
+                       "product_id": ["p1", "p1", "p2", "p1", "p7"]})      # u1-p1 repeated; u2 also covers p1
+    cr = pd.DataFrame({"household_id": ["h1", "h1", "h2"], "coupon_upc": ["u1", "u2", "u3"],
+                       "campaign_id": ["c1", "c1", "c2"], "redemption_date": [d, d, d]})
+    return tr, cp, cr
+
+
+def test_redemption_values_follow_the_plan_rule_and_ignore_row_order():
+    tr, cp, cr = _valuation_fixture()
+    out, info = b1.value_redemptions(tr, cp, cr)
+    v = out.set_index("coupon_upc")
+    assert v.loc["u1", "value"] == pytest.approx(1.75)          # both p1 lines: 1.0 + 0.75
+    assert v.loc["u2", "value"] == pytest.approx(3.75)          # p2 line + both p1 lines
+    assert not v.loc["u3", "linked"]                             # no covered line: imputed
+    assert v.loc["u3", "value"] == pytest.approx((1.75 + 3.75) / 2)
+    # split rule: the two p1 lines are shared by u1 and u2, so linked values add up to the matched discounts
+    assert v.loc[["u1", "u2"], "value_split"].sum() == pytest.approx(1.0 + 0.75 + 2.0)
+    assert info["matched_lines_shared_by_two_or_more_redemptions"] == 2
+    assert info["redemption_product_pairs_with_more_than_one_line"] == 2
+    for seed in range(5):                                        # any row order gives the same values
+        rng = np.random.default_rng(seed)
+        o2, _ = b1.value_redemptions(tr.sample(frac=1, random_state=seed), cp.sample(frac=1, random_state=seed),
+                                     cr.iloc[rng.permutation(len(cr))])
+        o2 = o2.set_index("coupon_upc").loc[v.index]
+        assert np.allclose(o2["value"], v["value"]) and np.allclose(o2["value_split"], v["value_split"])
+
+
+def test_pooled_email_bootstrap_keeps_each_randomization_arm_at_its_size():
+    # spend is constant within arm, so the pooled e-mail mean is the same in every draw only if the men's and
+    # women's arms are each resampled at their own size
+    h = pd.DataFrame({"arm": ["M"] * 10 + ["W"] * 30 + ["C"] * 20,
+                      "spend": [1.0] * 10 + [3.0] * 30 + [1.0] * 20,
+                      "conversion": [1.0] * 60, "visit": [1.0] * 60, "tercile": [1, 2, 3] * 20})
+    dr = a1.bootstrap(h, ["M", "W"], 50, 1)
+    assert np.allclose(dr["all"]["theta_spend"], 1.0 / 2.5)
+
+
+def test_household_in_two_stacks_is_resampled_with_all_its_copies():
+    rng = np.random.default_rng(3)
+    stack = np.array([0] * 6 + [1] * 6)
+    treated = np.array([1, 1, 0, 0, 0, 0, 1, 1, 1, 0, 0, 0], bool)
+    hh = np.array(["a", "b", "x", "c", "d", "e", "x", "f", "g", "h", "i", "j"])  # x: control in 0, treated in 1
+    delta = rng.normal(size=(12, 1))
+    m = Stacked(stack, treated, hh, delta, delta)
+    mult = np.ones(12)
+    mult[hh == "x"] = 0.0
+    keep = hh != "x"
+    m2 = Stacked(stack[keep], treated[keep], hh[keep], delta[keep], delta[keep])
+    assert m.estimate(mult)[0][0, 0] == pytest.approx(m2.estimate()[0][0, 0])
+    assert len(set(m.hh_idx[hh == "x"])) == 1
+
+
+def test_ratio_summary_flags_unbounded_intervals_and_non_finite_draws():
+    den = np.array([0.0] * 10 + [1.0] * 90)
+    with np.errstate(divide="ignore"):
+        draws = np.where(den > 0, 2.0, 1.0 / den)
+    r = b2.ratio_summary(2.0, draws, den)
+    assert r["ci_unbounded"] == [False, True]
+    assert r["share_draws_not_finite"] == pytest.approx(0.10)
+    assert r["share_draws_denominator_le_0"] == pytest.approx(0.10)
+
+
+def _strict(_):
+    raise ValueError("non-standard JSON constant")
+
+
+@pytest.mark.parametrize("name", sorted(p.name for p in (ROOT / "results").glob("*.json")))
+def test_results_files_are_strict_json(name):
+    json.loads((ROOT / "results" / name).read_text(), parse_constant=_strict)
+
+
+@pytest.mark.skipif(not (ROOT / "results" / "b2_estimates.json").exists(), reason="estimates not run")
+def test_degenerate_pretrend_test_is_marked_not_computable():
+    r = json.loads((ROOT / "results" / "b2_estimates.json").read_text())
+    es = r["main"]["event_study"]["coupon_campaign"]
+    assert es["pretrend_p"] is None and es["pretrend_status"].startswith("not computable")
+    assert r["main"]["event_study"]["spend"]["pretrend_status"] == "ok"
+
+
+@pytest.mark.skipif(not (ROOT / "data" / "derived" / "panel.parquet").exists(), reason="panel not built")
+def test_event_weeks_are_complete_and_unique_and_first_campaign_coupons_are_a_subset():
+    p = pd.read_parquet(ROOT / "data" / "derived" / "panel.parquet")
+    st = pd.read_csv(ROOT / "results" / "b1_stacks.csv").set_index("stack")
+    assert not p.duplicated(["stack", "household_id", "k"]).any()
+    for sid, g in p.groupby("stack"):
+        H = int(st.loc[sid, "D_weeks"]) + 8
+        assert sorted(g["k"].unique()) == list(range(-8, H))
+        assert (g.groupby("household_id")["k"].nunique() == H + 8).all()
+    assert (p["coupon_first"] <= p["coupon_campaign"] + 1e-9).all()
+    assert (p["coupon_campaign_split"] <= p["coupon_campaign"] + 1e-9).all()

@@ -228,6 +228,70 @@
         9.40031353238934
       ]
     },
+    "att_coupon_first|during": {
+      "est": 0.037508595339800783,
+      "se": 0.0061898745558582645,
+      "ci": [
+        0.027292216514521173,
+        0.051318039439411454
+      ]
+    },
+    "att_coupon_first|post1": {
+      "est": 0.0,
+      "se": 0.0,
+      "ci": [
+        0.0,
+        0.0
+      ]
+    },
+    "att_coupon_first|post2": {
+      "est": 0.0,
+      "se": 0.0,
+      "ci": [
+        0.0,
+        0.0
+      ]
+    },
+    "att_coupon_first|cum_during": {
+      "est": 0.24638524640916404,
+      "se": 0.03713253430972228,
+      "ci": [
+        0.18200430507584978,
+        0.3271109972799395
+      ]
+    },
+    "att_coupon_campaign_split|during": {
+      "est": 0.04416892021907322,
+      "se": 0.00662034737035699,
+      "ci": [
+        0.032970147291535565,
+        0.05830704200851781
+      ]
+    },
+    "att_coupon_campaign_split|post1": {
+      "est": 0.02329076352203682,
+      "se": 0.004870656496561875,
+      "ci": [
+        0.014709552719587439,
+        0.033232507269892506
+      ]
+    },
+    "att_coupon_campaign_split|post2": {
+      "est": 0.04269346663814767,
+      "se": 0.006125649299496715,
+      "ci": [
+        0.03149371742934912,
+        0.05551158365157527
+      ]
+    },
+    "att_coupon_campaign_split|cum_during": {
+      "est": 0.28231446524562365,
+      "se": 0.03991601381602194,
+      "ci": [
+        0.21248450143976533,
+        0.36773852303478316
+      ]
+    },
     "treated_mean_spend|during": 53.43742169702444,
     "treated_mean_spend|post1": 53.32414646996841,
     "treated_mean_spend|post2": 52.34674130663858,
@@ -256,6 +320,14 @@
     "treated_mean_spend_w|post1": 51.25541485774502,
     "treated_mean_spend_w|post2": 50.161675553213904,
     "treated_mean_spend_w|cum_during": 313.83336564805063,
+    "treated_mean_coupon_first|during": 0.037508595339800783,
+    "treated_mean_coupon_first|post1": 0.0,
+    "treated_mean_coupon_first|post2": 0.0,
+    "treated_mean_coupon_first|cum_during": 0.24638524640916404,
+    "treated_mean_coupon_campaign_split|during": 0.04416892021907322,
+    "treated_mean_coupon_campaign_split|post1": 0.02329076352203682,
+    "treated_mean_coupon_campaign_split|post2": 0.04269346663814767,
+    "treated_mean_coupon_campaign_split|cum_during": 0.28231446524562365,
     "treated_share_redeeming_during": 0.10326659641728135,
     "treated_mean_spend_pre": 52.915341148577454,
     "ratio_spend_per_coupon_dollar": {
@@ -264,7 +336,12 @@
         -41.62722569325295,
         44.15640517900305
       ],
-      "share_draws_denominator_le_0": 0.0
+      "ci_unbounded": [
+        false,
+        false
+      ],
+      "share_draws_denominator_le_0": 0.0,
+      "share_draws_not_finite": 0.0
     },
     "ratio_R4_winsorized": {
       "est": -1.2638046407744754,
@@ -272,7 +349,12 @@
         -39.702109307303566,
         35.60625156974982
       ],
-      "share_draws_denominator_le_0": 0.0
+      "ci_unbounded": [
+        false,
+        false
+      ],
+      "share_draws_denominator_le_0": 0.0,
+      "share_draws_not_finite": 0.0
     },
     "ratio_R5_all_coupon_denominator": {
       "est": 0.7935940468133916,
@@ -280,8 +362,66 @@
         -68.00915103822837,
         47.68726448785974
       ],
-      "share_draws_denominator_le_0": 0.011011011011011011
+      "ci_unbounded": [
+        false,
+        false
+      ],
+      "share_draws_denominator_le_0": 0.011011011011011011,
+      "share_draws_not_finite": 0.0
     },
+    "posthoc_ratio_cumulative": {
+      "est": -1.4267012372807863,
+      "ci": [
+        -44.9705474102104,
+        41.34491123312618
+      ],
+      "ci_unbounded": [
+        false,
+        false
+      ],
+      "share_draws_denominator_le_0": 0.0,
+      "share_draws_not_finite": 0.0
+    },
+    "posthoc_ratio_first_campaign_coupons": {
+      "est": 1.3170466303545214,
+      "ci": [
+        -50.68133497559285,
+        52.83930943415315
+      ],
+      "ci_unbounded": [
+        false,
+        false
+      ],
+      "share_draws_denominator_le_0": 0.0,
+      "share_draws_not_finite": 0.0
+    },
+    "posthoc_ratio_cumulative_first_campaign_coupons": {
+      "est": -1.6770008425690748,
+      "ci": [
+        -53.191872620221,
+        48.60006994812319
+      ],
+      "ci_unbounded": [
+        false,
+        false
+      ],
+      "share_draws_denominator_le_0": 0.0,
+      "share_draws_not_finite": 0.0
+    },
+    "posthoc_ratio_split_valuation": {
+      "est": 1.1184463839413388,
+      "ci": [
+        -42.34663322429159,
+        44.88267527916983
+      ],
+      "ci_unbounded": [
+        false,
+        false
+      ],
+      "share_draws_denominator_le_0": 0.0,
+      "share_draws_not_finite": 0.0
+    },
+    "treated_share_redeeming_first_campaign_during": 0.08956796628029505,
     "theta_inframarginal": {
       "est": 1.0079086300782407,
       "ci": [
@@ -385,7 +525,8 @@
         ],
         "pretrend_wald": 5.3905290493381255,
         "pretrend_df": 7,
-        "pretrend_p": 0.6124188437344245
+        "pretrend_p": 0.6124188437344245,
+        "pretrend_status": "ok"
       },
       "spend_P": {
         "k": [
@@ -482,7 +623,8 @@
         ],
         "pretrend_wald": 10.10515211038455,
         "pretrend_df": 7,
-        "pretrend_p": 0.18269250040840376
+        "pretrend_p": 0.18269250040840376,
+        "pretrend_status": "ok"
       },
       "spend_other": {
         "k": [
@@ -579,7 +721,8 @@
         ],
         "pretrend_wald": 10.681092889619679,
         "pretrend_df": 7,
-        "pretrend_p": 0.15314717924862245
+        "pretrend_p": 0.15314717924862245,
+        "pretrend_status": "ok"
       },
       "trips": {
         "k": [
@@ -676,7 +819,8 @@
         ],
         "pretrend_wald": 16.60065772042919,
         "pretrend_df": 7,
-        "pretrend_p": 0.020160855602961866
+        "pretrend_p": 0.020160855602961866,
+        "pretrend_status": "ok"
       },
       "coupon_all": {
         "k": [
@@ -773,7 +917,8 @@
         ],
         "pretrend_wald": 8.013395224235003,
         "pretrend_df": 7,
-        "pretrend_p": 0.33141420674218763
+        "pretrend_p": 0.33141420674218763,
+        "pretrend_status": "ok"
       },
       "coupon_campaign": {
         "k": [
@@ -860,7 +1005,7 @@
           0.08514709438052163,
           0.08242924497583949,
           0.07491883959290829,
-          0.05211399482091325,
+          0.05211399482091326,
           0.06357456049675568,
           0.04610868891547805,
           0.03858518639375008,
@@ -868,9 +1013,10 @@
           0.016339257392395022,
           0.033022279102015564
         ],
-        "pretrend_wald": 0.0,
-        "pretrend_df": 7,
-        "pretrend_p": 1.0
+        "pretrend_wald": null,
+        "pretrend_df": 0,
+        "pretrend_p": null,
+        "pretrend_status": "not computable: pre-period covariance is rank-deficient"
       },
       "spend_w": {
         "k": [
@@ -967,7 +1113,204 @@
         ],
         "pretrend_wald": 6.559301395413416,
         "pretrend_df": 7,
-        "pretrend_p": 0.47615856570341764
+        "pretrend_p": 0.47615856570341764,
+        "pretrend_status": "ok"
+      },
+      "coupon_first": {
+        "k": [
+          -8,
+          -7,
+          -6,
+          -5,
+          -4,
+          -3,
+          -2,
+          -1,
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          10,
+          11,
+          12
+        ],
+        "beta": [
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.02638354987019562,
+          0.06737170686501799,
+          0.048632339933640654,
+          0.03814967495178659,
+          0.03655089514062868,
+          0.01680112683664351,
+          0.012495952811250892,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "lo": [
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.011568338401562336,
+          0.04028281106878313,
+          0.024956933131742763,
+          0.014524745877255383,
+          0.012402326960932708,
+          0.005523325216062647,
+          0.002388590386585383,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "hi": [
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.04272915767524091,
+          0.10325805348040003,
+          0.07532199678729466,
+          0.06978941311563719,
+          0.07351451650120366,
+          0.031614601624465936,
+          0.025248419507306368,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "pretrend_wald": null,
+        "pretrend_df": 0,
+        "pretrend_p": null,
+        "pretrend_status": "not computable: pre-period covariance is rank-deficient"
+      },
+      "coupon_campaign_split": {
+        "k": [
+          -8,
+          -7,
+          -6,
+          -5,
+          -4,
+          -3,
+          -2,
+          -1,
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          10,
+          11,
+          12
+        ],
+        "beta": [
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.02487063713052845,
+          0.06529280120641509,
+          0.05374477358545566,
+          0.05184016670519965,
+          0.04458691187887609,
+          0.04102722242881256,
+          0.03123198833767442,
+          0.036988555899414764,
+          0.025894462161394127,
+          0.020341371340070354,
+          0.008591572963655309,
+          0.008807649433202077,
+          0.014628698336788143
+        ],
+        "lo": [
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.010704126493826242,
+          0.03884893436321903,
+          0.028971815513443473,
+          0.02768713782814916,
+          0.019265774735572897,
+          0.017449226234890775,
+          0.015450153860626203,
+          0.013996529273231133,
+          0.012973536998093413,
+          0.0064348277613351795,
+          0.00117196078427756,
+          0.0032255386012916133,
+          0.0026171268634471927
+        ],
+        "hi": [
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.03987899470183083,
+          0.09941784482537097,
+          0.08256229298417622,
+          0.08182405196262635,
+          0.08187269610587648,
+          0.07229163766983669,
+          0.05104832396164931,
+          0.06214689128364437,
+          0.04299821326763419,
+          0.038065444760984474,
+          0.01858555401784272,
+          0.016158409938446496,
+          0.032655557464545446
+        ],
+        "pretrend_wald": null,
+        "pretrend_df": 0,
+        "pretrend_p": null,
+        "pretrend_status": "not computable: pre-period covariance is rank-deficient"
       }
     },
     "mde_spend_during_80pct": 2.770692676155635,
@@ -1209,6 +1552,70 @@
         41.749816775614185
       ]
     },
+    "att_coupon_first|during": {
+      "est": 0.037508595339800783,
+      "se": 0.0061898745558582645,
+      "ci": [
+        0.027292216514521173,
+        0.051318039439411454
+      ]
+    },
+    "att_coupon_first|post1": {
+      "est": 0.0,
+      "se": 0.0,
+      "ci": [
+        0.0,
+        0.0
+      ]
+    },
+    "att_coupon_first|post2": {
+      "est": 0.0,
+      "se": 0.0,
+      "ci": [
+        0.0,
+        0.0
+      ]
+    },
+    "att_coupon_first|cum_during": {
+      "est": 0.24638524640916395,
+      "se": 0.03713253430972227,
+      "ci": [
+        0.18200430507584983,
+        0.3271109972799394
+      ]
+    },
+    "att_coupon_campaign_split|during": {
+      "est": 0.044168920219073225,
+      "se": 0.006620347370356991,
+      "ci": [
+        0.032970147291535565,
+        0.05830704200851779
+      ]
+    },
+    "att_coupon_campaign_split|post1": {
+      "est": 0.02329076352203682,
+      "se": 0.004870656496561874,
+      "ci": [
+        0.014709552719587439,
+        0.033232507269892506
+      ]
+    },
+    "att_coupon_campaign_split|post2": {
+      "est": 0.04269346663814767,
+      "se": 0.006125649299496715,
+      "ci": [
+        0.03149371742934912,
+        0.05551158365157527
+      ]
+    },
+    "att_coupon_campaign_split|cum_during": {
+      "est": 0.28231446524562365,
+      "se": 0.03991601381602194,
+      "ci": [
+        0.21248450143976527,
+        0.3677385230347831
+      ]
+    },
     "treated_mean_spend|during": 53.437421697024476,
     "treated_mean_spend|post1": 53.32414646996838,
     "treated_mean_spend|post2": 52.34674130663857,
@@ -1237,6 +1644,14 @@
     "treated_mean_spend_w|post1": 51.25541485774501,
     "treated_mean_spend_w|post2": 50.161675553213904,
     "treated_mean_spend_w|cum_during": 313.83336564805063,
+    "treated_mean_coupon_first|during": 0.03750859533980078,
+    "treated_mean_coupon_first|post1": 0.0,
+    "treated_mean_coupon_first|post2": 0.0,
+    "treated_mean_coupon_first|cum_during": 0.24638524640916395,
+    "treated_mean_coupon_campaign_split|during": 0.044168920219073225,
+    "treated_mean_coupon_campaign_split|post1": 0.02329076352203682,
+    "treated_mean_coupon_campaign_split|post2": 0.04269346663814767,
+    "treated_mean_coupon_campaign_split|cum_during": 0.28231446524562365,
     "treated_share_redeeming_during": 0.10326659641728135,
     "treated_mean_spend_pre": null,
     "ratio_spend_per_coupon_dollar": {
@@ -1245,7 +1660,12 @@
         48.860179095048515,
         178.7975281791012
       ],
-      "share_draws_denominator_le_0": 0.0
+      "ci_unbounded": [
+        false,
+        false
+      ],
+      "share_draws_denominator_le_0": 0.0,
+      "share_draws_not_finite": 0.0
     },
     "ratio_R4_winsorized": {
       "est": 96.92310504581259,
@@ -1253,7 +1673,12 @@
         45.82990931748624,
         161.73031605016362
       ],
-      "share_draws_denominator_le_0": 0.0
+      "ci_unbounded": [
+        false,
+        false
+      ],
+      "share_draws_denominator_le_0": 0.0,
+      "share_draws_not_finite": 0.0
     },
     "ratio_R5_all_coupon_denominator": {
       "est": 45.05745079420686,
@@ -1261,8 +1686,66 @@
         19.59614493839929,
         145.85680484539407
       ],
-      "share_draws_denominator_le_0": 0.001001001001001001
+      "ci_unbounded": [
+        false,
+        false
+      ],
+      "share_draws_denominator_le_0": 0.001001001001001001,
+      "share_draws_not_finite": 0.0
     },
+    "posthoc_ratio_cumulative": {
+      "est": 102.86286479820055,
+      "ci": [
+        46.019370418505886,
+        172.81931537563972
+      ],
+      "ci_unbounded": [
+        false,
+        false
+      ],
+      "share_draws_denominator_le_0": 0.0,
+      "share_draws_not_finite": 0.0
+    },
+    "posthoc_ratio_first_campaign_coupons": {
+      "est": 128.84589006396368,
+      "ci": [
+        61.04920825539905,
+        215.03462592171886
+      ],
+      "ci_unbounded": [
+        false,
+        false
+      ],
+      "share_draws_denominator_le_0": 0.0,
+      "share_draws_not_finite": 0.0
+    },
+    "posthoc_ratio_cumulative_first_campaign_coupons": {
+      "est": 120.90906380962335,
+      "ci": [
+        53.74771916310754,
+        204.19686401085266
+      ],
+      "ci_unbounded": [
+        false,
+        false
+      ],
+      "share_draws_denominator_le_0": 0.0,
+      "share_draws_not_finite": 0.0
+    },
+    "posthoc_ratio_split_valuation": {
+      "est": 109.41694584416709,
+      "ci": [
+        50.09406681712284,
+        183.32067941005627
+      ],
+      "ci_unbounded": [
+        false,
+        false
+      ],
+      "share_draws_denominator_le_0": 0.0,
+      "share_draws_not_finite": 0.0
+    },
+    "treated_share_redeeming_first_campaign_during": 0.08956796628029505,
     "theta_inframarginal": {
       "est": 0.8890023854069722,
       "ci": [
@@ -1366,7 +1849,8 @@
         ],
         "pretrend_wald": 12.489070016783558,
         "pretrend_df": 7,
-        "pretrend_p": 0.08557979181617537
+        "pretrend_p": 0.08557979181617537,
+        "pretrend_status": "ok"
       },
       "spend_P": {
         "k": [
@@ -1463,7 +1947,8 @@
         ],
         "pretrend_wald": 6.799873938471581,
         "pretrend_df": 7,
-        "pretrend_p": 0.4500103035719808
+        "pretrend_p": 0.4500103035719808,
+        "pretrend_status": "ok"
       },
       "spend_other": {
         "k": [
@@ -1560,7 +2045,8 @@
         ],
         "pretrend_wald": 18.356814100231688,
         "pretrend_df": 7,
-        "pretrend_p": 0.010459766933320345
+        "pretrend_p": 0.010459766933320345,
+        "pretrend_status": "ok"
       },
       "trips": {
         "k": [
@@ -1657,7 +2143,8 @@
         ],
         "pretrend_wald": 21.562468279606172,
         "pretrend_df": 7,
-        "pretrend_p": 0.0030210267595019483
+        "pretrend_p": 0.0030210267595019483,
+        "pretrend_status": "ok"
       },
       "coupon_all": {
         "k": [
@@ -1754,7 +2241,8 @@
         ],
         "pretrend_wald": 7.991248404629317,
         "pretrend_df": 7,
-        "pretrend_p": 0.33336624384916325
+        "pretrend_p": 0.33336624384916325,
+        "pretrend_status": "ok"
       },
       "coupon_campaign": {
         "k": [
@@ -1841,7 +2329,7 @@
           0.08514709438052165,
           0.08242924497583949,
           0.07491883959290829,
-          0.05211399482091325,
+          0.05211399482091326,
           0.0635745604967557,
           0.04610868891547805,
           0.03858518639375008,
@@ -1849,9 +2337,10 @@
           0.016339257392395022,
           0.03302227910201556
         ],
-        "pretrend_wald": 0.0,
-        "pretrend_df": 7,
-        "pretrend_p": 1.0
+        "pretrend_wald": null,
+        "pretrend_df": 0,
+        "pretrend_p": null,
+        "pretrend_status": "not computable: pre-period covariance is rank-deficient"
       },
       "spend_w": {
         "k": [
@@ -1948,7 +2437,204 @@
         ],
         "pretrend_wald": 15.904371999784544,
         "pretrend_df": 7,
-        "pretrend_p": 0.026004536862246262
+        "pretrend_p": 0.026004536862246262,
+        "pretrend_status": "ok"
+      },
+      "coupon_first": {
+        "k": [
+          -8,
+          -7,
+          -6,
+          -5,
+          -4,
+          -3,
+          -2,
+          -1,
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          10,
+          11,
+          12
+        ],
+        "beta": [
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.02638354987019562,
+          0.06737170686501799,
+          0.04863233993364065,
+          0.03814967495178659,
+          0.03655089514062868,
+          0.01680112683664351,
+          0.012495952811250892,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "lo": [
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.011568338401562336,
+          0.04028281106878313,
+          0.024956933131742763,
+          0.014524745877255383,
+          0.012402326960932708,
+          0.005523325216062647,
+          0.002388590386585383,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "hi": [
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.04272915767524091,
+          0.10325805348040006,
+          0.07532199678729465,
+          0.06978941311563719,
+          0.07351451650120366,
+          0.031614601624465936,
+          0.025248419507306368,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "pretrend_wald": null,
+        "pretrend_df": 0,
+        "pretrend_p": null,
+        "pretrend_status": "not computable: pre-period covariance is rank-deficient"
+      },
+      "coupon_campaign_split": {
+        "k": [
+          -8,
+          -7,
+          -6,
+          -5,
+          -4,
+          -3,
+          -2,
+          -1,
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          10,
+          11,
+          12
+        ],
+        "beta": [
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.024870637130528457,
+          0.06529280120641509,
+          0.05374477358545566,
+          0.05184016670519965,
+          0.04458691187887609,
+          0.04102722242881256,
+          0.03123198833767442,
+          0.036988555899414764,
+          0.025894462161394127,
+          0.020341371340070354,
+          0.008591572963655309,
+          0.008807649433202077,
+          0.014628698336788143
+        ],
+        "lo": [
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.010704126493826242,
+          0.03884893436321903,
+          0.028971815513443473,
+          0.02768713782814916,
+          0.0192657747355729,
+          0.017449226234890775,
+          0.015450153860626203,
+          0.013996529273231133,
+          0.012973536998093413,
+          0.0064348277613351795,
+          0.00117196078427756,
+          0.0032255386012916133,
+          0.0026171268634471927
+        ],
+        "hi": [
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.03987899470183083,
+          0.09941784482537099,
+          0.08256229298417622,
+          0.08182405196262635,
+          0.08187269610587648,
+          0.07229163766983669,
+          0.05104832396164931,
+          0.06214689128364437,
+          0.04299821326763419,
+          0.038065444760984474,
+          0.01858555401784272,
+          0.016158409938446496,
+          0.032655557464545446
+        ],
+        "pretrend_wald": null,
+        "pretrend_df": 0,
+        "pretrend_p": null,
+        "pretrend_status": "not computable: pre-period covariance is rank-deficient"
       }
     },
     "mde_spend_during_80pct": 3.742549074735625
@@ -2178,6 +2864,70 @@
         14.214834614904676
       ]
     },
+    "att_coupon_first|during": {
+      "est": 0.0240033883872815,
+      "se": 0.00978984025881721,
+      "ci": [
+        0.009174366522939055,
+        0.04657467336945765
+      ]
+    },
+    "att_coupon_first|post1": {
+      "est": 0.0,
+      "se": 0.0,
+      "ci": [
+        0.0,
+        0.0
+      ]
+    },
+    "att_coupon_first|post2": {
+      "est": 0.0,
+      "se": 0.0,
+      "ci": [
+        0.0,
+        0.0
+      ]
+    },
+    "att_coupon_first|cum_during": {
+      "est": 0.16357927426652605,
+      "se": 0.06812953799165253,
+      "ci": [
+        0.06118786058123544,
+        0.3202123110117281
+      ]
+    },
+    "att_coupon_campaign_split|during": {
+      "est": 0.02304282359552603,
+      "se": 0.009085155580419627,
+      "ci": [
+        0.009087917710816228,
+        0.043729024040623274
+      ]
+    },
+    "att_coupon_campaign_split|post1": {
+      "est": 0.0,
+      "se": 0.0,
+      "ci": [
+        0.0,
+        0.0
+      ]
+    },
+    "att_coupon_campaign_split|post2": {
+      "est": 0.0,
+      "se": 0.0,
+      "ci": [
+        0.0,
+        0.0
+      ]
+    },
+    "att_coupon_campaign_split|cum_during": {
+      "est": 0.15685532072423775,
+      "se": 0.06316106424812329,
+      "ci": [
+        0.06057334394406755,
+        0.3018967671628573
+      ]
+    },
     "treated_mean_spend|during": 22.85777142857143,
     "treated_mean_spend|post1": 24.660736111111106,
     "treated_mean_spend|post2": 22.71686111111111,
@@ -2206,6 +2956,14 @@
     "treated_mean_spend_w|post1": 24.060277499999994,
     "treated_mean_spend_w|post2": 22.158527500000005,
     "treated_mean_spend_w|cum_during": 149.85426111111119,
+    "treated_mean_coupon_first|during": 0.0240033883872815,
+    "treated_mean_coupon_first|post1": 0.0,
+    "treated_mean_coupon_first|post2": 0.0,
+    "treated_mean_coupon_first|cum_during": 0.16357927426652605,
+    "treated_mean_coupon_campaign_split|during": 0.02304282359552603,
+    "treated_mean_coupon_campaign_split|post1": 0.0,
+    "treated_mean_coupon_campaign_split|post2": 0.0,
+    "treated_mean_coupon_campaign_split|cum_during": 0.15685532072423775,
     "treated_share_redeeming_during": 0.07222222222222222,
     "treated_mean_spend_pre": null,
     "ratio_spend_per_coupon_dollar": {
@@ -2214,7 +2972,12 @@
         -200.21285691910683,
         100.50587072168861
       ],
-      "share_draws_denominator_le_0": 0.0
+      "ci_unbounded": [
+        false,
+        false
+      ],
+      "share_draws_denominator_le_0": 0.0,
+      "share_draws_not_finite": 0.0
     },
     "ratio_R4_winsorized": {
       "est": -22.126593003264023,
@@ -2222,7 +2985,12 @@
         -190.3732326262588,
         95.14248831382496
       ],
-      "share_draws_denominator_le_0": 0.0
+      "ci_unbounded": [
+        false,
+        false
+      ],
+      "share_draws_denominator_le_0": 0.0,
+      "share_draws_not_finite": 0.0
     },
     "ratio_R5_all_coupon_denominator": {
       "est": 23.007257095555573,
@@ -2230,8 +2998,66 @@
         -479.0682222059402,
         520.8247549970886
       ],
-      "share_draws_denominator_le_0": 0.8078078078078078
+      "ci_unbounded": [
+        false,
+        false
+      ],
+      "share_draws_denominator_le_0": 0.8078078078078078,
+      "share_draws_not_finite": 0.0
     },
+    "posthoc_ratio_cumulative": {
+      "est": -25.924046050274576,
+      "ci": [
+        -193.77355278741803,
+        98.2351480144604
+      ],
+      "ci_unbounded": [
+        false,
+        false
+      ],
+      "share_draws_denominator_le_0": 0.0,
+      "share_draws_not_finite": 0.0
+    },
+    "posthoc_ratio_first_campaign_coupons": {
+      "est": -29.11816146691009,
+      "ci": [
+        -200.21285691910683,
+        100.50587072168861
+      ],
+      "ci_unbounded": [
+        false,
+        false
+      ],
+      "share_draws_denominator_le_0": 0.0,
+      "share_draws_not_finite": 0.0
+    },
+    "posthoc_ratio_cumulative_first_campaign_coupons": {
+      "est": -25.924046050274576,
+      "ci": [
+        -193.77355278741803,
+        98.2351480144604
+      ],
+      "ci_unbounded": [
+        false,
+        false
+      ],
+      "share_draws_denominator_le_0": 0.0,
+      "share_draws_not_finite": 0.0
+    },
+    "posthoc_ratio_split_valuation": {
+      "est": -30.331983227503496,
+      "ci": [
+        -204.77822614635858,
+        101.44565085502815
+      ],
+      "ci_unbounded": [
+        false,
+        false
+      ],
+      "share_draws_denominator_le_0": 0.0,
+      "share_draws_not_finite": 0.0
+    },
+    "treated_share_redeeming_first_campaign_during": 0.07222222222222222,
     "theta_inframarginal": {
       "est": 1.041723897098234,
       "ci": [
@@ -2335,7 +3161,8 @@
         ],
         "pretrend_wald": 6.598454207900328,
         "pretrend_df": 7,
-        "pretrend_p": 0.4718495809788408
+        "pretrend_p": 0.4718495809788408,
+        "pretrend_status": "ok"
       },
       "spend_P": {
         "k": [
@@ -2432,7 +3259,8 @@
         ],
         "pretrend_wald": 8.076070010550987,
         "pretrend_df": 7,
-        "pretrend_p": 0.32593397389576656
+        "pretrend_p": 0.32593397389576656,
+        "pretrend_status": "ok"
       },
       "spend_other": {
         "k": [
@@ -2529,7 +3357,8 @@
         ],
         "pretrend_wald": 4.655228772619586,
         "pretrend_df": 7,
-        "pretrend_p": 0.7019534383381894
+        "pretrend_p": 0.7019534383381894,
+        "pretrend_status": "ok"
       },
       "trips": {
         "k": [
@@ -2626,7 +3455,8 @@
         ],
         "pretrend_wald": 11.79057708265789,
         "pretrend_df": 7,
-        "pretrend_p": 0.10765961516474652
+        "pretrend_p": 0.10765961516474652,
+        "pretrend_status": "ok"
       },
       "coupon_all": {
         "k": [
@@ -2723,7 +3553,8 @@
         ],
         "pretrend_wald": 11.757723634995656,
         "pretrend_df": 7,
-        "pretrend_p": 0.10881307028495245
+        "pretrend_p": 0.10881307028495245,
+        "pretrend_status": "ok"
       },
       "coupon_campaign": {
         "k": [
@@ -2818,9 +3649,10 @@
           0.0,
           0.0
         ],
-        "pretrend_wald": 0.0,
-        "pretrend_df": 7,
-        "pretrend_p": 1.0
+        "pretrend_wald": null,
+        "pretrend_df": 0,
+        "pretrend_p": null,
+        "pretrend_status": "not computable: pre-period covariance is rank-deficient"
       },
       "spend_w": {
         "k": [
@@ -2917,7 +3749,204 @@
         ],
         "pretrend_wald": 5.623298492458669,
         "pretrend_df": 7,
-        "pretrend_p": 0.58435639428928
+        "pretrend_p": 0.58435639428928,
+        "pretrend_status": "ok"
+      },
+      "coupon_first": {
+        "k": [
+          -8,
+          -7,
+          -6,
+          -5,
+          -4,
+          -3,
+          -2,
+          -1,
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          10,
+          11,
+          12
+        ],
+        "beta": [
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.012054624456859096,
+          0.09334612378751506,
+          0.017610180012414652,
+          0.029457234898626162,
+          0.005555555555555556,
+          0.005555555555555556,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "lo": [
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.011609034546674763,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "hi": [
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.03223834657440157,
+          0.24491173315746426,
+          0.04400027799674781,
+          0.06610265683257563,
+          0.018518518518518517,
+          0.01786248930710008,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "pretrend_wald": null,
+        "pretrend_df": 0,
+        "pretrend_p": null,
+        "pretrend_status": "not computable: pre-period covariance is rank-deficient"
+      },
+      "coupon_campaign_split": {
+        "k": [
+          -8,
+          -7,
+          -6,
+          -5,
+          -4,
+          -3,
+          -2,
+          -1,
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          10,
+          11,
+          12
+        ],
+        "beta": [
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.011852886405959032,
+          0.08740810728949316,
+          0.017408441961514587,
+          0.029074773956159837,
+          0.005555555555555556,
+          0.005555555555555556,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "lo": [
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.011483611901185645,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "hi": [
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.03160090208220846,
+          0.22811057077471894,
+          0.04376646967523343,
+          0.06535078494786586,
+          0.018518518518518517,
+          0.01786248930710008,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "pretrend_wald": null,
+        "pretrend_df": 0,
+        "pretrend_p": null,
+        "pretrend_status": "not computable: pre-period covariance is rank-deficient"
       }
     },
     "mde_spend_during_80pct": 3.7951174886388914,
@@ -3148,6 +4177,70 @@
         17.143195793921368
       ]
     },
+    "att_coupon_first|during": {
+      "est": 0.037508595339800783,
+      "se": 0.005852628953378346,
+      "ci": [
+        0.027463483602127053,
+        0.05002217050192848
+      ]
+    },
+    "att_coupon_first|post1": {
+      "est": 0.0,
+      "se": 0.0,
+      "ci": [
+        0.0,
+        0.0
+      ]
+    },
+    "att_coupon_first|post2": {
+      "est": 0.0,
+      "se": 0.0,
+      "ci": [
+        0.0,
+        0.0
+      ]
+    },
+    "att_coupon_first|cum_during": {
+      "est": 0.24638524640916404,
+      "se": 0.035223363932855384,
+      "ci": [
+        0.1841999945206733,
+        0.31997352837366055
+      ]
+    },
+    "att_coupon_campaign_split|during": {
+      "est": 0.04416892021907322,
+      "se": 0.006212217618550194,
+      "ci": [
+        0.03366233547236885,
+        0.057022022011607505
+      ]
+    },
+    "att_coupon_campaign_split|post1": {
+      "est": 0.02329076352203682,
+      "se": 0.004889462031677884,
+      "ci": [
+        0.01510134217852286,
+        0.03427886047395553
+      ]
+    },
+    "att_coupon_campaign_split|post2": {
+      "est": 0.04269346663814767,
+      "se": 0.0063792514323416346,
+      "ci": [
+        0.031034180338450915,
+        0.0562546478240884
+      ]
+    },
+    "att_coupon_campaign_split|cum_during": {
+      "est": 0.28231446524562365,
+      "se": 0.03735877524611666,
+      "ci": [
+        0.21656886732596076,
+        0.35850512795252837
+      ]
+    },
     "treated_mean_spend|during": 53.43742169702444,
     "treated_mean_spend|post1": 53.32414646996841,
     "treated_mean_spend|post2": 52.34674130663858,
@@ -3176,6 +4269,14 @@
     "treated_mean_spend_w|post1": 51.25541485774502,
     "treated_mean_spend_w|post2": 50.161675553213904,
     "treated_mean_spend_w|cum_during": 313.83336564805063,
+    "treated_mean_coupon_first|during": 0.037508595339800783,
+    "treated_mean_coupon_first|post1": 0.0,
+    "treated_mean_coupon_first|post2": 0.0,
+    "treated_mean_coupon_first|cum_during": 0.24638524640916404,
+    "treated_mean_coupon_campaign_split|during": 0.04416892021907322,
+    "treated_mean_coupon_campaign_split|post1": 0.02329076352203682,
+    "treated_mean_coupon_campaign_split|post2": 0.04269346663814767,
+    "treated_mean_coupon_campaign_split|cum_during": 0.28231446524562365,
     "treated_share_redeeming_during": 0.10326659641728135,
     "treated_mean_spend_pre": null,
     "ratio_spend_per_coupon_dollar": {
@@ -3184,7 +4285,12 @@
         -16.292540618738542,
         72.59941206679132
       ],
-      "share_draws_denominator_le_0": 0.0
+      "ci_unbounded": [
+        false,
+        false
+      ],
+      "share_draws_denominator_le_0": 0.0,
+      "share_draws_not_finite": 0.0
     },
     "ratio_R4_winsorized": {
       "est": 25.467233497865905,
@@ -3192,7 +4298,12 @@
         -15.205436855615472,
         62.73725139139285
       ],
-      "share_draws_denominator_le_0": 0.0
+      "ci_unbounded": [
+        false,
+        false
+      ],
+      "share_draws_denominator_le_0": 0.0,
+      "share_draws_not_finite": 0.0
     },
     "ratio_R5_all_coupon_denominator": {
       "est": 20.675570078073605,
@@ -3200,8 +4311,66 @@
         -17.045823443854317,
         109.47430078683313
       ],
-      "share_draws_denominator_le_0": 0.004004004004004004
+      "ci_unbounded": [
+        false,
+        false
+      ],
+      "share_draws_denominator_le_0": 0.004004004004004004,
+      "share_draws_not_finite": 0.0
     },
+    "posthoc_ratio_cumulative": {
+      "est": 25.89028139372116,
+      "ci": [
+        -17.683519989591595,
+        69.48335287022985
+      ],
+      "ci_unbounded": [
+        false,
+        false
+      ],
+      "share_draws_denominator_le_0": 0.0,
+      "share_draws_not_finite": 0.0
+    },
+    "posthoc_ratio_first_campaign_coupons": {
+      "est": 33.15625794639147,
+      "ci": [
+        -19.612370871162547,
+        87.67217805141986
+      ],
+      "ci_unbounded": [
+        false,
+        false
+      ],
+      "share_draws_denominator_le_0": 0.0,
+      "share_draws_not_finite": 0.0
+    },
+    "posthoc_ratio_cumulative_first_campaign_coupons": {
+      "est": 30.432456759043106,
+      "ci": [
+        -19.592732924156056,
+        80.62719466460678
+      ],
+      "ci_unbounded": [
+        false,
+        false
+      ],
+      "share_draws_denominator_le_0": 0.0,
+      "share_draws_not_finite": 0.0
+    },
+    "posthoc_ratio_split_valuation": {
+      "est": 28.15655569855239,
+      "ci": [
+        -16.612060549495645,
+        74.59642975320581
+      ],
+      "ci_unbounded": [
+        false,
+        false
+      ],
+      "share_draws_denominator_le_0": 0.0,
+      "share_draws_not_finite": 0.0
+    },
+    "treated_share_redeeming_first_campaign_during": 0.08956796628029505,
     "theta_inframarginal": {
       "est": 0.9710457469967232,
       "ci": [
@@ -3305,7 +4474,8 @@
         ],
         "pretrend_wald": 3.813190917419152,
         "pretrend_df": 7,
-        "pretrend_p": 0.801025278226352
+        "pretrend_p": 0.801025278226352,
+        "pretrend_status": "ok"
       },
       "spend_P": {
         "k": [
@@ -3402,7 +4572,8 @@
         ],
         "pretrend_wald": 9.481810474219337,
         "pretrend_df": 7,
-        "pretrend_p": 0.21988862194246922
+        "pretrend_p": 0.21988862194246922,
+        "pretrend_status": "ok"
       },
       "spend_other": {
         "k": [
@@ -3499,7 +4670,8 @@
         ],
         "pretrend_wald": 8.730886279037675,
         "pretrend_df": 7,
-        "pretrend_p": 0.2725591057669072
+        "pretrend_p": 0.2725591057669072,
+        "pretrend_status": "ok"
       },
       "trips": {
         "k": [
@@ -3596,7 +4768,8 @@
         ],
         "pretrend_wald": 12.943347077145251,
         "pretrend_df": 7,
-        "pretrend_p": 0.07350081873426267
+        "pretrend_p": 0.07350081873426267,
+        "pretrend_status": "ok"
       },
       "coupon_all": {
         "k": [
@@ -3693,7 +4866,8 @@
         ],
         "pretrend_wald": 7.189116231548489,
         "pretrend_df": 7,
-        "pretrend_p": 0.4094585162166976
+        "pretrend_p": 0.4094585162166976,
+        "pretrend_status": "ok"
       },
       "coupon_campaign": {
         "k": [
@@ -3788,9 +4962,10 @@
           0.016673952922120174,
           0.03396118187366062
         ],
-        "pretrend_wald": 0.0,
-        "pretrend_df": 7,
-        "pretrend_p": 1.0
+        "pretrend_wald": null,
+        "pretrend_df": 0,
+        "pretrend_p": null,
+        "pretrend_status": "not computable: pre-period covariance is rank-deficient"
       },
       "spend_w": {
         "k": [
@@ -3887,7 +5062,204 @@
         ],
         "pretrend_wald": 4.920118453930445,
         "pretrend_df": 7,
-        "pretrend_p": 0.6697110500411788
+        "pretrend_p": 0.6697110500411788,
+        "pretrend_status": "ok"
+      },
+      "coupon_first": {
+        "k": [
+          -8,
+          -7,
+          -6,
+          -5,
+          -4,
+          -3,
+          -2,
+          -1,
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          10,
+          11,
+          12
+        ],
+        "beta": [
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.02638354987019562,
+          0.06737170686501799,
+          0.048632339933640654,
+          0.03814967495178659,
+          0.03655089514062868,
+          0.01680112683664351,
+          0.012495952811250892,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "lo": [
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.012252189983275043,
+          0.037153595485609266,
+          0.02542314000712282,
+          0.014721314408792851,
+          0.011859128255006781,
+          0.005515950936944624,
+          0.002456480281321279,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "hi": [
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.04433528112602034,
+          0.10423542159876695,
+          0.07655032220545,
+          0.06809526998027707,
+          0.07057205440664537,
+          0.031041930395074836,
+          0.02678271632661062,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "pretrend_wald": null,
+        "pretrend_df": 0,
+        "pretrend_p": null,
+        "pretrend_status": "not computable: pre-period covariance is rank-deficient"
+      },
+      "coupon_campaign_split": {
+        "k": [
+          -8,
+          -7,
+          -6,
+          -5,
+          -4,
+          -3,
+          -2,
+          -1,
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          10,
+          11,
+          12
+        ],
+        "beta": [
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.02487063713052845,
+          0.06529280120641509,
+          0.05374477358545566,
+          0.05184016670519965,
+          0.04458691187887609,
+          0.04102722242881256,
+          0.03123198833767442,
+          0.036988555899414764,
+          0.025894462161394127,
+          0.020341371340070354,
+          0.008591572963655309,
+          0.008807649433202077,
+          0.014628698336788143
+        ],
+        "lo": [
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.011538676690995791,
+          0.036461655170153935,
+          0.028803539112690242,
+          0.025130773726344632,
+          0.019668718281740265,
+          0.01814513562381646,
+          0.015150706501989736,
+          0.015915947505439364,
+          0.012414479961829844,
+          0.006826315805641949,
+          0.0011829073959038392,
+          0.0030521588487970393,
+          0.002669883382017562
+        ],
+        "hi": [
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.04157220121428386,
+          0.09975195203088251,
+          0.08173109625702307,
+          0.0802113951322711,
+          0.07917460466356052,
+          0.07362864168635153,
+          0.052632376977322634,
+          0.06455912313619458,
+          0.04240491339635934,
+          0.038394942703752516,
+          0.018955980978739205,
+          0.01652716385208244,
+          0.03357066598408564
+        ],
+        "pretrend_wald": null,
+        "pretrend_df": 0,
+        "pretrend_p": null,
+        "pretrend_status": "not computable: pre-period covariance is rank-deficient"
       }
     },
     "mde_spend_during_80pct": 2.8136944064120266
@@ -4117,6 +5489,70 @@
         25.518478153152753
       ]
     },
+    "att_coupon_first|during": {
+      "est": 0.007209122203098106,
+      "se": 0.005176133125643511,
+      "ci": [
+        0.0,
+        0.01866927710843373
+      ]
+    },
+    "att_coupon_first|post1": {
+      "est": 0.0,
+      "se": 0.0,
+      "ci": [
+        0.0,
+        0.0
+      ]
+    },
+    "att_coupon_first|post2": {
+      "est": 0.0,
+      "se": 0.0,
+      "ci": [
+        0.0,
+        0.0
+      ]
+    },
+    "att_coupon_first|cum_during": {
+      "est": 0.04474956970740103,
+      "se": 0.03363601687763376,
+      "ci": [
+        0.0,
+        0.12171872356733537
+      ]
+    },
+    "att_coupon_campaign_split|during": {
+      "est": 0.0071427342021145816,
+      "se": 0.005119735726311491,
+      "ci": [
+        0.0,
+        0.0184610221104197
+      ]
+    },
+    "att_coupon_campaign_split|post1": {
+      "est": 0.0,
+      "se": 0.0,
+      "ci": [
+        0.0,
+        0.0
+      ]
+    },
+    "att_coupon_campaign_split|post2": {
+      "est": 0.0,
+      "se": 0.0,
+      "ci": [
+        0.0,
+        0.0
+      ]
+    },
+    "att_coupon_campaign_split|cum_during": {
+      "est": 0.04428485370051635,
+      "se": 0.033208398268526486,
+      "ci": [
+        0.0,
+        0.12031171779155013
+      ]
+    },
     "treated_mean_spend|during": 9.796008163265308,
     "treated_mean_spend|post1": 14.40457142857143,
     "treated_mean_spend|post2": 12.002,
@@ -4145,23 +5581,41 @@
     "treated_mean_spend_w|post1": 14.40457142857143,
     "treated_mean_spend_w|post2": 11.782719285714288,
     "treated_mean_spend_w|cum_during": 66.99514285714285,
+    "treated_mean_coupon_first|during": 0.007209122203098106,
+    "treated_mean_coupon_first|post1": 0.0,
+    "treated_mean_coupon_first|post2": 0.0,
+    "treated_mean_coupon_first|cum_during": 0.04474956970740103,
+    "treated_mean_coupon_campaign_split|during": 0.0071427342021145816,
+    "treated_mean_coupon_campaign_split|post1": 0.0,
+    "treated_mean_coupon_campaign_split|post2": 0.0,
+    "treated_mean_coupon_campaign_split|cum_during": 0.04428485370051635,
     "treated_share_redeeming_during": 0.02857142857142857,
     "treated_mean_spend_pre": 5.179107142857142,
     "ratio_spend_per_coupon_dollar": {
       "est": 119.51780054039227,
       "ci": [
-        -Infinity,
-        Infinity
+        null,
+        null
       ],
-      "share_draws_denominator_le_0": 0.14814814814814814
+      "ci_unbounded": [
+        true,
+        true
+      ],
+      "share_draws_denominator_le_0": 0.14814814814814814,
+      "share_draws_not_finite": 0.14814814814814814
     },
     "ratio_R4_winsorized": {
       "est": 139.83754721882138,
       "ci": [
-        -Infinity,
-        Infinity
+        null,
+        null
       ],
-      "share_draws_denominator_le_0": 0.14814814814814814
+      "ci_unbounded": [
+        true,
+        true
+      ],
+      "share_draws_denominator_le_0": 0.14814814814814814,
+      "share_draws_not_finite": 0.14814814814814814
     },
     "ratio_R5_all_coupon_denominator": {
       "est": 64.46104953398172,
@@ -4169,8 +5623,66 @@
         -495.40730038964057,
         1178.726261420771
       ],
-      "share_draws_denominator_le_0": 0.2832832832832833
+      "ci_unbounded": [
+        false,
+        false
+      ],
+      "share_draws_denominator_le_0": 0.2832832832832833,
+      "share_draws_not_finite": 0.0
     },
+    "posthoc_ratio_cumulative": {
+      "est": 155.02323822110242,
+      "ci": [
+        null,
+        null
+      ],
+      "ci_unbounded": [
+        true,
+        true
+      ],
+      "share_draws_denominator_le_0": 0.14814814814814814,
+      "share_draws_not_finite": 0.14814814814814814
+    },
+    "posthoc_ratio_first_campaign_coupons": {
+      "est": 119.51780054039227,
+      "ci": [
+        null,
+        null
+      ],
+      "ci_unbounded": [
+        true,
+        true
+      ],
+      "share_draws_denominator_le_0": 0.14814814814814814,
+      "share_draws_not_finite": 0.14814814814814814
+    },
+    "posthoc_ratio_cumulative_first_campaign_coupons": {
+      "est": 155.02323822110242,
+      "ci": [
+        null,
+        null
+      ],
+      "ci_unbounded": [
+        true,
+        true
+      ],
+      "share_draws_denominator_le_0": 0.14814814814814814,
+      "share_draws_not_finite": 0.14814814814814814
+    },
+    "posthoc_ratio_split_valuation": {
+      "est": 120.62865636048917,
+      "ci": [
+        null,
+        null
+      ],
+      "ci_unbounded": [
+        true,
+        true
+      ],
+      "share_draws_denominator_le_0": 0.14814814814814814,
+      "share_draws_not_finite": 0.14814814814814814
+    },
+    "treated_share_redeeming_first_campaign_during": 0.02857142857142857,
     "theta_inframarginal": {
       "est": 0.8099660368466224,
       "ci": [
@@ -4274,7 +5786,8 @@
         ],
         "pretrend_wald": 7.160193769625644,
         "pretrend_df": 7,
-        "pretrend_p": 0.412393459379927
+        "pretrend_p": 0.412393459379927,
+        "pretrend_status": "ok"
       },
       "spend_P": {
         "k": [
@@ -4371,7 +5884,8 @@
         ],
         "pretrend_wald": 2.561344726830595,
         "pretrend_df": 7,
-        "pretrend_p": 0.9224073445709438
+        "pretrend_p": 0.9224073445709438,
+        "pretrend_status": "ok"
       },
       "spend_other": {
         "k": [
@@ -4468,7 +5982,8 @@
         ],
         "pretrend_wald": 9.074591281974028,
         "pretrend_df": 7,
-        "pretrend_p": 0.2473449862270204
+        "pretrend_p": 0.2473449862270204,
+        "pretrend_status": "ok"
       },
       "trips": {
         "k": [
@@ -4565,7 +6080,8 @@
         ],
         "pretrend_wald": 7.459929791903301,
         "pretrend_df": 7,
-        "pretrend_p": 0.3826106870461726
+        "pretrend_p": 0.3826106870461726,
+        "pretrend_status": "ok"
       },
       "coupon_all": {
         "k": [
@@ -4662,7 +6178,8 @@
         ],
         "pretrend_wald": 8.706595611415654,
         "pretrend_df": 7,
-        "pretrend_p": 0.2744132447569158
+        "pretrend_p": 0.2744132447569158,
+        "pretrend_status": "ok"
       },
       "coupon_campaign": {
         "k": [
@@ -4757,9 +6274,10 @@
           0.0,
           0.0
         ],
-        "pretrend_wald": 0.0,
-        "pretrend_df": 7,
-        "pretrend_p": 1.0
+        "pretrend_wald": null,
+        "pretrend_df": 0,
+        "pretrend_p": null,
+        "pretrend_status": "not computable: pre-period covariance is rank-deficient"
       },
       "spend_w": {
         "k": [
@@ -4856,11 +6374,213 @@
         ],
         "pretrend_wald": 7.160193769625644,
         "pretrend_df": 7,
-        "pretrend_p": 0.412393459379927
+        "pretrend_p": 0.412393459379927,
+        "pretrend_status": "ok"
+      },
+      "coupon_first": {
+        "k": [
+          -8,
+          -7,
+          -6,
+          -5,
+          -4,
+          -3,
+          -2,
+          -1,
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          10,
+          11,
+          12
+        ],
+        "beta": [
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.014285714285714285,
+          0.0,
+          0.0,
+          0.030463855421686743,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "lo": [
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "hi": [
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.046153846153846156,
+          0.0,
+          0.0,
+          0.10322597115448415,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "pretrend_wald": null,
+        "pretrend_df": 0,
+        "pretrend_p": null,
+        "pretrend_status": "not computable: pre-period covariance is rank-deficient"
+      },
+      "coupon_campaign_split": {
+        "k": [
+          -8,
+          -7,
+          -6,
+          -5,
+          -4,
+          -3,
+          -2,
+          -1,
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          10,
+          11,
+          12
+        ],
+        "beta": [
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.014285714285714285,
+          0.0,
+          0.0,
+          0.029999139414802065,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "lo": [
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "hi": [
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.046153846153846156,
+          0.0,
+          0.0,
+          0.1016512932137677,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "pretrend_wald": null,
+        "pretrend_df": 0,
+        "pretrend_p": null,
+        "pretrend_status": "not computable: pre-period covariance is rank-deficient"
       }
     },
     "mde_spend_during_80pct": 3.4609814487122454,
-    "n_treated": 70
+    "n_treated": 70,
+    "treated_share_new_campaign": {
+      "during": 0.07142857142857142,
+      "post1": 0.07142857142857142,
+      "post2": 0.22857142857142856
+    }
   },
   "tercile_2": {
     "att_spend|during": {
@@ -5087,6 +6807,70 @@
         71.98563282075004
       ]
     },
+    "att_coupon_first|during": {
+      "est": 0.013766339024682732,
+      "se": 0.00594166764563195,
+      "ci": [
+        0.004001148497853412,
+        0.026707655250587003
+      ]
+    },
+    "att_coupon_first|post1": {
+      "est": 0.0,
+      "se": 0.0,
+      "ci": [
+        0.0,
+        0.0
+      ]
+    },
+    "att_coupon_first|post2": {
+      "est": 0.0,
+      "se": 0.0,
+      "ci": [
+        0.0,
+        0.0
+      ]
+    },
+    "att_coupon_first|cum_during": {
+      "est": 0.09429183431267549,
+      "se": 0.04128218486227859,
+      "ci": [
+        0.027935916522858234,
+        0.18494172561903205
+      ]
+    },
+    "att_coupon_campaign_split|during": {
+      "est": 0.014338681840925162,
+      "se": 0.005863815537800676,
+      "ci": [
+        0.004930580925842099,
+        0.02703428921217184
+      ]
+    },
+    "att_coupon_campaign_split|post1": {
+      "est": 0.0025906735751295338,
+      "se": 0.0027235093881984107,
+      "ci": [
+        0.0,
+        0.009523809523809525
+      ]
+    },
+    "att_coupon_campaign_split|post2": {
+      "est": 0.010880516886197641,
+      "se": 0.005736265592661859,
+      "ci": [
+        0.0013154450261780104,
+        0.02308593215907377
+      ]
+    },
+    "att_coupon_campaign_split|cum_during": {
+      "est": 0.0982982340263725,
+      "se": 0.04073898305349917,
+      "ci": [
+        0.03350744739431891,
+        0.18691205251479595
+      ]
+    },
     "treated_mean_spend|during": 25.089270170244273,
     "treated_mean_spend|post1": 23.575414507772017,
     "treated_mean_spend|post2": 27.119546632124358,
@@ -5115,6 +6899,14 @@
     "treated_mean_spend_w|post1": 23.401013989637303,
     "treated_mean_spend_w|post2": 27.044770466321246,
     "treated_mean_spend_w|cum_during": 166.63638652849738,
+    "treated_mean_coupon_first|during": 0.013766339024682732,
+    "treated_mean_coupon_first|post1": 0.0,
+    "treated_mean_coupon_first|post2": 0.0,
+    "treated_mean_coupon_first|cum_during": 0.09429183431267549,
+    "treated_mean_coupon_campaign_split|during": 0.014338681840925162,
+    "treated_mean_coupon_campaign_split|post1": 0.0025906735751295338,
+    "treated_mean_coupon_campaign_split|post2": 0.010880516886197641,
+    "treated_mean_coupon_campaign_split|cum_during": 0.0982982340263725,
     "treated_share_redeeming_during": 0.05181347150259067,
     "treated_mean_spend_pre": 16.584980569948186,
     "ratio_spend_per_coupon_dollar": {
@@ -5123,7 +6915,12 @@
         301.91997382072435,
         1536.4128354345805
       ],
-      "share_draws_denominator_le_0": 0.0
+      "ci_unbounded": [
+        false,
+        false
+      ],
+      "share_draws_denominator_le_0": 0.0,
+      "share_draws_not_finite": 0.0
     },
     "ratio_R4_winsorized": {
       "est": 530.0691794684566,
@@ -5131,7 +6928,12 @@
         286.8891227051638,
         1504.7711836553078
       ],
-      "share_draws_denominator_le_0": 0.0
+      "ci_unbounded": [
+        false,
+        false
+      ],
+      "share_draws_denominator_le_0": 0.0,
+      "share_draws_not_finite": 0.0
     },
     "ratio_R5_all_coupon_denominator": {
       "est": 235.2348972415135,
@@ -5139,8 +6941,66 @@
         -1569.3866627187087,
         2139.182671542232
       ],
-      "share_draws_denominator_le_0": 0.08308308308308308
+      "ci_unbounded": [
+        false,
+        false
+      ],
+      "share_draws_denominator_le_0": 0.08308308308308308,
+      "share_draws_not_finite": 0.0
     },
+    "posthoc_ratio_cumulative": {
+      "est": 540.8394462616668,
+      "ci": [
+        289.254140850388,
+        1511.9385506341343
+      ],
+      "ci_unbounded": [
+        false,
+        false
+      ],
+      "share_draws_denominator_le_0": 0.0,
+      "share_draws_not_finite": 0.0
+    },
+    "posthoc_ratio_first_campaign_coupons": {
+      "est": 588.2314024336615,
+      "ci": [
+        309.2715385545345,
+        1747.1778495153471
+      ],
+      "ci_unbounded": [
+        false,
+        false
+      ],
+      "share_draws_denominator_le_0": 0.0,
+      "share_draws_not_finite": 0.0
+    },
+    "posthoc_ratio_cumulative_first_campaign_coupons": {
+      "est": 576.6375612877216,
+      "ci": [
+        303.5502280764369,
+        1784.6742030098953
+      ],
+      "ci_unbounded": [
+        false,
+        false
+      ],
+      "share_draws_denominator_le_0": 0.0,
+      "share_draws_not_finite": 0.0
+    },
+    "posthoc_ratio_split_valuation": {
+      "est": 564.7515581072325,
+      "ci": [
+        309.286228624672,
+        1570.2728123287911
+      ],
+      "ci_unbounded": [
+        false,
+        false
+      ],
+      "share_draws_denominator_le_0": 0.0,
+      "share_draws_not_finite": 0.0
+    },
+    "treated_share_redeeming_first_campaign_during": 0.046632124352331605,
     "theta_inframarginal": {
       "est": 0.7205196191708094,
       "ci": [
@@ -5244,7 +7104,8 @@
         ],
         "pretrend_wald": 3.7341939249145066,
         "pretrend_df": 7,
-        "pretrend_p": 0.8098333708498953
+        "pretrend_p": 0.8098333708498953,
+        "pretrend_status": "ok"
       },
       "spend_P": {
         "k": [
@@ -5341,7 +7202,8 @@
         ],
         "pretrend_wald": 6.20414083383469,
         "pretrend_df": 7,
-        "pretrend_p": 0.5161255651380215
+        "pretrend_p": 0.5161255651380215,
+        "pretrend_status": "ok"
       },
       "spend_other": {
         "k": [
@@ -5438,7 +7300,8 @@
         ],
         "pretrend_wald": 2.9005467949366635,
         "pretrend_df": 7,
-        "pretrend_p": 0.8940474636909919
+        "pretrend_p": 0.8940474636909919,
+        "pretrend_status": "ok"
       },
       "trips": {
         "k": [
@@ -5535,7 +7398,8 @@
         ],
         "pretrend_wald": 2.7929195756914464,
         "pretrend_df": 7,
-        "pretrend_p": 0.9034753188178463
+        "pretrend_p": 0.9034753188178463,
+        "pretrend_status": "ok"
       },
       "coupon_all": {
         "k": [
@@ -5632,7 +7496,8 @@
         ],
         "pretrend_wald": 4.317199754914367,
         "pretrend_df": 7,
-        "pretrend_p": 0.7426027968771888
+        "pretrend_p": 0.7426027968771888,
+        "pretrend_status": "ok"
       },
       "coupon_campaign": {
         "k": [
@@ -5727,9 +7592,10 @@
           0.0,
           0.0
         ],
-        "pretrend_wald": 0.0,
-        "pretrend_df": 7,
-        "pretrend_p": 1.0
+        "pretrend_wald": null,
+        "pretrend_df": 0,
+        "pretrend_p": null,
+        "pretrend_status": "not computable: pre-period covariance is rank-deficient"
       },
       "spend_w": {
         "k": [
@@ -5826,11 +7692,213 @@
         ],
         "pretrend_wald": 3.7341939249145066,
         "pretrend_df": 7,
-        "pretrend_p": 0.8098333708498953
+        "pretrend_p": 0.8098333708498953,
+        "pretrend_status": "ok"
+      },
+      "coupon_first": {
+        "k": [
+          -8,
+          -7,
+          -6,
+          -5,
+          -4,
+          -3,
+          -2,
+          -1,
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          10,
+          11,
+          12
+        ],
+        "beta": [
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.012122615567198307,
+          0.041549193851853995,
+          0.019894636292586913,
+          0.015544041450777202,
+          0.0051813471502590676,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "lo": [
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0056460075186267715,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "hi": [
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.03145560680521934,
+          0.101733070621687,
+          0.05367681853752,
+          0.04082679225536367,
+          0.017147783251231525,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "pretrend_wald": null,
+        "pretrend_df": 0,
+        "pretrend_p": null,
+        "pretrend_status": "not computable: pre-period covariance is rank-deficient"
+      },
+      "coupon_campaign_split": {
+        "k": [
+          -8,
+          -7,
+          -6,
+          -5,
+          -4,
+          -3,
+          -2,
+          -1,
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          10,
+          11,
+          12
+        ],
+        "beta": [
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.011746316612151562,
+          0.040420296986713754,
+          0.019518337337540163,
+          0.015544041450777202,
+          0.011069241639189825,
+          0.0,
+          0.0,
+          0.0,
+          0.010362694300518135,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "lo": [
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.005470749405584393,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "hi": [
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.030479191121198682,
+          0.09909390271346415,
+          0.052936124991811946,
+          0.04082679225536367,
+          0.028138821946710794,
+          0.0,
+          0.0,
+          0.0,
+          0.0380952380952381,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "pretrend_wald": null,
+        "pretrend_df": 0,
+        "pretrend_p": null,
+        "pretrend_status": "not computable: pre-period covariance is rank-deficient"
       }
     },
     "mde_spend_during_80pct": 4.254591843988825,
-    "n_treated": 193
+    "n_treated": 193,
+    "treated_share_new_campaign": {
+      "during": 0.13471502590673576,
+      "post1": 0.12953367875647667,
+      "post2": 0.49222797927461137
+    }
   },
   "tercile_3": {
     "att_spend|during": {
@@ -6057,6 +8125,70 @@
         41.48374424799736
       ]
     },
+    "att_coupon_first|during": {
+      "est": 0.04728005100800337,
+      "se": 0.008355582580687927,
+      "ci": [
+        0.033382985821752344,
+        0.06613461694001012
+      ]
+    },
+    "att_coupon_first|post1": {
+      "est": 0.0,
+      "se": 0.0,
+      "ci": [
+        0.0,
+        0.0
+      ]
+    },
+    "att_coupon_first|post2": {
+      "est": 0.0,
+      "se": 0.0,
+      "ci": [
+        0.0,
+        0.0
+      ]
+    },
+    "att_coupon_first|cum_during": {
+      "est": 0.3097504445195804,
+      "se": 0.04961984529039797,
+      "ci": [
+        0.22350939302105322,
+        0.4176244228562774
+      ]
+    },
+    "att_coupon_campaign_split|during": {
+      "est": 0.05633957477908734,
+      "se": 0.008937297312230238,
+      "ci": [
+        0.04084240129257452,
+        0.07554895101200239
+      ]
+    },
+    "att_coupon_campaign_split|post1": {
+      "est": 0.03149115828340079,
+      "se": 0.006680460092753811,
+      "ci": [
+        0.019667113177082265,
+        0.045239916118417024
+      ]
+    },
+    "att_coupon_campaign_split|post2": {
+      "est": 0.05600023335359475,
+      "se": 0.008316471798226439,
+      "ci": [
+        0.04122300202291828,
+        0.0734633186028773
+      ]
+    },
+    "att_coupon_campaign_split|cum_during": {
+      "est": 0.3583745314751761,
+      "se": 0.053397573389991626,
+      "ci": [
+        0.2657524925491694,
+        0.47316365932948845
+      ]
+    },
     "treated_mean_spend|during": 65.86612751631269,
     "treated_mean_spend|post1": 65.66507288629737,
     "treated_mean_spend|post2": 63.56099854227406,
@@ -6085,6 +8217,14 @@
     "treated_mean_spend_w|post1": 62.85229300291545,
     "treated_mean_spend_w|post2": 60.58163126822157,
     "treated_mean_spend_w|cum_during": 380.4335005830905,
+    "treated_mean_coupon_first|during": 0.04728005100800336,
+    "treated_mean_coupon_first|post1": 0.0,
+    "treated_mean_coupon_first|post2": 0.0,
+    "treated_mean_coupon_first|cum_during": 0.3097504445195804,
+    "treated_mean_coupon_campaign_split|during": 0.05633957477908734,
+    "treated_mean_coupon_campaign_split|post1": 0.03149115828340079,
+    "treated_mean_coupon_campaign_split|post2": 0.05600023335359475,
+    "treated_mean_coupon_campaign_split|cum_during": 0.3583745314751761,
     "treated_share_redeeming_during": 0.12536443148688048,
     "treated_mean_spend_pre": 68.00760932944607,
     "ratio_spend_per_coupon_dollar": {
@@ -6093,7 +8233,12 @@
         14.025673523652067,
         146.31719547035513
       ],
-      "share_draws_denominator_le_0": 0.0
+      "ci_unbounded": [
+        false,
+        false
+      ],
+      "share_draws_denominator_le_0": 0.0,
+      "share_draws_not_finite": 0.0
     },
     "ratio_R4_winsorized": {
       "est": 65.43347745311829,
@@ -6101,7 +8246,12 @@
         13.278288460665731,
         126.84492560265086
       ],
-      "share_draws_denominator_le_0": 0.0
+      "ci_unbounded": [
+        false,
+        false
+      ],
+      "share_draws_denominator_le_0": 0.0,
+      "share_draws_not_finite": 0.0
     },
     "ratio_R5_all_coupon_denominator": {
       "est": 31.452955616667445,
@@ -6109,8 +8259,66 @@
         6.644486348212407,
         109.72789354243932
       ],
-      "share_draws_denominator_le_0": 0.004004004004004004
+      "ci_unbounded": [
+        false,
+        false
+      ],
+      "share_draws_denominator_le_0": 0.004004004004004004,
+      "share_draws_not_finite": 0.0
     },
+    "posthoc_ratio_cumulative": {
+      "est": 68.53386412195665,
+      "ci": [
+        7.1479942667615495,
+        138.20010973839808
+      ],
+      "ci_unbounded": [
+        false,
+        false
+      ],
+      "share_draws_denominator_le_0": 0.0,
+      "share_draws_not_finite": 0.0
+    },
+    "posthoc_ratio_first_campaign_coupons": {
+      "est": 91.35956953307128,
+      "ci": [
+        18.15804105807566,
+        180.9306431266236
+      ],
+      "ci_unbounded": [
+        false,
+        false
+      ],
+      "share_draws_denominator_le_0": 0.0,
+      "share_draws_not_finite": 0.0
+    },
+    "posthoc_ratio_cumulative_first_campaign_coupons": {
+      "est": 81.37589174680818,
+      "ci": [
+        8.07480137303317,
+        166.40850606987146
+      ],
+      "ci_unbounded": [
+        false,
+        false
+      ],
+      "share_draws_denominator_le_0": 0.0,
+      "share_draws_not_finite": 0.0
+    },
+    "posthoc_ratio_split_valuation": {
+      "est": 76.66875592387659,
+      "ci": [
+        14.502471213822254,
+        150.43906959918164
+      ],
+      "ci_unbounded": [
+        false,
+        false
+      ],
+      "share_draws_denominator_le_0": 0.0,
+      "share_draws_not_finite": 0.0
+    },
+    "treated_share_redeeming_first_campaign_during": 0.10787172011661808,
     "theta_inframarginal": {
       "est": 0.9219523847239893,
       "ci": [
@@ -6214,7 +8422,8 @@
         ],
         "pretrend_wald": 13.399742401370746,
         "pretrend_df": 7,
-        "pretrend_p": 0.06294734540087944
+        "pretrend_p": 0.06294734540087944,
+        "pretrend_status": "ok"
       },
       "spend_P": {
         "k": [
@@ -6311,7 +8520,8 @@
         ],
         "pretrend_wald": 9.747856451441075,
         "pretrend_df": 7,
-        "pretrend_p": 0.2033181653769352
+        "pretrend_p": 0.2033181653769352,
+        "pretrend_status": "ok"
       },
       "spend_other": {
         "k": [
@@ -6408,7 +8618,8 @@
         ],
         "pretrend_wald": 18.969815616889605,
         "pretrend_df": 7,
-        "pretrend_p": 0.008282424239222496
+        "pretrend_p": 0.008282424239222496,
+        "pretrend_status": "ok"
       },
       "trips": {
         "k": [
@@ -6505,7 +8716,8 @@
         ],
         "pretrend_wald": 20.53637764135533,
         "pretrend_df": 7,
-        "pretrend_p": 0.0045204979249642094
+        "pretrend_p": 0.0045204979249642094,
+        "pretrend_status": "ok"
       },
       "coupon_all": {
         "k": [
@@ -6602,7 +8814,8 @@
         ],
         "pretrend_wald": 8.416705836240391,
         "pretrend_df": 7,
-        "pretrend_p": 0.29728610858947124
+        "pretrend_p": 0.29728610858947124,
+        "pretrend_status": "ok"
       },
       "coupon_campaign": {
         "k": [
@@ -6666,7 +8879,7 @@
           0.0329705984585018,
           0.023797180502808137,
           0.02580397855956515,
-          0.021361447220781045,
+          0.02136144722078105,
           0.01970220109958566,
           0.015619863271210595,
           0.008913057193998148,
@@ -6697,9 +8910,10 @@
           0.022477921313111982,
           0.045346653640914246
         ],
-        "pretrend_wald": 0.0,
-        "pretrend_df": 7,
-        "pretrend_p": 1.0
+        "pretrend_wald": null,
+        "pretrend_df": 0,
+        "pretrend_p": null,
+        "pretrend_status": "not computable: pre-period covariance is rank-deficient"
       },
       "spend_w": {
         "k": [
@@ -6796,11 +9010,213 @@
         ],
         "pretrend_wald": 17.33241389640841,
         "pretrend_df": 7,
-        "pretrend_p": 0.015373985631124644
+        "pretrend_p": 0.015373985631124644,
+        "pretrend_status": "ok"
+      },
+      "coupon_first": {
+        "k": [
+          -8,
+          -7,
+          -6,
+          -5,
+          -4,
+          -3,
+          -2,
+          -1,
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          10,
+          11,
+          12
+        ],
+        "beta": [
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.03163020994511133,
+          0.08151130524999162,
+          0.0616799209804019,
+          0.04529383622409242,
+          0.04910612170328953,
+          0.02324237517197477,
+          0.017286675244718802,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "lo": [
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0119641802196386,
+          0.04721822432503229,
+          0.030967149611188113,
+          0.013762795783927861,
+          0.015613011338694326,
+          0.0077386916424435,
+          0.003289771844287916,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "hi": [
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.054466592091068224,
+          0.12890973577426235,
+          0.09899796956544352,
+          0.0880672119893372,
+          0.10057724153093975,
+          0.043418931555477776,
+          0.034930395893033005,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "pretrend_wald": null,
+        "pretrend_df": 0,
+        "pretrend_p": null,
+        "pretrend_status": "not computable: pre-period covariance is rank-deficient"
+      },
+      "coupon_campaign_split": {
+        "k": [
+          -8,
+          -7,
+          -6,
+          -5,
+          -4,
+          -3,
+          -2,
+          -1,
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          10,
+          11,
+          12
+        ],
+        "beta": [
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.02964314217307034,
+          0.07895298983447836,
+          0.06885823764788945,
+          0.06428043504985179,
+          0.058566495242988,
+          0.05675631790808035,
+          0.04320576812310936,
+          0.051169299633446956,
+          0.03290647899586447,
+          0.028139885425257676,
+          0.011885426738351149,
+          0.01218434302056672,
+          0.02023707685366173
+        ],
+        "lo": [
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.011123528145984241,
+          0.04678034993418195,
+          0.036150213078501046,
+          0.03235911743937818,
+          0.023388937599144767,
+          0.024603748917531726,
+          0.02094082662123139,
+          0.01936175283024675,
+          0.015248626961687729,
+          0.008857777717837422,
+          0.0016191981469864621,
+          0.0044424291610888,
+          0.0036664156394908996
+        ],
+        "hi": [
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.05098270173572431,
+          0.12316123603201955,
+          0.1084197228362001,
+          0.10492674273776013,
+          0.1103536102964409,
+          0.10201234392473127,
+          0.07110260467504735,
+          0.08763648896733012,
+          0.055314454876248614,
+          0.05306530251324894,
+          0.026089599669345157,
+          0.022240411906042264,
+          0.044844216160822195
+        ],
+        "pretrend_wald": null,
+        "pretrend_df": 0,
+        "pretrend_p": null,
+        "pretrend_status": "not computable: pre-period covariance is rank-deficient"
       }
     },
     "mde_spend_during_80pct": 4.977218990348556,
-    "n_treated": 686
+    "n_treated": 686,
+    "treated_share_new_campaign": {
+      "during": 0.30174927113702626,
+      "post1": 0.44752186588921283,
+      "post2": 0.6384839650145773
+    }
   },
   "P1_theta_top_minus_bottom": {
     "est": 0.11198634787736694,
@@ -6812,10 +9228,121 @@
   "P2_ratio_top_minus_bottom": {
     "est": -44.69210849802727,
     "ci": [
-      -Infinity,
-      Infinity
+      null,
+      null
     ],
-    "share_draws_undefined": 0.0
+    "ci_unbounded": [
+      true,
+      true
+    ],
+    "share_draws_not_finite": 0.14814814814814814
+  },
+  "top_minus_bottom": {
+    "spend|during": {
+      "est": 3.457866678051648,
+      "ci": [
+        -0.8674096246819719,
+        7.857316457797337
+      ]
+    },
+    "spend|post1": {
+      "est": -0.44081473085768463,
+      "ci": [
+        -5.84753652547184,
+        5.186850014471176
+      ]
+    },
+    "spend|post2": {
+      "est": -0.2852123455081861,
+      "ci": [
+        -6.476980444993941,
+        5.860981620472145
+      ]
+    },
+    "spend_P|during": {
+      "est": 0.2746880629317662,
+      "ci": [
+        -1.297707487029707,
+        1.9234992254992878
+      ]
+    },
+    "spend_P|post1": {
+      "est": 0.12911991833720615,
+      "ci": [
+        -1.8129680079613022,
+        1.9595281867900636
+      ]
+    },
+    "spend_P|post2": {
+      "est": 0.7578631674475966,
+      "ci": [
+        -1.282888126398102,
+        2.8986382726055564
+      ]
+    },
+    "spend_other|during": {
+      "est": 3.1831786151198807,
+      "ci": [
+        0.236193229342607,
+        6.39221359958092
+      ]
+    },
+    "spend_other|post1": {
+      "est": -0.5699346491948907,
+      "ci": [
+        -4.81707293179266,
+        3.8574773331045384
+      ]
+    },
+    "spend_other|post2": {
+      "est": -1.0430755129557847,
+      "ci": [
+        -5.901836447653801,
+        3.5826571353701717
+      ]
+    },
+    "coupon_campaign|during": {
+      "est": 0.050518176932969,
+      "ci": [
+        0.03108173711692422,
+        0.07264675179517302
+      ]
+    },
+    "coupon_campaign|post1": {
+      "est": 0.03274688361763718,
+      "ci": [
+        0.020819878245439384,
+        0.0469058104285754
+      ]
+    },
+    "coupon_campaign|post2": {
+      "est": 0.05856844359009167,
+      "ci": [
+        0.042891779065360874,
+        0.07693762796895662
+      ]
+    },
+    "coupon_all|during": {
+      "est": 0.12396511526959217,
+      "ci": [
+        0.011046144118618357,
+        0.24753208118880635
+      ]
+    },
+    "coupon_all|post1": {
+      "est": 0.07223227356305947,
+      "ci": [
+        -0.08853503397521781,
+        0.23259059552788225
+      ]
+    },
+    "coupon_all|post2": {
+      "est": 0.02994169019963612,
+      "ci": [
+        -0.14413479602691937,
+        0.18685529402888032
+      ]
+    }
   },
   "spend_during_top_minus_bottom": {
     "est": 3.457866678051648,
