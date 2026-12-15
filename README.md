@@ -447,9 +447,9 @@ intervals include zero. Those windows are not clean post-campaign periods, becau
 treated households in them. R2 keeps the 180 treated households that start no other campaign through week 8 after the
 window; because it selects on campaigns received after the event, it is descriptive. R2, R3 (only never-targeted
 controls) and R4 (spend winsorized at the 99th percentile) all give intervals that include zero. R1 shows +$3.90 a
-week (CI 0.57 to 7.10) in weeks 1–4 after, but R1 fails the post hoc placebo in Section 7. The data do not rule out
-positive persistence. The pre-trend test is planned for the main specification only; its p-values for R1–R4 are post
-hoc.
+week (CI 0.57 to 7.10) in weeks 1–4 after, but the post hoc placebo in Section 7 weakens a causal reading of R1. The
+data do not rule out positive persistence. The pre-trend test is planned for the main specification only; its
+p-values for R1–R4 are post hoc.
 
 <a id="panel-heterogeneity"></a>
 **By pre-window spend (planned).**
@@ -604,9 +604,9 @@ contradicted if it excludes zero in the other direction, and not distinguishable
 
 | Prediction | Randomized test | Grocery panel: estimate | Panel: verdict and validity |
 |---|---|---|---|
-| P1: θ rises with prior spend | θ_spend +0.12 [−0.24, 0.44], θ_conv +0.07 [−0.18, 0.31]: not distinguishable | Panel θ top − bottom +0.11 [−0.22, 0.35] | Not distinguishable; the within-third design fails the placebo |
-| P2: weekly sales difference per estimated coupon dollar falls with prior spend | The source describes no offer value | −45, interval unbounded (−41 under the literal matching wording, post hoc) | Not distinguishable; the design fails the placebo |
-| P3: smaller effect after the promotion | Two-week outcome only | Weeks 1–4 after − during −$1.30 [−3.64, 0.78]; by third, weeks 1–4 after: bottom +4.09 [0.56, 7.69], top +3.65 [−0.77, 7.97] | Not distinguishable from zero overall; the top-third estimate is positive, against the prediction, but its interval includes zero; the by-third design fails the placebo |
+| P1: θ rises with prior spend | θ_spend +0.12 [−0.24, 0.44], θ_conv +0.07 [−0.18, 0.31]: not distinguishable | Panel θ top − bottom +0.11 [−0.22, 0.35] | Not distinguishable; the post hoc placebo weakens a causal reading by third |
+| P2: weekly sales difference per estimated coupon dollar falls with prior spend | The source describes no offer value | −45, interval unbounded (−41 under the literal matching wording, post hoc) | Not distinguishable; the post hoc placebo weakens a causal reading by third |
+| P3: smaller effect after the promotion | Two-week outcome only | Weeks 1–4 after − during −$1.30 [−3.64, 0.78]; by third, weeks 1–4 after: bottom +4.09 [0.56, 7.69], top +3.65 [−0.77, 7.97] | Not distinguishable from zero overall; the top-third estimate is positive, against the prediction, but its interval includes zero; the post hoc placebo weakens a causal reading by third |
 | P4: small spillover to other products | – | Other products +0.13 [−1.32, 1.72], promoted −0.09 [−0.70, 0.56] | Not testable as stated: the plan set no threshold for "small" |
 
 <a id="discussion"></a>
