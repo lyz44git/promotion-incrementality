@@ -1,18 +1,19 @@
 # Data
 
-Neither dataset is redistributed in this repository. Download them to the paths below; the code treats `data/raw/`
-as read-only.
+Neither dataset is redistributed here. Download both datasets to the paths below. The code treats `data/raw/` as
+read-only.
 
 ## A. Hillstrom (2008) e-mail test
 
-- Source: the CSV linked from Kevin Hillstrom, "The MineThatData E-Mail Analytics And Data Mining Challenge",
-  MineThatData blog, 20 March 2008 (https://blog.minethatdata.com/2008/03/minethatdata-e-mail-analytics-and-data.html).
+- Source: Kevin Hillstrom links to the CSV in his MineThatData blog post of 20 March 2008, "The MineThatData E-Mail
+  Analytics And Data Mining Challenge"
+  (https://blog.minethatdata.com/2008/03/minethatdata-e-mail-analytics-and-data.html).
 - File: `http://www.minethatdata.com/Kevin_Hillstrom_MineThatData_E-MailAnalytics_DataMiningChallenge_2008.03.20.csv`
 - Save as: `data/raw/hillstrom/hillstrom_2008.03.20.csv` (64,001 lines including the header; 3,964,977 bytes)
 - SHA-256: `0e5893329d8b93cefecc571777672028290ab69865718020c78c7284f291aece`
 - Terms: posted publicly for an open analytics challenge; no license is stated. Used here for analysis only.
-- Checked 2026-12-13: the post describes random assignment of thirds to a men's e-mail, a women's e-mail and no
-  e-mail, with outcomes tracked for two weeks.
+- Checked 2026-12-13: the post describes customers randomly assigned, one third each, to a men's e-mail, a women's
+  e-mail or no e-mail, with outcomes tracked for two weeks.
 - Checked again 2026-12-14: the post describes each e-mail only by the merchandise it featured (men's or women's),
   mentions no discount or offer, and does not name the retailer or its country. The file has one row per customer
   and no dates.
@@ -24,9 +25,9 @@ as read-only.
   data originate from the 84.51° Complete Journey 2.0 source files. The original 84.51° page
   (https://www.8451.com/area51) redirected to the company home page when checked on 2026-12-13, so no separate
   84.51° terms could be read. The full transaction file is the one the package's `get_transactions()` downloads.
-- dunnhumby distributes a different, two-year version of The Complete Journey through its Source Files page, which
-  requires registration and acceptance of terms limiting use to research or non-commercial purposes. That version
-  is not used here.
+- This analysis does not use the two-year version of The Complete Journey that dunnhumby distributes through its
+  Source Files page. Access to that version requires registration and acceptance of terms limiting use to research or
+  non-commercial purposes.
 - Files, saved under `data/raw/completejourney/`:
 
 | File | Bytes | SHA-256 |
