@@ -632,30 +632,23 @@ contact costs, margins and later sales. To compare offer depths in the same popu
 depth within each segment.
 
 <a id="limitations"></a>
-## 10. Limitations
+## 10. Scope and limitations
 
-- **Source of the data.** The author reanalyzed two public datasets and neither designed nor ran the retailer's
-  e-mail experiment.
-- **The e-mail test.** The source describes no discount in the e-mails, and outcomes cover only two weeks.
-- **One year of panel data.** Each stack has only eight pre-campaign weeks. Households first targeted in 2016, in
-  February 2017 or after August 2017 cannot anchor a complete stack. Later campaigns still affect control eligibility
-  and overlap the retained windows.
-- **Identification in the panel.** The analysis treats the panel as observational because the targeting rule is
-  undocumented. The pre-period coefficients show a trend. Identifying the total-spend effect requires an assumption
-  about how that trend would have evolved without targeting. Follow-on campaigns overlap both the campaign and
-  follow-up windows, so the design cannot isolate the first mailer's effect.
-- **Promoted products.** For Type A campaigns, promoted-product spending covers all products in the campaign's coupon
-  pool. The data do not identify each household's 16 coupons (Section 3.2).
-- **Coupon costs.** Under the main matching rule, imputation accounts for 55% of estimated campaign coupon value in
-  the first campaign window. The main rule requires a positive manufacturer coupon discount on each matched line. The
-  plan omits this filter. The post hoc weekly ratio without this filter is 2.0 (CI −78 to 81) and remains
-  uninformative (Section 7). The retailer's net coupon cost, margins, and mailing and printing costs are not
-  observed.
-- **Inference.** The bootstrap takes imputed values and spend thirds as given and does not reflect shocks common to a
-  campaign.
-- **Scope.** The panel θ result rests mostly on two broad campaigns. The Complete Journey covers frequent shoppers at
-  one retailer. Hillstrom does not name the retailer that ran the e-mail test. Neither set of results generalizes
-  directly to other markets or to business customers.
+- **Data.** Both datasets are public and were collected by others: an unnamed retailer ran the e-mail test, which
+  Kevin Hillstrom released, and the grocery records come from 84.51°. The e-mail source describes no discount, and
+  outcomes cover two weeks. The grocery panel spans one year of frequent shoppers at one retailer, so each stack has
+  eight pre-campaign weeks. Applying either set of results to other markets or to business customers would require
+  new data.
+- **Panel identification.** The targeting rule is undocumented, so the panel is treated as observational, and the
+  total-spend effect depends on how the pre-period trend would have evolved without targeting (Section 7). Follow-on
+  campaigns overlap the campaign and follow-up windows, so the estimates cover the first campaign together with those
+  that follow it. Intervals resample households, taking imputed values and spend thirds as given; they do not include
+  shocks common to a campaign.
+- **Coupon values.** Coupon values are estimated from purchase lines. Under the main matching rule, 55% of estimated
+  campaign coupon value in the first campaign window is imputed, and for Type A campaigns promoted products are the
+  whole coupon pool rather than each household's 16 coupons (Section 3.2). The positive-discount filter in matching
+  departs from the plan; without it, the post hoc weekly ratio is 2.0 (CI −78 to 81; Section 7). The retailer's net
+  coupon cost, margins, and mailing and printing costs are not observed.
 
 <a id="reproduction"></a>
 ## 11. Reproduction
