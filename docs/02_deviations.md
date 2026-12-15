@@ -13,7 +13,8 @@ been identified, and each revision.
 - **Version 2.4**: 2026-12-14, after a fifth round of two reviews (below).
 - **Version 2.5**: 2026-12-14, after a sixth review (below).
 - **Version 2.6**: 2026-12-14, after a seventh review (below).
-- **Version 2.7**: 2026-12-14, after an eighth review (below).
+- **Version 2.7**: 2026-12-14, after an eighth review (below), with label and test fixes after a ninth review of
+  commit b0a5530 (end of the Version 2.7 section).
 
 "Before results" means the decision was taken before any treated–control comparison was seen. "After results"
 means it was taken after.
@@ -28,7 +29,7 @@ means it was taken after.
 | 4 | Part B: each redemption is valued at the sum of `coupon_disc + coupon_match_disc` on the household's same-day lines of covered products. | Implemented with a de-duplication by product, without unique line ids. With the coupon-discount condition held fixed, it gives the same values as unique ids: no redemption matches two lines of the same product. In other data it would depend on row order. Both versions match only lines with `coupon_disc > 0`, a condition the plan's wording omits, although the plan's 46% unmatched share is the share under it (see Versions 2.4 and 2.5). | Unique line and redemption ids; the result does not depend on row order (tested). | After results (v2) | Unique ids: none; mean linked value $1.22 and total value unchanged. Discount condition: without it the total falls from $2,572 to $1,589 and the weekly ratio is 2.0 (CI −78 to 81) instead of 1.1 (post hoc, version 2.5). |
 | 5 | Part B: plan's valuation rule. | A line covered by two coupons redeemed on the same day counts for both (47 lines). | Kept as the main rule. Post hoc sensitivity: the line's discount is split equally between the two coupons. | After results (v2) | Mean linked value $1.18 instead of $1.22. Both weekly ratios round to 1.1 (1.09 and 1.12). |
 | 6 | Part B: "campaign coupon dollars", i.e. coupons of any campaign in the window. | As planned. | Adds coupons of the campaigns starting on the first targeting date only (post hoc). | After results (v2) | $0.25 of the $0.29 per household comes from those campaigns. |
-| 7 | Part B: per-dollar ratio = ATT(total spend, during) / ATT(campaign coupon dollars, during), both per week. The framework says "ATT on spend in the promotion window ÷ mean promotion dollars redeemed … in that window". | Weekly ratio only. | The planned weekly formula uses the main matching filter in row 4, which the plan does not state. Adds the ratio of campaign totals (post hoc); campaigns last 5–9 weeks, so the two weight stacks differently. | After results (v2) | 1.1 (CI −42 to 44) weekly; −1.4 (CI −45 to 41) on totals. |
+| 7 | Part B: per-dollar ratio = ATT(total spend, during) / ATT(campaign coupon dollars, during), both per week. The framework says "ATT on spend in the promotion window ÷ mean promotion dollars redeemed … in that window". | Weekly ratio only. | The main implementation applies the planned weekly formula with the filter in row 4. The plan omits the filter. A post hoc comparison retains the filter and uses campaign totals. Campaigns last 5–9 weeks, so the two ratios weight stacks differently. | After results (v2) | 1.1 (CI −42 to 44) weekly; −1.4 (CI −45 to 41) on totals. |
 | 8 | Ratio intervals: percentile. | After the first run, ratio draws with a zero denominator gave NaN. The interval was switched to order statistics, without interpolation, before version 1 was released. | Also reports the shares of draws with a non-positive denominator or a non-finite ratio, and flags unbounded interval ends. Infinite values are written as null; results files are strict JSON (tested). | v1: after the first run; v2: after results | Bottom-third and top − bottom ratios are reported as unbounded. Point estimates are unchanged. |
 | 9 | Pre-trend Wald test "for total spend"; version 1 computed it for every outcome. | Campaign coupons are zero before the campaign, so the test is degenerate; the JSON reported p = 1.0. | Marked "not computable" when the pre-period covariance is rank-deficient. | After results (v2) | None (the README showed "–"). |
 | 10 | Part B heterogeneity: "the estimands above by tercile", with top − bottom differences. | Saved: spend by third; θ, ratio and spend top − bottom. Not saved: follow-on campaign shares by third; top − bottom for promoted-product spend, other spend and coupon value. | Saved and reported (Section 6). The top − bottom difference in follow-on campaign shares, with its bootstrap interval, was still missing and was added in version 2.2. | After results (v2, v2.2) | New numbers only. |
@@ -492,9 +493,9 @@ seed or bootstrap setting changed.
   filter; row 7 of the table above limits the plan's role to the formula.
 - Units and labels: the placebo and trend tables give dollars per household-week; the by-third ratio column is weekly
   and under the main rule; the top − bottom table separates dollars from percentage points; the literal-matching
-  table labels its ratio rows weekly and its second column post hoc; the campaign-total row of the ratio table names
-  the main filter; the first-window totals in Section 6 are a post hoc description under the main rule; the Section 6
-  heading is "Sales difference per estimated coupon dollar".
+  table labels its ratio rows weekly and its no-filter column post hoc; the campaign-total row of the ratio table
+  names the main filter; the first-window totals in Section 6 are a post hoc description under the main rule; the
+  Section 6 heading is "Sales difference per estimated coupon dollar".
 - Section 3: the variable column is "Definition used here", since the source note does not define every variable; the
   comparison-window sentence separates the pooled product list from the window length; the 709 unmatched redemptions
   have no manufacturer coupon discount on their covered lines (a loyalty-card discount may still apply); a link to
@@ -511,7 +512,7 @@ seed or bootstrap setting changed.
 **Changed from the patch.**
 - Abstract: the patch's version is kept, with the research question as one sentence, the retailer named as the source
   of the test, the comparison group defined by the end of each comparison window, an interval for the within-third
-  placebo, one sentence summarizing the findings, and the plan sentence specific about timing ("before comparing
+  placebo, a short summary of the findings, and the plan sentence specific about timing ("before comparing
   targeted and untargeted customers"). It says the revision log records each deviation, not "every".
 - Product ids: the patch wrote "distinct nonmissing product ids" and "the lookup reports 17 entries". The
   transactions were checked for this version: no product id is missing, so the 17 products outside the product table
@@ -576,3 +577,20 @@ code produced a file.
 **Remaining limitations.** Unchanged from Section 10 of the README. The design-stage minimum detectable effect is
 still missing; the timing of the plan rests on the author's own record; the all-undefined interval case is handled
 only by the optional patch.
+
+### Release review of b0a5530 (ninth review, 2026-12-14)
+
+The comparison in `logs/output_hashes_v2.7.txt` ends at b0a5530. Subsequent label edits clarify that matching
+applies to estimated campaign coupon values. Recorded coupon discounts from all sources do not use this filter.
+The interim test also checks table sizes and compares the two discount masks directly. The cross-file test now
+accepts a matched pair of explicitly noncomputable intervals only with two null endpoints, no unbounded flags
+and no finite draws. This test change does not apply the optional runtime patch or change the estimates.
+
+Further changes in this review: Section 6 defines the numerator and denominator for the weekly ratio only; Section 10
+calls 2.0 the post hoc weekly ratio without the filter; Section 3.2 says the $30,903 of recorded coupon discounts
+involves no matching; the README's list of tests names what the interim test checks; row 7 of the table above says
+the main implementation, not the planned formula, adds the filter. The 217 cells counted as unchanged in version 2.7
+are the result-column cells of the 12 tables, which include blanks, "n/a" and "next table"; they are not 217
+numbers. The optional patch stays unapplied: the reviewer found that, applied alone, it still fails the cross-file
+test on an all-undefined case, and that its status text names 0/0 as the cause even when two infinite ratios of the
+same sign are subtracted.

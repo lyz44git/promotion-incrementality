@@ -114,6 +114,11 @@ def test_saved_main_matching_ratios_and_diagnostics_agree():
         assert x.get("ci_status") == y.get("ci_status")
         assert x["share_draws_not_finite"] == y["share_draws_not_finite"]
         assert len(x["ci"]) == len(y["ci"]) == 2
+        if x.get("ci_status", "").startswith("not computable"):
+            assert x["ci"] == y["ci"] == [None, None]
+            assert x["ci_unbounded"] == [False, False]
+            assert x["share_draws_not_finite"] == 1.0
+            continue
         for a, c, unbounded in zip(x["ci"], y["ci"], x["ci_unbounded"]):
             if unbounded:
                 assert a is None and c is None
@@ -171,12 +176,16 @@ def test_event_weeks_are_complete_and_unique_and_first_campaign_coupons_are_a_su
 @pytest.mark.skipif(not all((ROOT / "data" / "interim" / n).exists()
                            for n in ("transactions.parquet", "coupon_redemptions.parquet")), reason="interim data absent")
 def test_interim_facts_stated_in_section_3():
-    """Facts the README states about the converted Complete Journey tables: no missing product ids in the
-    transactions (so the 17 products outside the product table are real ids), no negative manufacturer coupon
-    discounts (so the pre-plan check's nonzero condition and the main rule's positive condition select the same
-    lines), and a redemption table with no amount field."""
+    """Facts the README states about the converted Complete Journey tables: their row counts; no missing product ids
+    in the transactions (so the 17 products outside the product table are real ids); no missing or negative
+    manufacturer coupon discounts, so the pre-plan check's nonzero condition and the main rule's positive condition
+    select the same lines (compared directly); and a redemption table with no amount field."""
     tr = pd.read_parquet(ROOT / "data" / "interim" / "transactions.parquet", columns=["product_id", "coupon_disc"])
+    assert len(tr) == 1_469_307
     assert tr["product_id"].notna().all()
+    assert tr["coupon_disc"].notna().all()
     assert (tr["coupon_disc"] >= 0).all()
+    assert (tr["coupon_disc"] != 0).equals(tr["coupon_disc"] > 0)
     cr = pd.read_parquet(ROOT / "data" / "interim" / "coupon_redemptions.parquet")
+    assert len(cr) == 2_102
     assert list(cr.columns) == ["household_id", "coupon_upc", "campaign_id", "redemption_date"]

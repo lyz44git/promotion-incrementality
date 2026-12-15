@@ -197,7 +197,8 @@ for 14% of the combined discount. Each unmatched redemption gets its campaign's 
 mean if its campaign has no match. The estimated redemption value includes these imputations. Each of the 47 lines
 linked to two redemptions counts for both. The $2,572 total across all campaign redemptions approximates customer
 savings; it is neither a recorded amount nor the retailer's cost. Separately, purchase lines record $30,903 in coupon
-discounts from any source.
+discounts from any source; this recorded total involves no matching, so the positive-discount filter does not apply
+to it.
 
 The 949 treated households in Section 4 redeemed 222 campaign coupons during their first campaign windows, including
 coupons from other campaigns. Under the main rule, 53% of these records are unmatched and 55% of estimated value is
@@ -406,15 +407,14 @@ promoted-product spend. Three qualifications apply:
 
 <!-- /table:panel_ratio -->
 
-With the main positive-discount filter (Section 3.2), the planned weekly formula gives 1.1 (CI −42 to 44).
-Keeping this filter and using campaign totals gives −1.4 (CI −45 to 41, post hoc). Both main-rule numerators are
-close to zero (+$0.05 a week and −$0.41 over the campaign), so giving longer campaigns more weight flips the
-sign. The ratio can be computed but is uninformative. The spend difference has a standard error of $0.99 a week,
-against $0.045 a week of coupons, so the interval includes both lower sales and $40 of extra sales per estimated
-coupon dollar. The numerator is the difference-in-differences in weekly sales value and the denominator the
-difference-in-differences in the weekly estimated value of redeemed campaign coupons. Margins and the retailer's
-coupon cost are not observed, so profit per coupon dollar is not identified. Section 7 separately removes the
-filter from the weekly calculation (post hoc).
+With the main positive-discount filter (Section 3.2), the planned weekly formula gives 1.1 (CI −42 to 44). Keeping
+this filter and using campaign totals gives −1.4 (CI −45 to 41, post hoc). Both main-rule numerators are close to
+zero (+$0.05 a week and −$0.41 over the campaign), so giving longer campaigns more weight flips the sign. The ratio
+can be computed but is uninformative. The spend difference has a standard error of $0.99 a week, against $0.045 a
+week of coupons, so the interval includes both lower sales and $40 of extra sales per estimated coupon dollar. For
+the weekly ratio, the numerator is the weekly sales DiD and the denominator is the weekly DiD in estimated campaign
+coupon value. Margins and the retailer's coupon cost are not observed, so profit per coupon dollar is not identified.
+Section 7 separately removes the filter from the weekly calculation (post hoc).
 
 <a id="persistence"></a>
 **Spending in the two follow-up windows.**
@@ -637,8 +637,8 @@ could randomize depth within each segment.
   household's 16 coupons (Section 3.2).
 - **Coupon costs.** Redemption values are estimated; under the main matching rule, 55% of the value in the first
   campaign window is imputed. The main rule requires a positive manufacturer coupon discount, a filter absent from
-  the plan. The post hoc estimate under the literal wording is 2.0 (CI −78 to 81) and remains uninformative (Section
-  7). The retailer's net coupon cost, margins, and mailing and printing costs are not observed.
+  the plan. The post hoc weekly ratio without this filter is 2.0 (CI −78 to 81) and remains uninformative
+  (Section 7). The retailer's net coupon cost, margins, and mailing and printing costs are not observed.
 - **Inference.** The bootstrap takes imputed values and spend thirds as given and does not reflect shocks common to a
   campaign.
 - **Scope.** The panel θ result rests mostly on two broad campaigns. The Complete Journey households are frequent
@@ -678,8 +678,9 @@ The tests check:
 - the ratio flags, including a ratio whose every draw is undefined, and the agreement of the saved main-rule ratios
   and diagnostics in b2 and b7;
 - strict JSON in every results file and complete event weeks;
-- three facts Section 3.2 states about the converted tables: no missing product ids, no negative coupon discounts,
-  and no amount field in the redemption table;
+- facts Section 3.2 states about the converted tables: their row counts, no missing transaction product ids or
+  manufacturer coupon discounts, identical nonzero and positive discount filters, and the redemption table's four
+  fields with no amount;
 - the Hillstrom input file.
 
 Tests that need the raw, interim or derived data (4 of the 24) are skipped when those files are absent. The analysis

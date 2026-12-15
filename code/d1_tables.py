@@ -235,10 +235,10 @@ def build():
 def main():
     T = build()
     note = {k: " (planned)" for k in ("randomized_main", "randomized_by_third", "randomized_by_arm")}
-    note["panel_main"] = " (planned; coupon values use the main matching filter, which the plan does not state; entries marked post hoc are not in the plan)"
+    note["panel_main"] = " (planned; only estimated campaign coupon values use the main matching filter, which the plan does not state; entries marked post hoc are not in the plan)"
     note["panel_ratio"] = " (row labels give the plan status; R4 and R5 are planned robustness checks)"
     note["panel_robustness"] = " (planned estimates; the pre-trend p-values for R1–R4 are post hoc)"
-    note["panel_by_third"] = " (planned; coupon values use the main matching filter, which the plan does not state; the share starting another campaign during the window is post hoc)"
+    note["panel_by_third"] = " (planned; only estimated campaign coupon values use the main matching filter, which the plan does not state; the share starting another campaign during the window is post hoc)"
     note["panel_by_third_other"] = note["panel_by_third"]
     note["placebo"] = " (post hoc, not in the plan)"
     note["literal_matching"] = (" (post hoc, not in the plan; the main column repeats the main estimates, which use"
