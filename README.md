@@ -149,8 +149,8 @@ not used.
 
 **Campaigns.** The campaign records cover 27 campaigns of three types, with 6,589 household-campaign receipts. Three
 campaigns started in November and December 2016, and five run into 2018 (the full calendar is in
-[`results/b6_implementation_checks.json`](results/b6_implementation_checks.json)). 1,559 households appear in at
-least one campaign (4.2 campaigns on average among them, up to 15), and 910 in none. A campaign receipt here is a
+[`results/b6_implementation_checks.json`](results/b6_implementation_checks.json)). In all, 1,559 households appear in
+at least one campaign (4.2 campaigns on average among them, up to 15), and 910 in none. A campaign receipt here is a
 campaign-table record of a household's inclusion in a campaign; it is not a checkout receipt and does not confirm
 delivery or readership. A separate table records which coupons each household redeemed. The last column below
 summarizes the author's reading of the package documentation; the analysis applies the same rule to Type B and Type C
@@ -163,17 +163,17 @@ campaigns:
 | Type C | 6 | 33 to 162 | 1 to 34 | 574 | 61 | All of the campaign's coupons |
 
 **Promoted products.** The coupon table has 116,204 rows (111,332 after removing exact duplicates), and a single
-coupon code can cover many products. The panel design (Section 4) compares the households first targeted on one
-date with households not targeted through the end of that comparison's window. For each such date, the promoted
-products are the products covered by the coupons of all campaigns starting that day. The same list defines
-promoted-product spend for the treated households and their controls in every week of that comparison, and
-buying these products does not require redeeming a coupon. A household in two comparisons, treated in one and a
-control in an earlier one, can face a different list in each. The data do not identify each household's 16 Type
-A coupons, so the list for a Type A campaign is its entire pool; the two Type A pools in the estimation sample
-cover 17,178 and 35,616 product ids. Individual Type B and C campaigns in the sample cover 18 to 825 products.
-On 12 July 2017 two campaigns (11 and 12) start together, and their union covers 898. The pooled list can
-include products outside a household's own offer. The window spans the longest campaign starting that day,
-rounded up to whole weeks. Purchases after the household's own campaign ends can therefore count.
+coupon code can cover many products. The panel design (Section 4) compares the households first targeted on one date
+with households not targeted through the end of that comparison's window. For each such date, the promoted products
+are the products covered by the coupons of all campaigns starting that day. The same list defines promoted-product
+spend for the treated households and their controls in every week of that comparison, and buying these products does
+not require redeeming a coupon. A household in two comparisons, treated in one and a control in an earlier one, can
+face a different list in each. The data do not identify each household's 16 Type A coupons, so the list for a Type A
+campaign is its entire pool; the two Type A pools in the estimation sample cover 17,178 and 35,616 product ids.
+Individual Type B and C campaigns in the sample cover 18 to 825 products. On 12 July 2017 two campaigns (11 and 12)
+start together, and their union covers 898 products. The pooled list can include products outside a household's own
+offer. The window spans the longest campaign starting that day, rounded up to whole weeks. Purchases after the
+household's own campaign ends can therefore count.
 
 **Money fields.** Four recorded amounts are used:
 
@@ -342,7 +342,7 @@ The table below gives the estimates for each e-mail; no test compares the two:
 
 <!-- /table:randomized_by_arm -->
 
-For the women's e-mail, θ_spend rises across the thirds. For the men's e-mail its top − bottom difference is near
+For the women's e-mail, θ_spend rises across the thirds. For the men's e-mail, its top − bottom difference is near
 zero (−0.004, CI −0.41 to 0.34), while the spend and visit differences are larger among heavy buyers. The men's visit
 difference is the only top − bottom difference in this test whose interval excludes zero, and it is one of many
 comparisons. The sample cannot estimate these gradients precisely, and whether the two e-mails' gradients differ was
@@ -392,7 +392,7 @@ assumptions, the interval excludes increases larger than about 5% of the treated
 promoted-product spend. Three qualifications apply:
 - Panel θ is a ratio of spend, not a share of coupon dollars.
 - One campaign dominates the estimate. Stack 11 (campaign 8, Type A, 504 households) holds 80% of the treated
-  households' promoted-product spend, the denominator of panel θ; without it, panel θ is 0.95 (CI 0.83 to 1.10) (post
+  households' promoted-product spend, the denominator of panel θ; without it, panel θ is 0.95 (CI 0.83 to 1.10; post
   hoc, Section 7).
 - For the Type A stacks, promoted products are the whole coupon pool, not each household's 16 coupons (Section 3.2).
   If the effect falls only on the products of those 16 coupons, the dollar difference is the same, but the rest of
@@ -484,12 +484,12 @@ each third's control change by the treated households in it, and treated househo
 a week in the top third, means over household-stacks pooled across stacks; post hoc); this level difference is
 descriptive and does not by itself explain the change in the estimate. Heavy buyers are also more often targeted
 again: the top third is 38 percentage points (CI 29 to 44) more likely than the bottom third to start another
-campaign in the four weeks after the first. The post hoc placebo in Section 7 finds a larger within-third difference
-with no campaign at all. Given the placebo, the estimates by third have no causal interpretation, so the panel cannot
-test P1 to P3 causally by prior spend. The bottom-third ratio and the top − bottom difference in ratios have
-unbounded intervals. In 15% of draws, the bottom third's estimated coupon value difference is nonpositive, so neither
-the bottom-third ratio nor the difference in ratios is finite. The share of households starting another campaign
-during the campaign window is post hoc; the plan names only the later windows.
+campaign in the four weeks after the first. The post hoc placebo in Section 7 finds a within-third difference with a
+larger point estimate before any campaign. Given the placebo, the estimates by third have no causal interpretation,
+so the panel cannot test P1 to P3 causally by prior spend. The bottom-third ratio and the top − bottom difference in
+ratios have unbounded intervals. In 15% of draws, the bottom third's estimated coupon value difference is
+nonpositive, so neither the bottom-third ratio nor the difference in ratios is finite. The share of households
+starting another campaign during the campaign window is post hoc; the plan names only the later windows.
 
 <a id="posthoc"></a>
 ## 7. Post hoc diagnostics (not in the plan)
@@ -520,8 +520,8 @@ control households in the same third revert toward different long-run means. The
 causal reading of R1 and the by-third estimates. It cannot give the direction or size of any bias during the
 campaign, where the base period is eight weeks and the thirds are formed on all of it. In the main placebo sample,
 two households in one stack share a spend value across a cut point; reversing the tie order changes the point
-estimate by less than $0.000001 (the interval was not recomputed)
-([`results/b6_implementation_checks.json`](results/b6_implementation_checks.json)).
+estimate by less than $0.000001 (the interval was not recomputed;
+[`results/b6_implementation_checks.json`](results/b6_implementation_checks.json)).
 
 **Pre-trend sensitivity.**
 
