@@ -21,6 +21,7 @@
     "share_bought_womens": 0.55,
     "share_bought_both": 0.101,
     "share_bought_neither": 0.0,
+    "customers_bought_neither": 0,
     "history_segment_shares": {
       "1) $0 - $100": 0.359,
       "2) $100 - $200": 0.223,
@@ -61,6 +62,9 @@
     "households_with_demographics": 801,
     "distinct_households_in_demographics": 801,
     "days_covered": 365,
+    "first_transaction_date": "2017-01-01",
+    "last_transaction_date": "2017-12-31",
+    "products_bought_not_in_product_table": 17,
     "sales_value_total": 4596040,
     "retail_disc_total": 791651,
     "coupon_disc_total": 26360,

@@ -43,6 +43,9 @@ def value_redemptions(tr, cp, cr):
     same-day transaction lines whose product the coupon covers); unlinked redemptions get the campaign mean linked
     value. Lines and redemptions carry unique ids, so the result does not depend on row order.
 
+    Only lines with coupon_disc > 0 are matched, as in the structural checks made before the plan (s01). The plan's
+    wording does not state this condition; code/b6_implementation_checks.py counts what dropping it would change.
+
     value        the plan's rule. A line covered by two coupons redeemed on the same day counts for both.
     value_split  post hoc sensitivity: such a line's discount is split equally between the redemptions it matches,
                  so linked values add up to the discounts on the matched lines."""

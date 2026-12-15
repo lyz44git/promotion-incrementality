@@ -88,7 +88,7 @@ def fig2():
 def fig3():
     b2, b4, b5 = load("b2_estimates.json"), load("b4_posthoc_placebo.json"), load("b5_posthoc_sensitivity.json")
     rows = [("Planned: parallel trends in dollars", b2["main"]),
-            ("R2: no follow-on campaign (descriptive)", b2["R2_no_followon_campaign"]),
+            ("R2: no follow-on through week 8 after (descriptive)", b2["R2_no_followon_campaign"]),
             ("R3: never-targeted controls only", b2["R3_never_treated_controls"]),
             ("R1: within prior-spend third", b2["R1_within_tercile"])]
     vals = []
@@ -114,7 +114,7 @@ def fig3():
     ax.axvline(0, color=INK2, lw=1)
     ax.set_yticks(np.arange(n)[::-1], [v[0] for v in vals])
     ax.axhline(1.5, color=INK2, lw=0.8, ls=":")
-    ax.set_xlabel("Estimated difference in weekly spend per targeted household ($)")
+    ax.set_xlabel("Estimated difference in weekly spend per treated household ($)")
     ax.set_title("A. Estimates by specification", loc="left", fontsize=10.5, color=INK)
     ax.legend(frameon=False, loc="lower right", fontsize=8.5)
     ax.grid(axis="y", visible=False)
@@ -141,8 +141,9 @@ def fig3():
     ax2.set_title("B. Post hoc placebo (weeks −4..−1 vs −8..−5) and R1", loc="left", fontsize=10.5, color=INK)
     ax2.grid(axis="y", visible=False)
     fig.text(0.01, -0.06, "95% household-cluster bootstrap intervals (999 draws). Rows below the dotted line in A are post "
-             "hoc and not in the analysis plan. B: with no campaign yet, the within-third comparison still shows a "
-             "difference larger than R1,\nso R1 and the by-third estimates are not given a causal reading.",
+             "hoc and not in the analysis plan. R4 (spend winsorized, −0.06 during) is in the robustness table, not "
+             "shown.\nB: with no campaign yet, the within-third point estimate exceeds R1's, so R1 and the by-third "
+             "estimates are not given a causal reading.",
              fontsize=8.5, color=INK2, va="top")
     fig.savefig(F / "fig3_sensitivity_and_placebo.png")
     plt.close(fig)

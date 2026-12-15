@@ -197,10 +197,10 @@
         "stack": 4,
         "start": "2017-03-03",
         "campaigns_used": [
-          "1"
+          1
         ],
         "campaigns_starting_that_day": [
-          "1"
+          1
         ],
         "identical": true,
         "D_weeks_used": 6,
@@ -210,10 +210,10 @@
         "stack": 5,
         "start": "2017-03-08",
         "campaigns_used": [
-          "2"
+          2
         ],
         "campaigns_starting_that_day": [
-          "2"
+          2
         ],
         "identical": true,
         "D_weeks_used": 5,
@@ -223,10 +223,10 @@
         "stack": 6,
         "start": "2017-03-13",
         "campaigns_used": [
-          "3"
+          3
         ],
         "campaigns_starting_that_day": [
-          "3"
+          3
         ],
         "identical": true,
         "D_weeks_used": 9,
@@ -236,10 +236,10 @@
         "stack": 7,
         "start": "2017-03-29",
         "campaigns_used": [
-          "4"
+          4
         ],
         "campaigns_starting_that_day": [
-          "4"
+          4
         ],
         "identical": true,
         "D_weeks_used": 5,
@@ -249,10 +249,10 @@
         "stack": 8,
         "start": "2017-04-03",
         "campaigns_used": [
-          "5"
+          5
         ],
         "campaigns_starting_that_day": [
-          "5"
+          5
         ],
         "identical": true,
         "D_weeks_used": 5,
@@ -262,10 +262,10 @@
         "stack": 9,
         "start": "2017-04-19",
         "campaigns_used": [
-          "6"
+          6
         ],
         "campaigns_starting_that_day": [
-          "6"
+          6
         ],
         "identical": true,
         "D_weeks_used": 5,
@@ -275,10 +275,10 @@
         "stack": 10,
         "start": "2017-04-24",
         "campaigns_used": [
-          "7"
+          7
         ],
         "campaigns_starting_that_day": [
-          "7"
+          7
         ],
         "identical": true,
         "D_weeks_used": 5,
@@ -288,10 +288,10 @@
         "stack": 11,
         "start": "2017-05-08",
         "campaigns_used": [
-          "8"
+          8
         ],
         "campaigns_starting_that_day": [
-          "8"
+          8
         ],
         "identical": true,
         "D_weeks_used": 7,
@@ -301,10 +301,10 @@
         "stack": 12,
         "start": "2017-05-31",
         "campaigns_used": [
-          "9"
+          9
         ],
         "campaigns_starting_that_day": [
-          "9"
+          9
         ],
         "identical": true,
         "D_weeks_used": 5,
@@ -314,10 +314,10 @@
         "stack": 13,
         "start": "2017-06-28",
         "campaigns_used": [
-          "10"
+          10
         ],
         "campaigns_starting_that_day": [
-          "10"
+          10
         ],
         "identical": true,
         "D_weeks_used": 5,
@@ -327,12 +327,12 @@
         "stack": 14,
         "start": "2017-07-12",
         "campaigns_used": [
-          "11",
-          "12"
+          11,
+          12
         ],
         "campaigns_starting_that_day": [
-          "11",
-          "12"
+          11,
+          12
         ],
         "identical": true,
         "D_weeks_used": 7,
@@ -342,10 +342,10 @@
         "stack": 15,
         "start": "2017-08-08",
         "campaigns_used": [
-          "13"
+          13
         ],
         "campaigns_starting_that_day": [
-          "13"
+          13
         ],
         "identical": true,
         "D_weeks_used": 7,
@@ -354,14 +354,53 @@
     ]
   },
   "window_length": {
+    "all_stacks_use_inclusive_length": true,
     "stacks_where_inclusive_length_adds_a_week": [
       {
+        "stack": 0,
+        "start": "2016-11-14",
+        "feasible": false,
+        "n_treated": null,
+        "D_weeks_used": 10,
+        "D_weeks_inclusive": 10,
+        "D_weeks_exclusive": 9
+      },
+      {
         "stack": 6,
+        "start": "2017-03-13",
+        "feasible": true,
         "n_treated": 3,
+        "D_weeks_used": 9,
         "D_weeks_inclusive": 9,
         "D_weeks_exclusive": 8
+      },
+      {
+        "stack": 21,
+        "start": "2017-11-27",
+        "feasible": false,
+        "n_treated": null,
+        "D_weeks_used": 11,
+        "D_weeks_inclusive": 11,
+        "D_weeks_exclusive": 10
       }
     ]
+  },
+  "redemption_matching": {
+    "redemptions": 2102,
+    "matched_with_coupon_disc_gt_0": 1130,
+    "links_with_coupon_disc_gt_0": 1220,
+    "distinct_matched_lines": 1173,
+    "matched_lines_by_number_of_redemptions": {
+      "1": 1126,
+      "2": 47
+    },
+    "unmatched_with_a_same_day_covered_line_without_coupon_disc": 709,
+    "coupon_disc_plus_match_on_those_lines": 0.0,
+    "plan_wording_without_the_condition": {
+      "matched": 1839,
+      "mean_matched_value": 0.7506,
+      "total_value": 1588.91
+    }
   },
   "tercile_ties": {
     "main_analysis_pre8": {
