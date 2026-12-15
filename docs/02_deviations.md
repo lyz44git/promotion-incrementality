@@ -10,6 +10,7 @@ unchanged, not when the analysis was run. This file lists every difference betwe
 - **Version 2.2**: 2026-12-14, after two further external reviews (below).
 - **Version 2.3**: 2026-12-14, after a fourth round of two reviews (below).
 - **Version 2.4**: 2026-12-14, after a fifth round of two reviews (below).
+- **Version 2.5**: 2026-12-14, after a sixth review (below).
 
 "Before results" means the decision was taken before any treated–control comparison was seen. "After results"
 means it was taken after.
@@ -21,9 +22,9 @@ means it was taken after.
 | 1 | Part A: bootstrap "stratified by arm". | The pooled "any e-mail" estimates resampled the men's and women's arms together, so their mix varied across draws. | Each of the three randomization arms is resampled at its own size. | After results (v2) | Pooled intervals change by at most 0.01 (for example θ_conv CI 0.44–0.65 becomes 0.43–0.65). Single-arm results are unchanged. |
 | 2 | Part A: ATT for visit, conversion and spend by third, with top − bottom differences. | Visit by third, and the top − bottom differences for conversion and visit, were computed in part but not saved. | Saved and reported (Section 5). | After results (v2) | New numbers only. |
 | 3 | Part A: per-covariate F-tests plus a joint multinomial-logit LR test. | One F-test per indicator; categorical variables were split into dummies. | Adds one chi-square test per whole categorical variable. | After results (v2) | Zip type p = 0.58 and channel p = 0.46. |
-| 4 | Part B: each redemption is valued at the sum of `coupon_disc + coupon_match_disc` on the household's same-day lines of covered products. | Implemented with a de-duplication by product, without unique line ids. In these data it gives exactly the plan's values: no redemption matches two lines of the same product. In other data it would depend on row order. Both versions match only lines with `coupon_disc > 0`, a condition the plan's wording does not state (see Version 2.4). | Unique line and redemption ids; the result does not depend on row order (tested). | After results (v2) | None. Mean linked value $1.22 and total value are unchanged. |
-| 5 | Part B: plan's valuation rule. | A line covered by two coupons redeemed on the same day counts for both (47 lines). | Kept as the main rule. Post hoc sensitivity: the line's discount is split equally between the two coupons. | After results (v2) | Mean linked value $1.18 instead of $1.22. The ratio is 1.1 under both rules. |
-| 6 | Part B: "campaign coupon dollars", i.e. coupons of any campaign in the window. | As planned. | Adds coupons of the first campaign only (post hoc). | After results (v2) | $0.25 of the $0.29 per household comes from the first campaign. |
+| 4 | Part B: each redemption is valued at the sum of `coupon_disc + coupon_match_disc` on the household's same-day lines of covered products. | Implemented with a de-duplication by product, without unique line ids. With the coupon-discount condition held fixed, it gives the same values as unique ids: no redemption matches two lines of the same product. In other data it would depend on row order. Both versions match only lines with `coupon_disc > 0`, a condition the plan's wording omits, although the plan's 46% unmatched share is the share under it (see Versions 2.4 and 2.5). | Unique line and redemption ids; the result does not depend on row order (tested). | After results (v2) | Unique ids: none; mean linked value $1.22 and total value unchanged. Discount condition: without it the total falls from $2,572 to $1,589 and the weekly ratio is 2.0 (CI −78 to 81) instead of 1.1 (post hoc, version 2.5). |
+| 5 | Part B: plan's valuation rule. | A line covered by two coupons redeemed on the same day counts for both (47 lines). | Kept as the main rule. Post hoc sensitivity: the line's discount is split equally between the two coupons. | After results (v2) | Mean linked value $1.18 instead of $1.22. Both weekly ratios round to 1.1 (1.09 and 1.12). |
+| 6 | Part B: "campaign coupon dollars", i.e. coupons of any campaign in the window. | As planned. | Adds coupons of the campaigns starting on the first targeting date only (post hoc). | After results (v2) | $0.25 of the $0.29 per household comes from those campaigns. |
 | 7 | Part B: per-dollar ratio = ATT(total spend, during) / ATT(campaign coupon dollars, during), both per week. The framework says "ATT on spend in the promotion window ÷ mean promotion dollars redeemed … in that window". | Weekly ratio only. | Weekly ratio kept as planned. Adds the ratio of campaign totals (post hoc); campaigns last 5–9 weeks, so the two weight stacks differently. | After results (v2) | 1.1 (CI −42 to 44) weekly; −1.4 (CI −45 to 41) on totals. |
 | 8 | Ratio intervals: percentile. | After the first run, ratio draws with a zero denominator gave NaN. The interval was switched to order statistics, without interpolation, before version 1 was released. | Also reports the shares of draws with a non-positive denominator or a non-finite ratio, and flags unbounded interval ends. Infinite values are written as null; results files are strict JSON (tested). | v1: after the first run; v2: after results | Bottom-third and top − bottom ratios are reported as unbounded. Point estimates are unchanged. |
 | 9 | Pre-trend Wald test "for total spend"; version 1 computed it for every outcome. | Campaign coupons are zero before the campaign, so the test is degenerate; the JSON reported p = 1.0. | Marked "not computable" when the pre-period covariance is rank-deficient. | After results (v2) | None (the README showed "–"). |
@@ -37,12 +38,13 @@ means it was taken after.
 | Analysis | Version | Why it was added |
 |---|---|---|
 | Within-third placebo, weeks −4..−1 against −8..−5 | 1 | The planned estimates were positive in every third while the overall estimate was near zero. |
-| Same placebo on households active in weeks −8..−5 only | 2 | The main sample requires a purchase anywhere in weeks −8..−1, which includes the placebo's outcome weeks. |
+| Same placebo on households with positive spend in weeks −8..−5, thirds re-formed on those weeks | 2 | The main sample requires a purchase anywhere in weeks −8..−1, which includes the placebo's outcome weeks. |
 | Linear extrapolation of the pre-period trend; common percentage trends | 1 | The pre-period coefficients fall from +$3.48 at week −8 to $0 at week −1, the reference week, although the joint test passes. |
 | Trend-adjusted estimate for non-promoted products | 2 | Needed to report the composition behind the trend-adjusted total. |
 | θ by campaign type | 1 | The θ interval is narrow for a single campaign panel. |
 | θ leaving out one stack at a time | 2 | Two Type A stacks hold 98% of the treated promoted-product spend. |
 | First-campaign coupons; split valuation; campaign-total ratio | 2 | See rows 5–7 above. |
+| Per-dollar ratio, by third and P2 under the plan's literal matching wording | 2.5 | A reviewer asked for the ratio under the wording the plan states; the discount condition is not in it. |
 | Composition of the planned thirds ($68 vs $43 a week in the top third); sample needed for a ratio SE of one | 1 | Explaining the placebo and the per-dollar result. |
 
 A first version of the percentage-trend check averaged each household's ratio to its own pre-window mean. It was
@@ -117,8 +119,8 @@ against the code and data before it was changed. No planned estimate changed.
   The README now says so.
 
 **Data description corrected.**
-- Type B and C campaigns in the sample cover 18 to 825 products each; 898 is the union of campaigns 11 and 12, which start on the
-  same day.
+- Type B and C campaigns in the sample cover 18 to 825 products each; 898 is the union of campaigns 11 and 12, which
+  start on the same day.
 - Three of the 27 campaigns started in 2016; the text no longer says all ran in 2017.
 - The retailer match is 14% of the combined coupon discount (manufacturer plus match), not of the manufacturer
   discount alone.
@@ -168,7 +170,8 @@ Two reviewers checked version 2.2. Every point below was verified against the co
 No estimate changed: re-running `code/a1_hillstrom.py` reproduces `results/a1_hillstrom.json` byte for byte.
 
 **Checks made verifiable.** Version 2.2 reported two implementation checks that could not be verified from the
-repository. `code/b6_implementation_checks.py` (new; no new main estimates) writes `results/b6_implementation_checks.json`:
+repository. `code/b6_implementation_checks.py` (new; no new main estimates) writes
+`results/b6_implementation_checks.json`:
 - the full campaign calendar of 27 campaigns;
 - same-day campaigns: in all 12 usable stacks, the campaigns the code uses equal all campaigns starting that day;
 - ties in the spend thirds: none across a cut point in the main analysis or in the placebo's active sample; in the
@@ -178,7 +181,8 @@ repository. `code/b6_implementation_checks.py` (new; no new main estimates) writ
 
 **Implementation details not disclosed before.**
 - Window length counts both the start and end dates of a campaign. The structural checks in `s01` computed length
-  without the end date. Among the 12 usable stacks, only stack 6 (campaign 3, 3 treated households) changes: 9 weeks instead of 8.
+  without the end date. Among the 12 usable stacks, only stack 6 (campaign 3, 3 treated households) changes: 9 weeks
+  instead of 8.
 - Redemption matching counts only lines with a manufacturer coupon discount (`coupon_disc > 0`). The plan says
   "lines of covered products"; without the condition, every same-day purchase of a covered product would count,
   whether or not a coupon was used.
@@ -192,16 +196,17 @@ repository. `code/b6_implementation_checks.py` (new; no new main estimates) writ
   columns. The empty columns were dropped. The README now points to `results/a1_hillstrom.json` for the top − bottom
   differences by e-mail, which are not in the CSV.
 - `results/a0_data_description.json` adds the share of Hillstrom customers who bought neither men's nor women's
-  merchandise (none; the exact count, 0, is saved from version 2.4) and the distinct product and demographic household ids (92,331 and 801).
-- `results/tables.md` now gives the plan status in each heading. R2 is labeled descriptive in the tables and Figure 3.
-  Figure 2's footnote separates weeks 0–4 (inside every window), 5–8 (mixed) and 9–12 (after every window).
+  merchandise (none; the exact count, 0, is saved from version 2.4) and the distinct product and demographic
+  household ids (92,331 and 801).
+- `results/tables.md` now gives the plan status in each heading. R2 is labeled descriptive in the tables and Figure
+  3. Figure 2's footnote separates weeks 0–4 (inside every window), 5–8 (mixed) and 9–12 (after every window).
 - The Hillstrom test in `code/tests/test_stacked.py` now skips unless the data file itself exists.
 - With the new results file, the strict-JSON check runs once more: 20 test cases.
 
 **Text corrected or narrowed.**
 - Abstract: shorter; the summary table has six rows; the total-spend row is labeled "during the first campaign
-  window", with the planned and post hoc assumptions separated; the placebo row reports sensitivity to the sample rule
-  without attributing a cause. The MDE exception to "every planned analysis is reported" is stated.
+  window", with the planned and post hoc assumptions separated; the placebo row reports sensitivity to the sample
+  rule without attributing a cause. The MDE exception to "every planned analysis is reported" is stated.
 - The estimated redemption value "approximates" customer savings (shared lines count twice, unmatched values are
   imputed); it is no longer called what customers saved. "Coupon outlay" became "estimated campaign redemptions".
 - The ratio paragraph no longer compares campaigns that "lose money" with ones that "return 40 dollars"; the interval
@@ -213,11 +218,11 @@ repository. `code/b6_implementation_checks.py` (new; no new main estimates) writ
 - Section 4 adds what is estimated (first targeting, including follow-on campaigns), how the panel thirds are formed,
   and the framework's timing. The sample flow names the excluded months.
 - Section 3: receipts are defined as campaign-table records; transaction lines, baskets and product ids are defined;
-  all redemptions fall within their campaign's dates and come from included households; the unverified frozen-vegetable
-  example was removed; the Hillstrom challenge questions were removed.
+  all redemptions fall within their campaign's dates and come from included households; the unverified
+  frozen-vegetable example was removed; the Hillstrom challenge questions were removed.
 - θ_spend: equal to the ratio of the e-mailed customers' counterfactual and actual totals, not of the two arms'
-  observed totals. ATT is defined. The panel θ is described as a ratio of counterfactual to actual spend under the
-  Section 4 assumptions.
+  observed totals (narrowed in version 2.4: a ratio of expected totals for a population of fixed size). ATT is
+  defined. The panel θ is described as a ratio of counterfactual to actual spend under the Section 4 assumptions.
 - The Type A caveat no longer says an effect would be "diluted": the dollar difference is unchanged, θ moves toward
   one, and substitution within the pool could offset gains. The caveat is stated once in full.
 - Break-even: the firm bears the cost, later sales are discounted, and no other costs are assumed. The heavy-buyer
@@ -226,14 +231,14 @@ repository. `code/b6_implementation_checks.py` (new; no new main estimates) writ
 - Smaller fixes: post-minus-during is "weeks 1–4 after minus the campaign window"; dollar signs on R1 and the
   persistence difference; two decimals in Section 7; the percentage-trend placebo has its interval (−15.6% to −4.3%);
   R5 is the change in coupon discounts; the men's θ_spend gradient is −0.004 (CI −0.41 to 0.34), not "flat"; the
-  P-table says "the source describes no offer value"; "panel θ" and "treated households" are used throughout the panel
-  results; three measurement problems in Section 1; the 1e-8 check is on synthetic data.
+  P-table says "the source describes no offer value"; "panel θ" and "treated households" are used throughout the
+  panel results; three measurement problems in Section 1; the 1e-8 check is on synthetic data.
 
 **Not changed, with reasons.**
 - θ_panel: one reviewer proposed renaming the panel θ. It keeps the plan's symbol, now written "panel θ" throughout
   the panel results.
-- Figure 3A does not show R4; the robustness table reports it, and its during estimate (−0.06) is close to the main one
-  (+0.05).
+- Figure 3A does not show R4; the robustness table reports it, and its during estimate (−0.06) is close to the main
+  one (+0.05).
 - `BULLETS_FOR_REVIEW.md` exists only in the review bundle, never in the repository; it is now also listed in
   `.gitignore`.
 - Why 46% of redemptions do not match a purchase line: the data do not show it, so no reason is given.
@@ -312,3 +317,79 @@ Section 11's tests. Both are lists again. An empty line inside the reproduction 
 - Figure 3A still does not plot R4; its footnote now points to the table.
 - The abstract keeps its six-row table; one reviewer proposed a shorter rewrite.
 - The Type A caveat is stated in full once, in Section 6. Sections 3.2 and 10 refer to it briefly.
+
+## Version 2.5: changes after the sixth review (2026-12-14)
+
+One reviewer checked version 2.4. Every point below was checked against the code and data. No planned estimate
+changed: `code/b2_estimate.py` was re-run after a fix to its console output and reproduces
+`results/b2_estimates.json`, `results/b2_event_study.csv` and `results/b2_by_tercile.csv` byte for byte.
+
+**The per-dollar ratio under the plan's literal matching wording (post hoc).** The reviewer judged the version 2.4
+disclosure incomplete: it gave the total valuation without the discount condition, not the ratio on the estimation
+sample. `code/b7_posthoc_literal_matching.py` (new) rebuilds the campaign coupon value without the `coupon_disc > 0`
+condition, with the same de-duplication, shared-line rule and imputation. It maps the value onto the same
+household-stack-weeks and re-estimates the weekly ratio, the ratio by third and P2 on the same bootstrap draws. The
+current rule, rebuilt in the script, reproduces b1's coupon column (largest gap below 1e-9) and b2's planned ratio.
+Results are in `results/b7_posthoc_literal_matching.json` and a new table in Section 7:
+- In the treated households' first windows, 190 of the 222 redemptions match (86 of them at $0) instead of 104. The
+  coupon value per treated household falls from $0.29 to $0.16, and the weekly coupon difference from $0.045 to
+  $0.025.
+- The weekly ratio is 2.0 (CI −78 to 81) instead of 1.1 (CI −42 to 44). By third it is 176, 1,137 and 135 instead of
+  120, 552 and 75. P2 is −41 instead of −45 and still unbounded.
+- The conclusion does not change: the ratio is uninformative under either rule.
+
+The plan itself gives 46% of redemptions as unmatched, the share under the discount condition (13% without it). The
+condition was therefore part of the rule the plan describes, although its wording omits it. The README states the
+condition and the literal-wording ratio in the abstract and in Sections 3.2, 6, 7, 8 and 10.
+
+**Code.**
+- `code/b1_build_panel.py`: `value_redemptions` takes `positive_discount_only`, which defaults to `True`, the rule
+  used. b1 was not re-run.
+- `code/b2_estimate.py`: the console summary no longer fails when a pre-trend p-value is not computable. A comment
+  marks the during-window follow-on share as post hoc.
+- A new test checks that a redemption whose covered line has no coupon discount is unmatched under the rule used and
+  matched at $0 under the literal wording. With the new results file also checked as strict JSON, 22 tests pass.
+- Figures: Figure 3B's axis says "treated household", and its placebo labels say "positive spend in weeks −8..−5".
+  The R4 value in the footnote is read from the results file. Figure 2's footnote no longer says targeting "is not
+  random".
+- Tables: the ratio heading names both difference-in-differences, and the planned row states the discount condition.
+  Rows on first-campaign coupons now say campaigns starting on the first targeting date. The placebo's second sample
+  is "positive spend in weeks −8..−5 (thirds re-formed)". The concentration table's first row says "planned
+  estimate". The new table is the twelfth.
+
+**Text.**
+- Abstract: the paragraph no longer repeats the table. The e-mail effect is "both e-mail arms pooled against no
+  e-mail". The ratio row names both difference-in-differences and gives the literal-wording ratio. The plan sentence
+  lists two departures: the MDE and the matching condition.
+- Abstract, hash sentence: the plan was written and hashed before any comparison "by the author's own record".
+- Section 3, both datasets: the source sentence on the e-mail test and the long description of the panel are split;
+  the weekly mean is computed per household before averaging across households. The estimated redemption value is
+  described as an approximation that includes imputed values, not a recorded amount.
+- Section 5: "Assignment to either e-mail" raised spend, not "being sent an e-mail".
+- Section 2: the firm's cost and choice of recipients are assumptions of the framework. Customers are inframarginal
+  on the purchase decision, and the offer is a transfer to them only if it does not change how much or what they buy.
+- Section 3, the e-mail test: "0 customers neither"; standard errors are compared relative to the estimates.
+- Section 3, the panel: households "appear in" campaigns. The comparison is with households not targeted through the
+  end of the window. The Type A pools are given as product-id counts, without the catalog-subset claim. Unmatched
+  redemptions split into 709 with a covered line without a discount and 263 with none. The $30,903 is stated
+  separately from the estimated value.
+- Section 5: θ_conv is a ratio of conversion rates; monotonicity is needed only to read it as a share of buyers.
+- Section 6: coupons are "of campaigns starting on the first targeting date". The 5% bound states its base and
+  assumptions, and the denominator is campaign coupons. The panel "cannot test P1 to P3 causally by prior spend".
+- Section 7: the slope and the main-sample placebo share coefficients.
+- Section 9: the Ascarza distinction is left unresolved, not "no evidence".
+- Section 10: the targeting rule is not documented.
+- This log:
+  - row 4 separates the de-duplication (no effect) from the discount condition (the effect above);
+  - row 5 says both ratios round to 1.1;
+  - the placebo's second sample is described by positive spend;
+  - the version 2.3 θ_spend line notes the version 2.4 narrowing.
+
+**Not changed, with reasons.**
+- "Receipts" for household-campaign records is kept and defined in Section 3.2. "Assignment" would clash with random
+  assignment in the e-mail test.
+- The six-row abstract table is kept; the paragraph above it was shortened instead.
+- The reviewer's ratio audit script was not run or adopted. `code/b7_posthoc_literal_matching.py` computes the same
+  quantities from the raw data.
+- The valuation details stay in Section 3.2, next to the data they describe; the reviewer suggested moving them to
+  Section 4.

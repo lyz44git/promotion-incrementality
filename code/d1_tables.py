@@ -116,7 +116,7 @@ def build():
         [prow("Total spend ($)", "spend"), prow("Spend on promoted products ($)", "spend_P"),
          prow("Spend on other products ($)", "spend_other"), prow("Trips (baskets, count)", "trips", 3),
          prow("Estimated campaign coupon value redeemed, any campaign ($)", "coupon_campaign", 3),
-         prow("of which coupons of the first campaign ($, post hoc)", "coupon_first", 3),
+         prow("of which coupons of campaigns starting on the first targeting date ($, post hoc)", "coupon_first", 3),
          prow("Coupon discounts recorded on purchases, any source ($)", "coupon_all", 3)])
 
     def rrow(label, key, src=m):
@@ -124,13 +124,13 @@ def build():
         return [label, num(r["est"], 1), ci(r["ci"], 0, r["ci_unbounded"]), pct(r["share_draws_denominator_le_0"], 1)]
 
     T["panel_ratio"] = table(
-        ["Ratio of spend difference to estimated coupon value", "Estimate", "95% interval", "Draws with denominator ≤ 0"],
-        [rrow("Planned: weekly averages, campaign coupons", "ratio_spend_per_coupon_dollar"),
+        ["Weekly sales difference-in-differences / weekly estimated-coupon-value difference-in-differences", "Estimate", "95% interval", "Draws with denominator ≤ 0"],
+        [rrow("Planned: weekly averages, campaign coupons (matching requires a coupon discount, Section 3.2)", "ratio_spend_per_coupon_dollar"),
          rrow("R4: spend winsorized at the 99th percentile", "ratio_R4_winsorized"),
          rrow("R5: change in coupon discounts from any source as denominator", "ratio_R5_all_coupon_denominator"),
          rrow("Post hoc: totals over the campaign instead of weekly averages", "posthoc_ratio_cumulative"),
-         rrow("Post hoc: first-campaign coupons only, weekly", "posthoc_ratio_first_campaign_coupons"),
-         rrow("Post hoc: first-campaign coupons only, totals", "posthoc_ratio_cumulative_first_campaign_coupons"),
+         rrow("Post hoc: coupons of campaigns starting on the first targeting date only, weekly", "posthoc_ratio_first_campaign_coupons"),
+         rrow("Post hoc: coupons of campaigns starting on the first targeting date only, totals", "posthoc_ratio_cumulative_first_campaign_coupons"),
          rrow("Post hoc: shared lines split between redemptions", "posthoc_ratio_split_valuation")])
 
     specs = [("Planned (main)", m), ("R1: within prior-spend third", b2["R1_within_tercile"]),
@@ -174,7 +174,7 @@ def build():
     sfx = "_sample_active_in_base_weeks"
     n = b4["n_household_stacks"]
     T["placebo"] = table(
-        ["Placebo: weeks −4..−1 against weeks −8..−5, no campaign yet", "Main sample", "Sample active in weeks −8..−5"],
+        ["Placebo: weeks −4..−1 against weeks −8..−5, no campaign yet", "Main sample", "Positive spend in weeks −8..−5 (thirds re-formed)"],
         [["Household-stacks", f"{n['main']:,}", f"{n['active_in_base_weeks']:,}"],
          ["No split", ec(b4["overall_by_stack"][0]), ec(b4["overall_by_stack" + sfx][0])],
          ["Within prior-spend third", ec(b4["overall_within_tercile"][0]), ec(b4["overall_within_tercile" + sfx][0])],
@@ -193,13 +193,37 @@ def build():
     ty, lo = b5["theta_by_campaign_type"], b5["theta_leave_one_stack_out"]
     T["theta_concentration"] = table(
         ["Sample", "Treated households", "Panel θ"],
-        [["All 12 stacks", str(b2["n_treated"]), ec(m["theta_inframarginal"])],
+        [["All 12 stacks (planned estimate)", str(b2["n_treated"]), ec(m["theta_inframarginal"])],
          ["Type A stacks only (11, 15)", str(ty["A"]["n_treated"]), ec(ty["A"]["theta"])],
          ["Type B and C stacks only", str(ty["BC"]["n_treated"]), ec(ty["BC"]["theta"])],
          [f"Without stack 11 ({pct(lo['11']['share_of_treated_promoted_spend'], 0)} of treated promoted-product spend)",
           str(b2["n_treated"] - lo["11"]["n_treated_dropped"]), ec(lo["11"]["theta"])],
          [f"Without stack 15 ({pct(lo['15']['share_of_treated_promoted_spend'], 0)} of treated promoted-product spend)",
           str(b2["n_treated"] - lo["15"]["n_treated_dropped"]), ec(lo["15"]["theta"])]])
+
+    b7 = load("b7_posthoc_literal_matching.json")
+    rules = ("current", "literal")
+
+    def thirds(r):
+        return " / ".join(num(b7[f"tercile_{g}"][r]["ratio"]["est"], 0) for g in (1, 2, 3))
+
+    T["literal_matching"] = table(
+        ["Matching rule for campaign redemptions", "Positive coupon discount required (main)",
+         "Plan's literal wording (no discount condition)"],
+        [["Redemptions by treated households in their first windows (of 222)"]
+         + [f"{b7['first_window_redemptions_by_treated'][r]['matched']} matched, "
+            f"{b7['first_window_redemptions_by_treated'][r]['matched_at_zero']} of them at $0" for r in rules],
+         ["Estimated coupon value per treated household over the window ($)"]
+         + [num(b7["main"][r]["treated_mean_coupon_value_over_window"]) for r in rules],
+         ["Weekly coupon value difference-in-differences ($)"]
+         + [ec(b7["main"][r]["weekly_coupon_value_difference"], 3) for r in rules],
+         ["Ratio, all treated households"]
+         + [f"{num(b7['main'][r]['ratio']['est'], 1)} {ci(b7['main'][r]['ratio']['ci'], 0)}" for r in rules],
+         ["Ratio by pre-window third (bottom / middle / top)"] + [thirds(r) for r in rules],
+         ["P2: ratio, top − bottom third"]
+         + [f"{num(b7['P2_ratio_top_minus_bottom'][r]['est'], 0)} "
+            f"{ci(b7['P2_ratio_top_minus_bottom'][r]['ci'], 0, b7['P2_ratio_top_minus_bottom'][r]['ci_unbounded'])}"
+            for r in rules]])
     return T
 
 
@@ -212,6 +236,8 @@ def main():
     note["panel_by_third"] = " (planned, except the share starting another campaign during the window, post hoc)"
     note["panel_by_third_other"] = note["panel_by_third"]
     note["placebo"] = " (post hoc, not in the plan)"
+    note["literal_matching"] = (" (post hoc, not in the plan; the main column repeats the planned estimates, which use"
+                                " the discount condition)")
     for k in ("trend_sensitivity", "theta_concentration"):
         note[k] = " (post hoc, not in the plan, except the first row, which repeats the planned estimate)"
     (R / "tables.md").write_text("Generated by code/d1_tables.py from results/. Labels in parentheses give the plan status.\n\n"

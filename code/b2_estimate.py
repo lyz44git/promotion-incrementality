@@ -234,8 +234,9 @@ def main():
         f"{o}|{per}": {"est": res["tercile_3"][f"att_{o}|{per}"]["est"] - res["tercile_1"][f"att_{o}|{per}"]["est"],
                        "ci": [float(x) for x in ci(dr[3][f"att|{o}|{per}"] - dr[1][f"att|{o}|{per}"])]}
         for o in ["spend", "spend_P", "spend_other", "coupon_campaign", "coupon_all"] for per in PERIODS}
-    # planned (estimand 4 by third): share of treated households starting another campaign, top minus bottom, on
-    # the same household cluster draws as the estimates above (same seed and household order as Stacked)
+    # share of treated households starting another campaign, top minus bottom: planned for the two later windows
+    # (estimand 4 by third); the during window was added later (post hoc). Same household cluster draws as the
+    # estimates above (same seed and household order as Stacked)
     hh_u, hh_ix = np.unique(meta["household_id"].to_numpy(), return_inverse=True)
     rng = np.random.default_rng(SEED)
     T_, terc = meta["treated"].to_numpy(), meta["tercile"].to_numpy()
@@ -266,6 +267,9 @@ def main():
                                                                        index=False)
     write_json(ROOT / "results" / "b2_estimates.json", res)
 
+    def r3(x):  # a pre-trend p is None when its covariance is rank-deficient
+        return None if x is None else round(x, 3)
+
     m = res["main"]
     print("treated", res["n_treated"], "stacks", res["stacks"], "pre mean spend treated", round(m["treated_mean_spend_pre"], 2))
     for o in ["spend", "spend_P", "spend_other", "trips", "coupon_all", "coupon_campaign", "spend_w"]:
@@ -278,7 +282,7 @@ def main():
     for key in ["R1_within_tercile", "R2_no_followon_campaign", "R3_never_treated_controls"]:
         r = res[key]
         print(key, {p: round(r[f"att_spend|{p}"]["est"], 3) for p in PERIODS},
-              "pretrend p", round(r["event_study"]["spend"]["pretrend_p"], 3),
+              "pretrend p", r3(r["event_study"]["spend"]["pretrend_p"]),
               "ratio", round(r["ratio_spend_per_coupon_dollar"]["est"], 2), "theta", round(r["theta_inframarginal"]["est"], 3))
     print("R4 winsorized ratio", m["ratio_R4_winsorized"], "R5", m["ratio_R5_all_coupon_denominator"])
     for k in ["posthoc_ratio_cumulative", "posthoc_ratio_first_campaign_coupons",
@@ -292,7 +296,7 @@ def main():
               {p: (round(r[f'att_spend|{p}']['est'], 2), [round(x, 2) for x in r[f'att_spend|{p}']['ci']]) for p in PERIODS},
               "ratio", round(r["ratio_spend_per_coupon_dollar"]["est"], 1), [round(x, 1) for x in r["ratio_spend_per_coupon_dollar"]["ci"]],
               "theta", round(r["theta_inframarginal"]["est"], 3), [round(x, 3) for x in r["theta_inframarginal"]["ci"]],
-              "pretrend p", round(r["event_study"]["spend"]["pretrend_p"], 3))
+              "pretrend p", r3(r["event_study"]["spend"]["pretrend_p"]))
     print("P1", res["P1_theta_top_minus_bottom"], "P2", res["P2_ratio_top_minus_bottom"])
 
 

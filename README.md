@@ -2,31 +2,29 @@
 
 ## Abstract
 
-Does a promotion raise spending, and how much of what it touches would have been bought anyway? This project
-reanalyzes two public datasets that answer different parts of that question. In a randomized test, a retailer
-assigned 64,000 customers to a men's e-mail, a women's e-mail or no e-mail; the source describes no discount. Being
-sent an e-mail raised mean two-week spend by $0.60 per customer (95% CI 0.38 to 0.82). In an observational panel of
-2,469 grocery households, a stacked difference-in-differences around each household's first direct-mail coupon
-campaign finds no detectable change in spend on the promoted products, and the change in total spend depends on the
-assumed untreated trend. In post hoc placebos before any campaign, comparisons within thirds of prior spend show
-positive gaps under both sample rules, while the comparison without grouping depends on the sample rule. Weekly spend
-changes are too noisy, relative to estimated coupon redemptions, to measure sales per coupon dollar. Neither dataset
-identifies the share of discount or coupon dollars paid on purchases that would have happened anyway.
+Do promotions increase spending, and how much of the spending they touch would occur without them? This project
+reanalyzes two public datasets. In a randomized test, a retailer assigned 64,000 customers to a men's e-mail, a
+women's e-mail or no e-mail; the source describes no discount. In an observational panel of 2,469 grocery households,
+a stacked difference-in-differences compares households before and after their first direct-mail coupon campaign with
+households not yet targeted. The table gives what each design supports. Neither dataset identifies the share of
+discount or coupon dollars paid on purchases that would have happened anyway.
 
 | Question | What the data support |
 |---|---|
-| E-mail: effect on two-week spend | +$0.60 per customer (CI 0.38 to 0.82), identified by randomization; mean spend without an e-mail is 52% of mean spend with one (CI 39% to 67%) |
+| E-mail: effect on two-week spend | +$0.60 per customer, both e-mail arms pooled against no e-mail (CI 0.38 to 0.82), identified by random assignment; mean spend without an e-mail is 52% of mean spend with one (CI 39% to 67%) |
 | E-mail: differences by prior spend | Imprecise: the top − bottom difference in that ratio is 0.12 (CI −0.24 to 0.44) |
 | Panel: weekly total spend during the first campaign window | +$0.05 under common dollar trends (planned); post hoc, +$4.31 if the pre-campaign slope continues and −$1.04 under common percentage trends, which a pre-period test rejects |
 | Panel: promoted-product spend during that window | No detectable change: counterfactual-to-actual ratio 1.01 (CI 0.95 to 1.07), mostly from one broad campaign |
 | Panel: placebos before any campaign (post hoc) | −$2.49 a week without grouping, sensitive to the sample rule; +$7.38 within prior-spend thirds, positive under both sample rules |
-| Panel: sales difference per estimated coupon dollar | 1.1 (CI −42 to 44): uninformative; profit per coupon dollar is not identified |
+| Panel: weekly sales difference per estimated coupon dollar (both difference-in-differences) | 1.1 (CI −42 to 44): uninformative. The coupon matching requires a coupon discount the plan's wording omits; under the literal wording (post hoc) the ratio is 2.0 (CI −78 to 81). Profit per coupon dollar is not identified |
 
-The analysis plan was written and hashed before any comparison between promoted and non-promoted customers (Section 4
-gives the timing; the hash record is the author's own). The planned estimates are reported in this README or in
-`results/`; the design-stage minimum detectable effect is not, and Section 6 approximates it from the realized
-standard error. Analyses added later are labeled post hoc, and [`docs/02_deviations.md`](docs/02_deviations.md) lists
-the differences between the plan and its execution, and each revision.
+By the author's own record, the analysis plan was written and hashed before any comparison between promoted and
+non-promoted customers; Section 4 gives the timing. The planned estimates are reported in this README or in
+`results/`, with two departures: the design-stage minimum detectable effect is missing, and Section 6 approximates it
+from the realized standard error; and the coupon matching requires a coupon discount that the plan's wording omits
+(Section 3.2), so Section 7 also reports the per-dollar ratio under the literal wording. Analyses added later are
+labeled post hoc, and [`docs/02_deviations.md`](docs/02_deviations.md) lists the differences between the plan and its
+execution, and each revision.
 
 <a id="question"></a>
 ## 1. Motivation and related work
@@ -60,11 +58,12 @@ weights under which a stacked regression estimates a well-defined average effect
 <a id="framework"></a>
 ## 2. Framework and estimands
 
-The firm chooses whom to target and how deep an offer to make, and it bears the cost of every redeemed offer. For a
-targeted customer, the offer is worth the margin on the spend it causes, during the promotion and (discounted) after
-it, minus the cost of the promotion dollars redeemed. A customer buys when baseline utility plus the value of the
-offer clears a threshold. Customers who would clear it without the offer are inframarginal: for them the offer is a
-transfer. Customers just below it are marginal, and the offer changes what they buy. The framework adds a hypothesis
+The framework assumes that the firm chooses whom to target and how deep an offer to make, and that it bears the full
+cost of every redeemed offer. For a targeted customer, the offer is worth the margin on the spend it causes, during
+the promotion and (discounted) after it, minus the cost of the promotion dollars redeemed. A customer buys when
+baseline utility plus the value of the offer clears a threshold. Customers who would clear it without the offer are
+inframarginal on the purchase decision: for them the offer is a transfer, unless it also changes how much or what
+they buy. Customers just below it are marginal, and the offer changes what they buy. The framework adds a hypothesis
 that the threshold rule alone does not imply: heavy buyers redeem often but are more likely to be inframarginal,
 while light buyers redeem rarely but more of what they buy with the offer is new. Extra spend can persist through
 habit or learning, or it can be borrowed from later weeks through stockpiling.
@@ -101,16 +100,16 @@ The predictions were written before any data were opened ([`docs/00_framework.md
 
 ### 3.1 The randomized e-mail test (Hillstrom, 2008)
 
-Kevin Hillstrom released this file in 2008 for an open analytics challenge; the test itself was run by a retailer he
-does not name. According to his description, the file holds 64,000 customers who had last purchased within twelve
-months. They were randomly assigned, in roughly equal thirds, to an e-mail campaign featuring men's merchandise, an
-e-mail campaign featuring women's merchandise, or no e-mail. Visits, purchases and spend were then tracked for two
-weeks. Each row is one customer, and the file has no dates. The author knew the approximate arm averages before the
-plan was written.
+Kevin Hillstrom released the data in 2008 for an open analytics challenge. He does not name the retailer that ran the
+test. According to his description, the file holds 64,000 customers who had last purchased within twelve months. They
+were randomly assigned, in roughly equal thirds, to an e-mail campaign featuring men's merchandise, an e-mail
+campaign featuring women's merchandise, or no e-mail. Visits, purchases and spend were then tracked for two weeks.
+Each row is one customer, and the file has no dates. The author knew the approximate arm averages before the plan was
+written.
 
 The source describes each e-mail only by the merchandise it featured and mentions no discount or offer. Random
-assignment identifies the effect of being sent the e-mail as a whole, whatever it contained; the test cannot
-isolate the effect of a discount.
+assignment identifies the effect of assignment to an e-mail campaign as a whole, whatever it contained; the test
+cannot isolate the effect of a discount.
 
 | Variable | Meaning (source description) | In the sample |
 |---|---|---|
@@ -118,35 +117,36 @@ isolate the effect of a discount.
 | `recency` | Months since last purchase | 1 to 12, median 6 |
 | `history` | Dollars spent in the past year | Mean $242, median $158 |
 | `history_segment` | Seven bands of `history`, from $0–100 to $1,000+ | 36% in the lowest band |
-| `mens`, `womens` | Bought men's or women's merchandise in the past year (not exclusive) | 55% and 55%; 10% both, none neither |
+| `mens`, `womens` | Bought men's or women's merchandise in the past year (not exclusive) | 55% and 55%; 10% both; 0 customers neither |
 | `newbie` | New customer in the past twelve months | 50% |
 | `zip_code` | Urban, suburban or rural zip code | 40%, 45% and 15% |
 | `channel` | Channels purchased from in the past year | Web 44%, phone 44%, multichannel 12% |
 | `visit`, `conversion`, `spend` | Website visit (0/1), purchase (0/1) and dollars spent in the two weeks after assignment | 14.7% visited; 0.90% (578 customers) bought, spending $116 each on average |
 
 Purchases are rare: only 578 of the 64,000 customers bought anything in the two weeks. Mean spend per customer, the
-main outcome, counts non-buyers as zero and so rests on those few hundred buyers. Relative to their size, spend
-differences are therefore estimated less precisely than visit differences. "Any e-mail" pools the two e-mail arms.
+main outcome, counts non-buyers as zero and so rests on those few hundred buyers. Relative to the estimates, standard
+errors are therefore larger for spend than for visits. "Any e-mail" pools the two e-mail arms.
 
 ### 3.2 The Complete Journey (84.51°)
 
-The Complete Journey holds the in-store purchase records from 1 January to 31 December 2017 of 2,469 households that
-shop frequently at one grocery retailer: 1,469,307 transaction lines in 155,848 baskets across 457 stores. A
-transaction line is one product in one basket; a basket is one checkout, counted here as one shopping trip. Products
-are individual items, not categories: the product table lists 92,331 distinct product ids, and the 2017 transactions
-contain 68,509, of which 17 are missing from the product table. Each household's annual spend divided by 365/7 (about
-52.1) weeks averages $35.7 a week (median $23.2). The data originate from 84.51° and are distributed through the R
-package `completejourney`. They include the retailer's direct-mail campaigns: which households each campaign
-included, which products each campaign's coupons cover, and which coupons each household redeemed. Demographics are
-available for only 801 households and are not used.
+The Complete Journey covers in-store purchases from 1 January to 31 December 2017 by 2,469 households that shop
+frequently at one grocery retailer. The records contain 1,469,307 transaction lines in 155,848 baskets across 457
+stores. A transaction line is one product in one basket; a basket is one checkout, counted here as one shopping trip.
+Products are individual items, not categories: the product table lists 92,331 distinct product ids, and the 2017
+transactions contain 68,509, of which 17 are missing from the product table. Dividing each household's annual spend
+by 365/7 weeks (about 52.1) gives a mean across households of $35.7 a week (median $23.2). The data originate from
+84.51° and are distributed through the R package `completejourney`. They include the retailer's direct-mail
+campaigns: which households each campaign included, which products each campaign's coupons cover, and which coupons
+each household redeemed. Demographics are available for only 801 households and are not used.
 
 **Campaigns.** The campaign records cover 27 campaigns of three types, with 6,589 household-campaign receipts. Three
 campaigns started in November and December 2016, and five run into 2018 (the full calendar is in
-[`results/b6_implementation_checks.json`](results/b6_implementation_checks.json)). 1,559 households received at least
-one campaign (4.2 on average, up to 15), and 910 received none. A receipt here is a campaign-table record that a
-household was included in a campaign, not a store receipt; the data do not show whether the mailer arrived or was
-read. A separate table records which coupons each household redeemed. The last column below summarizes the author's
-reading of the package documentation; the analysis applies the same rule to Type B and Type C campaigns:
+[`results/b6_implementation_checks.json`](results/b6_implementation_checks.json)). 1,559 households appear in at
+least one campaign (4.2 campaigns on average among them, up to 15), and 910 in none. A receipt here is a
+campaign-table record that a household was included in a campaign, not a store receipt; the data do not show whether
+the mailer arrived or was read. A separate table records which coupons each household redeemed. The last column below
+summarizes the author's reading of the package documentation; the analysis applies the same rule to Type B and Type C
+campaigns:
 
 | Campaign type | Campaigns | Length (days, inclusive) | Coupon codes per campaign | Household receipts | Redemptions | Coupons each participant receives |
 |---|---|---|---|---|---|---|
@@ -155,14 +155,15 @@ reading of the package documentation; the analysis applies the same rule to Type
 | Type C | 6 | 33 to 162 | 1 to 34 | 574 | 61 | All of the campaign's coupons |
 
 **Promoted products.** The coupon table has 116,204 rows (111,332 after removing exact duplicates), and a single
-coupon code can cover many products. The panel design (Section 4) compares households first targeted on the same
-date. For each such date, the promoted products are the products covered by the coupons of all campaigns starting
-that day. The same list defines promoted-product spend for the treated households and their controls in every week of
-that comparison, and buying these products does not require redeeming a coupon. A household in two comparisons,
-treated in one and a control in an earlier one, can face a different list in each. For a Type A campaign the list is
-the whole pool, because the data do not say which 16 coupons a household received: the two Type A campaigns in the
-estimation sample cover 17,178 and 35,616 of the 92,331 products. Individual Type B and C campaigns in the sample
-cover 18 to 825 products. On 12 July 2017 two campaigns (11 and 12) start together, and their union covers 898.
+coupon code can cover many products. The panel design (Section 4) compares the households first targeted on one date
+with households not targeted through the end of that comparison's window. For each such date, the promoted products
+are the products covered by the coupons of all campaigns starting that day. The same list defines promoted-product
+spend for the treated households and their controls in every week of that comparison, and buying these products does
+not require redeeming a coupon. A household in two comparisons, treated in one and a control in an earlier one, can
+face a different list in each. For a Type A campaign the list is the whole pool, because the data do not say which 16
+coupons a household received: the two Type A campaigns in the estimation sample cover 17,178 and 35,616 product ids.
+Individual Type B and C campaigns in the sample cover 18 to 825 products. On 12 July 2017 two campaigns (11 and 12)
+start together, and their union covers 898.
 
 **Money fields.** The package documentation defines four:
 - `sales_value`: the dollars the retailer receives from the sale ($4.60 million over the year);
@@ -176,18 +177,20 @@ retailer is reimbursed for manufacturer coupons, so the retailer's net cost of a
 **Valuing campaign redemptions.** The 2,102 redemption records, made by 410 households, carry a date and a coupon
 code but no dollar value. All of them fall within their campaign's dates and come from households the campaign
 included. Of these, 1,130 (54%) match on average 1.08 transaction lines each. A match requires the same household and
-date, a product the coupon covers, and a positive manufacturer coupon discount on the line; the data do not show why
-the rest do not match. The plan's wording omits the discount condition, which the structural checks made before the
-plan used; without it, 709 of the 972 unmatched redemptions would match lines with no coupon discount and be valued
-at $0 instead of imputed (Section 7). A matched redemption is valued at the manufacturer discount plus the retailer
-match summed over its lines, $1.22 on average; on the distinct matched lines, the retailer match is 14% of the
-combined discount. Each unmatched redemption gets its campaign's mean matched value, or the overall mean if its
-campaign has no match. The result, called the estimated redemption value below, approximates what customers saved on
-campaign coupons: 47 lines matched by two redemptions count for both, and unmatched values are imputed. It is not the
-retailer's cost. It totals $2,572 for all campaign redemptions, a small part of the $30,903 in coupon discounts
-recorded on purchases. In the estimation sample of Section 4 (949 treated households), 222 redemptions fall within
-the households' first campaign windows, including coupons of other campaigns; 53% of them are unmatched, and 55% of
-their value is imputed.
+date, a product the coupon covers, and a positive manufacturer coupon discount on the line; of the 972 unmatched, 709
+have a same-day line of a covered product without a coupon discount and 263 have no such line; the data do not show
+why. The plan's wording omits the discount condition, which the structural checks made before the plan used; the
+plan's own figure of 46% unmatched is the share under that condition (13% without it). Under the literal wording, the
+709 would be matched at $0 instead of imputed, and the campaign means used for imputation would change (Section 7). A
+matched redemption is valued at the manufacturer discount plus the retailer match summed over its lines, $1.22 on
+average; on the distinct matched lines, the retailer match is 14% of the combined discount. Each unmatched redemption
+gets its campaign's mean matched value, or the overall mean if its campaign has no match. The result is called the
+estimated redemption value below. It includes imputed values for unmatched redemptions, and each of the 47 lines
+matched by two redemptions counts for both. It approximates customer savings on campaign coupons, is not a recorded
+amount, and is not the retailer's cost. It totals $2,572 for all campaign redemptions. Separately, purchase lines
+record $30,903 in coupon discounts from any source. In the estimation sample of Section 4 (949 treated households),
+222 redemptions fall within the households' first campaign windows, including coupons of other campaigns; 53% of them
+are unmatched, and 55% of their value is imputed.
 
 **Targeting.** The data do not say how households were chosen for each campaign. The panel is therefore
 observational, not an experiment.
@@ -283,10 +286,11 @@ averages the stacks, weighting each by its number of treated households.
 
 <!-- /table:randomized_main -->
 
-Being sent an e-mail raised mean two-week spend by $0.60 per customer, from $0.65 to $1.25: by $0.77 for the men's
-e-mail and $0.42 for the women's. It raised conversion by 0.50 percentage points and visits by 6.1 points. Mean spend
-without an e-mail was 52% of mean spend with one. The corresponding 54% for buyers holds only if no customer is
-deterred from buying by the e-mail; otherwise it is an upper bound. Neither number is a share of discount dollars.
+Assignment to either e-mail raised mean two-week spend by $0.60 per customer, from $0.65 to $1.25: by $0.77 for the
+men's e-mail and $0.42 for the women's. It raised conversion by 0.50 percentage points and visits by 6.1 points. Mean
+spend without an e-mail was 52% of mean spend with one. The conversion rate without an e-mail is 54% of the rate with
+one; this equals the share of e-mailed buyers who would have bought anyway only if the e-mail deters no one, and
+otherwise is an upper bound on that share. Neither number is a share of discount dollars.
 
 <a id="randomized-heterogeneity"></a>
 ![Randomized test by prior spend](figures/fig1_randomized_by_prior_spend.png)
@@ -328,12 +332,12 @@ not tested. The planned results for each e-mail that are not shown here are in
 
 **Scale of the coupons.** Over its first campaign window, a treated household spends $329 on average. It redeems an
 estimated $0.29 of campaign coupons (CI 0.22 to 0.38), about 0.09% of its spend. In a post hoc split, $0.25 of that
-comes from the first campaign's own coupons and the rest from other campaigns that start during the window. Overall,
-10% of treated households redeem any campaign coupon, and 9% redeem one from their first campaign (both post hoc).
-Follow-on campaigns are common: another campaign starts for a quarter of treated households within the first campaign
-window (post hoc), for 36% in the four weeks after it, and for 58% in the four weeks after that (new starts only).
-The outcomes below therefore follow households through any later campaigns, and the design cannot separate their
-effects from those of the first campaign.
+comes from campaigns starting on the household's first targeting date and the rest from campaigns starting later in
+the window. Overall, 10% of treated households redeem any campaign coupon, and 9% redeem one from a campaign starting
+on that date (both post hoc). Follow-on campaigns are common: another campaign starts for a quarter of treated
+households within the first campaign window (post hoc), for 36% in the four weeks after it, and for 58% in the four
+weeks after that (new starts only). The outcomes below therefore follow households through any later campaigns, and
+the design cannot separate their effects from those of the first campaign.
 
 ![Event study](figures/fig2_event_study.png)
 
@@ -346,7 +350,7 @@ effects from those of the first campaign.
 | Spend on other products ($) | 0.13 [−1.32, 1.72] | −0.50 [−2.33, 1.39] | −1.64 [−3.77, 0.43] | 0.15 (post hoc) |
 | Trips (baskets, count) | −0.024 [−0.081, 0.038] | −0.031 [−0.107, 0.056] | −0.080 [−0.166, 0.014] | 0.02 (post hoc) |
 | Estimated campaign coupon value redeemed, any campaign ($) | 0.045 [0.034, 0.060] | 0.024 [0.015, 0.034] | 0.045 [0.033, 0.059] | n/a |
-| of which coupons of the first campaign ($, post hoc) | 0.038 [0.027, 0.051] | 0.000 [0.000, 0.000] | 0.000 [0.000, 0.000] | n/a |
+| of which coupons of campaigns starting on the first targeting date ($, post hoc) | 0.038 [0.027, 0.051] | 0.000 [0.000, 0.000] | 0.000 [0.000, 0.000] | n/a |
 | Coupon discounts recorded on purchases, any source ($) | 0.062 [0.010, 0.120] | 0.058 [−0.001, 0.117] | 0.034 [−0.028, 0.098] | 0.33 (post hoc) |
 
 <!-- /table:panel_main -->
@@ -357,10 +361,11 @@ calculation. The plan applies the pre-trend test to total spend only. Applied to
 trip estimates get no causal reading.
 
 <a id="inframarginal"></a>
-**Spend on promoted products.** During the campaign, treated households spend $10.8 a week on promoted products,
-and the difference-in-differences estimate is −$0.09 (CI −0.70 to 0.56). As a ratio, counterfactual to actual
-promoted-product spend is panel θ = 1.01 (CI 0.95 to 1.07). Under parallel trends, the interval excludes increases
-larger than about 5% of promoted-product spend. Three qualifications apply:
+**Spend on promoted products.** During the campaign, treated households spend $10.8 a week on promoted products, and
+the difference-in-differences estimate is −$0.09 (CI −0.70 to 0.56). As a ratio, counterfactual to actual
+promoted-product spend is panel θ = 1.01 (CI 0.95 to 1.07). Under parallel trends and the other Section 4
+assumptions, the interval excludes increases larger than about 5% of the treated households' observed
+promoted-product spend. Three qualifications apply:
 - Panel θ is a ratio of spend, not a share of coupon dollars.
 - One campaign dominates the estimate. Stack 11 (campaign 8, Type A, 504 households) holds 80% of the treated
   households' promoted-product spend, the denominator of panel θ; without it, panel θ is 0.95 (CI 0.83 to 1.10) (post
@@ -375,28 +380,29 @@ larger than about 5% of promoted-product spend. Three qualifications apply:
 
 <!-- table:panel_ratio -->
 
-| Ratio of spend difference to estimated coupon value | Estimate | 95% interval | Draws with denominator ≤ 0 |
+| Weekly sales difference-in-differences / weekly estimated-coupon-value difference-in-differences | Estimate | 95% interval | Draws with denominator ≤ 0 |
 |---|---|---|---|
-| Planned: weekly averages, campaign coupons | 1.1 | [−42, 44] | 0.0% |
+| Planned: weekly averages, campaign coupons (matching requires a coupon discount, Section 3.2) | 1.1 | [−42, 44] | 0.0% |
 | R4: spend winsorized at the 99th percentile | −1.3 | [−40, 36] | 0.0% |
 | R5: change in coupon discounts from any source as denominator | 0.8 | [−68, 48] | 1.1% |
 | Post hoc: totals over the campaign instead of weekly averages | −1.4 | [−45, 41] | 0.0% |
-| Post hoc: first-campaign coupons only, weekly | 1.3 | [−51, 53] | 0.0% |
-| Post hoc: first-campaign coupons only, totals | −1.7 | [−53, 49] | 0.0% |
+| Post hoc: coupons of campaigns starting on the first targeting date only, weekly | 1.3 | [−51, 53] | 0.0% |
+| Post hoc: coupons of campaigns starting on the first targeting date only, totals | −1.7 | [−53, 49] | 0.0% |
 | Post hoc: shared lines split between redemptions | 1.1 | [−42, 45] | 0.0% |
 
 <!-- /table:panel_ratio -->
 
-The planned ratio, on weekly averages, is 1.1 (CI −42 to 44). On campaign totals (post hoc) it is −1.4 (CI −45 to
-41). Both numerators are close to zero (+$0.05 a week and −$0.41 over the campaign), so giving longer campaigns more
-weight flips the sign. The ratio can be computed but is uninformative. The spend difference has a standard error of
-$0.99 a week, against $0.045 a week of coupons, so the interval includes both lower sales and $40 of extra sales per
-estimated coupon dollar. The numerator is the difference-in-differences in weekly sales value and the denominator the
-difference-in-differences in weekly estimated redemption value. Margins and the retailer's coupon cost are not
-observed, so profit per coupon dollar is not identified.
+The planned ratio, on weekly averages and with the discount condition of Section 3.2, is 1.1 (CI −42 to 44). On
+campaign totals (post hoc) it is −1.4 (CI −45 to 41). Both numerators are close to zero (+$0.05 a week and −$0.41
+over the campaign), so giving longer campaigns more weight flips the sign. The ratio can be computed but is
+uninformative. The spend difference has a standard error of $0.99 a week, against $0.045 a week of coupons, so the
+interval includes both lower sales and $40 of extra sales per estimated coupon dollar. The numerator is the
+difference-in-differences in weekly sales value and the denominator the difference-in-differences in the weekly
+estimated value of redeemed campaign coupons. Margins and the retailer's coupon cost are not observed, so profit per
+coupon dollar is not identified.
 
 <a id="persistence"></a>
-**Spend after the campaign window (persistence).**
+**Spend in the two later windows (persistence).**
 
 <!-- table:panel_robustness -->
 
@@ -454,8 +460,8 @@ a week in the top third, means over household-stacks pooled across stacks; post 
 descriptive and does not by itself explain the change in the estimate. Heavy buyers are also more often targeted
 again: the top third is 38 percentage points (CI 29 to 44) more likely than the bottom third to start another
 campaign in the four weeks after the first. The post hoc placebo in Section 7 finds a larger within-third difference
-with no campaign at all. These estimates are therefore reported as planned but given no causal reading, and P1 to P3
-cannot be tested by prior spend in this panel. The bottom-third ratio and the top − bottom ratio difference have
+with no campaign at all. These estimates are therefore reported as planned but given no causal reading, and the panel
+cannot test P1 to P3 causally by prior spend. The bottom-third ratio and the top − bottom ratio difference have
 unbounded intervals: in 15% of draws the bottom third's coupon difference is not positive, so its ratio, and with it
 the difference, is not finite. The share of households starting another campaign during the campaign window is post
 hoc; the plan names only the later windows.
@@ -470,7 +476,7 @@ weeks −8 to −5, and the "effect" is measured in weeks −4 to −1.
 
 <!-- table:placebo -->
 
-| Placebo: weeks −4..−1 against weeks −8..−5, no campaign yet | Main sample | Sample active in weeks −8..−5 |
+| Placebo: weeks −4..−1 against weeks −8..−5, no campaign yet | Main sample | Positive spend in weeks −8..−5 (thirds re-formed) |
 |---|---|---|
 | Household-stacks | 11,387 | 9,308 |
 | No split | −2.49 [−4.83, −0.10] | −0.16 [−2.48, 2.54] |
@@ -508,14 +514,14 @@ estimate by less than $0.000001 (the interval was not recomputed)
 
 The planned joint test does not reject (p = 0.61), yet the total-spend coefficients fall overall from +$3.48 at week
 −8 to $0 at week −1, the reference week (post hoc pooled linear slope −$0.59 a week, CI −1.15 to −0.07). The slope
-and the no-split placebo are linear combinations of the same pre-period coefficients, so they are not independent
-checks. If the pooled pre-period slope continued, the during-campaign difference in total spend would be +$4.31 (CI
-0.36 to 8.61): +$4.89 (CI 1.69 to 8.43) on products outside the initial product pool, some of which later campaigns
-may cover, partly offset by −$0.58 (CI −2.07 to 0.81) on promoted products. Its bootstrap refits the slope in each
-draw and holds the treated households' mean distance in weeks from the pre window at its sample value; extending each
-stack's own trend would be a different assumption. The joint test rejects common percentage trends in the pre period
-(p = 0.006), and their placebo is −9.9% (CI −15.6% to −4.3%). These rows are estimates under different assumptions,
-not bounds: nothing in the data guarantees that the untreated trend lies between them.
+and the main-sample no-split placebo are linear combinations of the same pre-period coefficients, so they are not
+independent checks. If the pooled pre-period slope continued, the during-campaign difference in total spend would be
++$4.31 (CI 0.36 to 8.61): +$4.89 (CI 1.69 to 8.43) on products outside the initial product pool, some of which later
+campaigns may cover, partly offset by −$0.58 (CI −2.07 to 0.81) on promoted products. Its bootstrap refits the slope
+in each draw and holds the treated households' mean distance in weeks from the pre window at its sample value;
+extending each stack's own trend would be a different assumption. The joint test rejects common percentage trends in
+the pre period (p = 0.006), and their placebo is −9.9% (CI −15.6% to −4.3%). These rows are estimates under different
+assumptions, not bounds: nothing in the data guarantees that the untreated trend lies between them.
 
 **How concentrated the panel θ estimate is.**
 
@@ -523,7 +529,7 @@ not bounds: nothing in the data guarantees that the untreated trend lies between
 
 | Sample | Treated households | Panel θ |
 |---|---|---|
-| All 12 stacks | 949 | 1.01 [0.95, 1.07] |
+| All 12 stacks (planned estimate) | 949 | 1.01 [0.95, 1.07] |
 | Type A stacks only (11, 15) | 607 | 1.01 [0.95, 1.07] |
 | Type B and C stacks only | 342 | 1.04 [0.75, 1.50] |
 | Without stack 11 (80% of treated promoted-product spend) | 445 | 0.95 [0.83, 1.10] |
@@ -535,11 +541,30 @@ The two Type A stacks hold 98% of the treated households' promoted-product spend
 panel θ result describes these broad campaigns, not coupon programs in general.
 
 **Coupon valuation.** Splitting the 47 lines shared by two redemptions, instead of counting them for both, lowers the
-mean matched value from $1.22 to $1.18; both weekly ratios round to 1.1. Following the plan's wording without the
-discount condition (Section 3.2) would match 1,839 redemptions, 709 of them at $0, for a mean matched value of $0.75
-and a total of $1,589 instead of $2,572
-([`results/b6_implementation_checks.json`](results/b6_implementation_checks.json)). The ratio was not re-estimated
-under that rule.
+mean matched value from $1.22 to $1.18; both weekly ratios round to 1.1.
+
+**Matching rule.** The planned matching adds a condition the plan's wording omits: a matched line must carry a
+manufacturer coupon discount (Section 3.2). Under the literal wording, 1,839 of the 2,102 redemptions match, 709 of
+them at $0, and the total estimated value falls from $2,572 to $1,589. The table re-estimates the per-dollar ratio on
+the same sample and bootstrap draws ([`code/b7_posthoc_literal_matching.py`](code/b7_posthoc_literal_matching.py);
+the main column reproduces the planned estimates).
+
+<!-- table:literal_matching -->
+
+| Matching rule for campaign redemptions | Positive coupon discount required (main) | Plan's literal wording (no discount condition) |
+|---|---|---|
+| Redemptions by treated households in their first windows (of 222) | 104 matched, 0 of them at $0 | 190 matched, 86 of them at $0 |
+| Estimated coupon value per treated household over the window ($) | 0.29 | 0.16 |
+| Weekly coupon value difference-in-differences ($) | 0.045 [0.034, 0.060] | 0.025 [0.018, 0.034] |
+| Ratio, all treated households | 1.1 [−42, 44] | 2.0 [−78, 81] |
+| Ratio by pre-window third (bottom / middle / top) | 120 / 552 / 75 | 176 / 1137 / 135 |
+| P2: ratio, top − bottom third | −45 [−∞, +∞] | −41 [−∞, +∞] |
+
+<!-- /table:literal_matching -->
+
+The weekly coupon difference falls by almost half, so the ratio roughly doubles, and its interval widens; it remains
+uninformative. P2 stays unbounded, and the ratios by third get no causal reading (Section 6). Like the main ratio,
+these estimates take the imputed values as given.
 
 <a id="scorecard"></a>
 ## 8. Predictions
@@ -550,7 +575,7 @@ contradicted if it excludes zero in the other direction, and not distinguishable
 | Prediction | Randomized test | Grocery panel: estimate | Panel: verdict and validity |
 |---|---|---|---|
 | P1: θ rises with prior spend | θ_spend +0.12 [−0.24, 0.44], θ_conv +0.07 [−0.18, 0.31]: not distinguishable | Panel θ top − bottom +0.11 [−0.22, 0.35] | Not distinguishable; the within-third design fails the placebo |
-| P2: return per promotion dollar falls with prior spend | The source describes no offer value | −45, interval unbounded | Not distinguishable; the design fails the placebo |
+| P2: return per promotion dollar falls with prior spend | The source describes no offer value | −45, interval unbounded (−41 under the literal matching wording, post hoc) | Not distinguishable; the design fails the placebo |
 | P3: smaller effect after the promotion | Two-week outcome only | Weeks 1–4 after − during −$1.30 [−3.64, 0.78]; by third, weeks 1–4 after: bottom +4.09 [0.56, 7.69], top +3.65 [−0.77, 7.97] | Not distinguishable from zero overall; the top-third estimate is positive, against the prediction, but its interval includes zero; the by-third design fails the placebo |
 | P4: small spillover to other products | – | Other products +0.13 [−1.32, 1.72], promoted −0.09 [−0.70, 0.56] | Not testable as stated: the plan set no threshold for "small" |
 
@@ -560,9 +585,8 @@ contradicted if it excludes zero in the other direction, and not distinguishable
 The randomized test answers a narrow question cleanly. Being sent a marketing e-mail raised two-week spend, and
 customers who were not sent one spent about half as much on average. For this retailer's e-mails, much of the
 spending in the two weeks would have happened without them; a discount or coupon may differ, and this test does not
-measure one. At this sample size the test cannot say whether prior spend predicts the ratio, and no test compares the
-two e-mails' gradients. The test therefore gives no evidence on the distinction Ascarza (2018) draws between baseline
-value and responsiveness.
+measure one. The prior-spend gradient in the ratio is imprecise, and no test compares the two e-mails' gradients, so
+these results leave the distinction Ascarza (2018) draws between baseline value and responsiveness unresolved.
 
 The grocery panel teaches two lessons about what campaign records alone can deliver. The first is about measurement,
 the problem Lewis and Rao (2015) describe for advertising. Estimated campaign redemptions are $0.09 per $100 of spend
@@ -584,13 +608,15 @@ within each spend segment, with the cost of each redemption recorded.
 - **One year of panel data.** Pre periods are limited to eight weeks. Households first targeted in 2016, in February
   2017 or after August 2017 cannot anchor a complete stack, although later campaigns still decide which households
   serve as controls and overlap the retained windows.
-- **Identification in the panel.** Campaign targeting is not random, and the pre-period coefficients trend. The
-  total-spend effect is identified only up to an assumption about that trend. Follow-on campaigns overlap the
-  campaign and later windows, and the design cannot isolate the effect of the first mailer.
+- **Identification in the panel.** The targeting rule is not documented, so the panel is treated as observational,
+  and the pre-period coefficients trend. The total-spend effect is identified only up to an assumption about that
+  trend. Follow-on campaigns overlap the campaign and later windows, and the design cannot isolate the effect of the
+  first mailer.
 - **Promoted products.** For Type A campaigns promoted-product spend is measured over the coupon pool, not each
   household's 16 coupons (Section 3.2).
 - **Coupon costs.** Redemption values are estimated, and 55% of the value in the main estimation window is imputed.
-  The retailer's net coupon cost, margins, and mailing and printing costs are not observed.
+  Matching requires a coupon discount the plan's wording omits; under the literal wording the ratio is 2.0 (CI −78 to
+  81), still uninformative. The retailer's net coupon cost, margins, and mailing and printing costs are not observed.
 - **Inference.** The bootstrap takes imputed values and spend thirds as given and does not reflect shocks common to a
   campaign.
 - **Scope.** The panel θ result rests mostly on two broad campaigns. The Complete Journey households are frequent
@@ -612,9 +638,11 @@ python3 -I code/b2_estimate.py              # Section 6
 python3 -I code/b4_posthoc_placebo.py       # Section 7, post hoc
 python3 -I code/b5_posthoc_sensitivity.py   # Section 7, post hoc
 python3 -I code/b6_implementation_checks.py # implementation checks
+python3 -I code/b7_posthoc_literal_matching.py # Section 7, post hoc
+
 python3 -I code/c1_figures.py               # figures
-python3 -I code/d1_tables.py                # the 11 results tables in this README, from results/
-python3 -m pytest -q code/tests             # 20 checks
+python3 -I code/d1_tables.py                # the 12 results tables in this README, from results/
+python3 -m pytest -q code/tests             # 22 checks
 ```
 
 Seeds, windows and bootstrap draws are in [`code/config.json`](code/config.json).
@@ -624,7 +652,7 @@ The tests check:
 - the closed-form estimator: on synthetic data it equals the weighted fixed-effects regression (to 1e-8), recovers a
   known effect, and resamples a household in two stacks as one unit;
 - the Hillstrom bootstrap: seeded, with each randomization arm kept at its size;
-- the coupon valuation rule and its independence from row order;
+- the coupon valuation rule, its independence from row order, and the coupon-discount condition in matching;
 - the ratio flags, strict JSON in every results file, and complete event weeks;
 - the Hillstrom input file.
 
@@ -640,7 +668,8 @@ pandas 2.2, statsmodels 0.15, R 4.5.2 and nanoparquet 0.5.1.
 | `code/b1_build_panel.py`, `code/stacked.py`, `code/b2_estimate.py` | panel, estimator, planned estimates |
 | `code/b4_posthoc_placebo.py`, `code/b5_posthoc_sensitivity.py` | post hoc diagnostics |
 | `code/b6_implementation_checks.py` | campaign calendar, same-day campaigns, window lengths, ties in the thirds and redemption matching |
-| `code/d1_tables.py`, `results/tables.md` | the 11 results tables, generated from the results files |
+| `code/b7_posthoc_literal_matching.py` | per-dollar ratio under the plan's literal matching wording (post hoc) |
+| `code/d1_tables.py`, `results/tables.md` | the 12 results tables, generated from the results files |
 | `results/`, `logs/` | JSON/CSV outputs and run logs |
 
 ## References

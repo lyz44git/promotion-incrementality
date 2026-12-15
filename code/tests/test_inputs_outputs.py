@@ -93,6 +93,19 @@ def _strict(_):
     raise ValueError("non-standard JSON constant")
 
 
+def test_matching_requires_a_coupon_discount_unless_the_literal_wording_is_used():
+    tr, cp, cr = _valuation_fixture()
+    d = cr["redemption_date"].iloc[0]
+    cp = pd.concat([cp, pd.DataFrame({"coupon_upc": ["u4"], "campaign_id": ["c2"], "product_id": ["p1"]})])
+    cr = pd.concat([cr, pd.DataFrame({"household_id": ["h2"], "coupon_upc": ["u4"], "campaign_id": ["c2"],
+                                      "redemption_date": [d]})], ignore_index=True)
+    v = b1.value_redemptions(tr, cp, cr)[0].set_index("coupon_upc")
+    assert not v.loc["u4", "linked"]                             # h2's p1 line carries no coupon discount
+    lit = b1.value_redemptions(tr, cp, cr, positive_discount_only=False)[0].set_index("coupon_upc")
+    assert lit.loc["u4", "linked"] and lit.loc["u4", "value"] == 0.0   # the plan's literal wording: matched at $0
+    assert lit.loc["u1", "value"] == pytest.approx(v.loc["u1", "value"])  # lines with a discount are unchanged
+
+
 @pytest.mark.parametrize("name", sorted(p.name for p in (ROOT / "results").glob("*.json")))
 def test_results_files_are_strict_json(name):
     json.loads((ROOT / "results" / name).read_text(), parse_constant=_strict)

@@ -80,7 +80,7 @@ def fig2():
              "March–August 2017 in 12 stacks; controls never or not yet targeted. Week −1 is the reference.\n"
              "Campaign windows last 5–9 weeks by stack (campaign length rounded up to whole weeks): weeks 0–4 (shaded) are "
              "inside every window, weeks 5–8 mix window and later weeks\nacross stacks, and weeks 9–12 are after every window. "
-             "Band: pointwise 95% household-cluster bootstrap interval (999 draws). Targeting is not random.", fontsize=8.5, color=INK2, va="top")
+             "Band: pointwise 95% household-cluster bootstrap interval (999 draws). The targeting rule is not documented; the panel is observational.", fontsize=8.5, color=INK2, va="top")
     fig.savefig(F / "fig2_event_study.png")
     plt.close(fig)
 
@@ -123,9 +123,9 @@ def fig3():
     r1 = b2["R1_within_tercile"]["att_spend|during"]
     pl = [("R1 estimate, during campaign\n(for comparison)", r1, BLUE, "o"),
           ("Placebo, within third", b4["overall_within_tercile"][0], INK2, "o"),
-          ("Placebo, within third,\nsample active in weeks −8..−5", b4["overall_within_tercile" + sfx][0], INK2, "s"),
+          ("Placebo, within third,\npositive spend in weeks −8..−5", b4["overall_within_tercile" + sfx][0], INK2, "s"),
           ("Placebo, no split", b4["overall_by_stack"][0], INK2, "o"),
-          ("Placebo, no split,\nsample active in weeks −8..−5", b4["overall_by_stack" + sfx][0], INK2, "s")]
+          ("Placebo, no split,\npositive spend in weeks −8..−5", b4["overall_by_stack" + sfx][0], INK2, "s")]
     for i, (lab, r, col, mk) in enumerate(pl):
         yy = len(pl) - 1 - i
         ax2.errorbar(r["est"], yy, xerr=[[r["est"] - r["ci"][0]], [r["ci"][1] - r["est"]]], fmt=mk, color=col,
@@ -137,11 +137,12 @@ def fig3():
     ax2.axvline(0, color=INK2, lw=1)
     ax2.set_yticks(range(len(pl) - 1, -1, -1), [p[0] for p in pl], fontsize=8.5)
     ax2.set_ylim(-0.6, len(pl) - 0.4)
-    ax2.set_xlabel("Difference in weekly spend per household ($)")
+    ax2.set_xlabel("Difference in weekly spend per treated household ($)")
     ax2.set_title("B. Post hoc placebo (weeks −4..−1 vs −8..−5) and R1", loc="left", fontsize=10.5, color=INK)
     ax2.grid(axis="y", visible=False)
+    r4 = f"{b2['main']['att_spend_w|during']['est']:.2f}".replace("-", "−")
     fig.text(0.01, -0.06, "95% household-cluster bootstrap intervals (999 draws). Rows below the dotted line in A are post "
-             "hoc and not in the analysis plan. R4 (spend winsorized, −0.06 during) is in the robustness table, not "
+             f"hoc and not in the analysis plan. R4 (spend winsorized, {r4} during) is in the robustness table, not "
              "shown.\nB: with no campaign yet, the within-third point estimate exceeds R1's, so R1 and the by-third "
              "estimates are not given a causal reading.",
              fontsize=8.5, color=INK2, va="top")

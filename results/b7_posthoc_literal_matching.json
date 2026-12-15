@@ -1,0 +1,259 @@
+{
+  "note": "post hoc; not in the analysis plan",
+  "valuation": {
+    "current": {
+      "redemptions": 2102,
+      "linked": 1130,
+      "mean_linked_value": 1.2214867256637167,
+      "total_value": 2572.2612123330564
+    },
+    "literal": {
+      "redemptions": 2102,
+      "linked": 1839,
+      "mean_linked_value": 0.7505600870038064,
+      "total_value": 1588.9089600361306
+    }
+  },
+  "rebuild_check_max_abs_gap_current_rule": 4.440892098500626e-16,
+  "first_window_redemptions_by_treated": {
+    "current": {
+      "n": 222,
+      "matched": 104,
+      "matched_at_zero": 0,
+      "value": 274.84076835529015,
+      "imputed_value": 151.0907683552901
+    },
+    "literal": {
+      "n": 222,
+      "matched": 190,
+      "matched_at_zero": 86,
+      "value": 151.94521631571627,
+      "imputed_value": 28.195216315716284
+    }
+  },
+  "main": {
+    "current": {
+      "weekly_coupon_value_difference": {
+        "est": 0.04524188315637575,
+        "ci": [
+          0.03373358937175299,
+          0.05967443686625285
+        ]
+      },
+      "treated_mean_coupon_value_over_window": 0.2896109255587885,
+      "ratio": {
+        "est": 1.091921150383284,
+        "ci": [
+          -41.62722569325295,
+          44.15640517900305
+        ],
+        "ci_unbounded": [
+          false,
+          false
+        ],
+        "share_draws_denominator_le_0": 0.0,
+        "share_draws_not_finite": 0.0
+      }
+    },
+    "literal": {
+      "weekly_coupon_value_difference": {
+        "est": 0.024949482107808174,
+        "ci": [
+          0.01757496709008393,
+          0.03391527118421583
+        ]
+      },
+      "treated_mean_coupon_value_over_window": 0.1601108707225672,
+      "ratio": {
+        "est": 1.9800238292784265,
+        "ci": [
+          -78.2696896628403,
+          81.44258721165255
+        ],
+        "ci_unbounded": [
+          false,
+          false
+        ],
+        "share_draws_denominator_le_0": 0.0,
+        "share_draws_not_finite": 0.0
+      }
+    },
+    "weekly_spend_difference": {
+      "est": 0.04940056910161593,
+      "ci": [
+        -1.7494234152336317,
+        2.0055692676802552
+      ]
+    }
+  },
+  "tercile_1": {
+    "current": {
+      "weekly_coupon_value_difference": {
+        "est": 0.007209122203098106,
+        "ci": [
+          0.0,
+          0.01866927710843373
+        ]
+      },
+      "treated_mean_coupon_value_over_window": 0.04474956970740103,
+      "ratio": {
+        "est": 119.51780054039227,
+        "ci": [
+          null,
+          null
+        ],
+        "ci_unbounded": [
+          true,
+          true
+        ],
+        "share_draws_denominator_le_0": 0.14814814814814814,
+        "share_draws_not_finite": 0.14814814814814814
+      }
+    },
+    "literal": {
+      "weekly_coupon_value_difference": {
+        "est": 0.004897959183673469,
+        "ci": [
+          0.0,
+          0.01261595547309833
+        ]
+      },
+      "treated_mean_coupon_value_over_window": 0.02857142857142857,
+      "ratio": {
+        "est": 175.91376269799352,
+        "ci": [
+          null,
+          null
+        ],
+        "ci_unbounded": [
+          true,
+          true
+        ],
+        "share_draws_denominator_le_0": 0.14814814814814814,
+        "share_draws_not_finite": 0.14814814814814814
+      }
+    }
+  },
+  "tercile_2": {
+    "current": {
+      "weekly_coupon_value_difference": {
+        "est": 0.014657934475863674,
+        "ci": [
+          0.005032694841265585,
+          0.027655861740486575
+        ]
+      },
+      "treated_mean_coupon_value_over_window": 0.10053300247094209,
+      "ratio": {
+        "est": 552.4511604415007,
+        "ci": [
+          301.91997382072435,
+          1536.4128354345805
+        ],
+        "ci_unbounded": [
+          false,
+          false
+        ],
+        "share_draws_denominator_le_0": 0.0,
+        "share_draws_not_finite": 0.0
+      }
+    },
+    "literal": {
+      "weekly_coupon_value_difference": {
+        "est": 0.007123836717670433,
+        "ci": [
+          0.0015029761904761904,
+          0.014442705285775636
+        ]
+      },
+      "treated_mean_coupon_value_over_window": 0.0477943181635894,
+      "ratio": {
+        "est": 1136.717927683557,
+        "ci": [
+          569.0915966386675,
+          4712.167335554758
+        ],
+        "ci_unbounded": [
+          false,
+          false
+        ],
+        "share_draws_denominator_le_0": 0.0,
+        "share_draws_not_finite": 0.0
+      }
+    }
+  },
+  "tercile_3": {
+    "current": {
+      "weekly_coupon_value_difference": {
+        "est": 0.057727299136067105,
+        "ci": [
+          0.04181082574230475,
+          0.07735771745281791
+        ]
+      },
+      "treated_mean_coupon_value_over_window": 0.3677921705523036,
+      "ratio": {
+        "est": 74.825692042365,
+        "ci": [
+          14.025673523652067,
+          146.31719547035513
+        ],
+        "ci_unbounded": [
+          false,
+          false
+        ],
+        "share_draws_denominator_le_0": 0.0,
+        "share_draws_not_finite": 0.0
+      }
+    },
+    "literal": {
+      "weekly_coupon_value_difference": {
+        "est": 0.032010642698166794,
+        "ci": [
+          0.0217796150938409,
+          0.04437758503864869
+        ]
+      },
+      "treated_mean_coupon_value_over_window": 0.20513252610808091,
+      "ratio": {
+        "est": 134.93903100671614,
+        "ci": [
+          27.587760966781897,
+          274.0759588703141
+        ],
+        "ci_unbounded": [
+          false,
+          false
+        ],
+        "share_draws_denominator_le_0": 0.0,
+        "share_draws_not_finite": 0.0
+      }
+    }
+  },
+  "P2_ratio_top_minus_bottom": {
+    "current": {
+      "est": -44.69210849802727,
+      "ci": [
+        null,
+        null
+      ],
+      "ci_unbounded": [
+        true,
+        true
+      ],
+      "share_draws_not_finite": 0.14814814814814814
+    },
+    "literal": {
+      "est": -40.974731691277384,
+      "ci": [
+        null,
+        null
+      ],
+      "ci_unbounded": [
+        true,
+        true
+      ],
+      "share_draws_not_finite": 0.14814814814814814
+    }
+  }
+}

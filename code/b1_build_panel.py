@@ -38,19 +38,23 @@ def load():
     return tr, cd, ca, cp, cr
 
 
-def value_redemptions(tr, cp, cr):
+def value_redemptions(tr, cp, cr, positive_discount_only=True):
     """Value each campaign coupon redemption (plan: sum of coupon_disc + coupon_match_disc on the household's
     same-day transaction lines whose product the coupon covers); unlinked redemptions get the campaign mean linked
     value. Lines and redemptions carry unique ids, so the result does not depend on row order.
 
     Only lines with coupon_disc > 0 are matched, as in the structural checks made before the plan (s01). The plan's
-    wording does not state this condition; code/b6_implementation_checks.py counts what dropping it would change.
+    wording does not state this condition. positive_discount_only=False drops it (post hoc sensitivity, used by
+    code/b7_posthoc_literal_matching.py): every same-day line of a covered product then counts, so a redemption whose
+    covered lines carry no coupon discount is matched at $0 instead of imputed.
 
-    value        the plan's rule. A line covered by two coupons redeemed on the same day counts for both.
+    value        the plan's formula, with the coupon_disc > 0 condition above. A line covered by two coupons redeemed
+                 on the same day counts for both.
     value_split  post hoc sensitivity: such a line's discount is split equally between the redemptions it matches,
                  so linked values add up to the discounts on the matched lines."""
     tr = tr.reset_index(drop=True)
-    lines = tr.loc[tr["coupon_disc"] > 0, ["household_id", "date", "product_id", "coupon_all"]].copy()
+    keep = tr["coupon_disc"] > 0 if positive_discount_only else np.ones(len(tr), bool)
+    lines = tr.loc[keep, ["household_id", "date", "product_id", "coupon_all"]].copy()
     lines["line_id"] = lines.index
     cr = cr.reset_index(drop=True)
     cr["red_id"] = cr.index
@@ -95,7 +99,8 @@ def main():
     starts = sorted(first.dropna().unique())
 
     hh_day = tr.groupby(["household_id", "date"]).agg(trips=("basket_id", "nunique")).reset_index()
-    # redemptions per household, day and campaign: value under the plan's rule, the split rule, and the imputed part
+    # redemptions per household, day and campaign: value under the rule used (the plan's formula with the coupon_disc
+    # > 0 condition), the split rule, and the imputed part
     cr["imputed_value"] = np.where(cr["linked"], 0.0, cr["value"])
     red_day = (cr.groupby(["household_id", "redemption_date", "campaign_id"])
                  .agg(coupon_campaign=("value", "sum"), coupon_campaign_split=("value_split", "sum"),
