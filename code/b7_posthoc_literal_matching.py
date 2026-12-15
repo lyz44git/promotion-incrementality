@@ -2,15 +2,16 @@
 plan's literal matching wording.
 
 The plan values a redemption at coupon_disc + coupon_match_disc on the household's same-day lines of covered
-products. The code (b1) also requires coupon_disc > 0 on a line, as the structural checks made before the plan
-did. Without that condition, a redemption whose covered lines carry no coupon discount is matched at $0 instead of
-imputed, and the campaign means used for imputation change. This script rebuilds the campaign coupon value under
+products. The main rule in b1 also requires coupon_disc > 0. The pre-plan check used coupon_disc != 0 and
+reported no negative manufacturer coupon discounts. Without the filter, a redemption matched only to covered
+lines with zero coupon discounts enters the campaign mean at $0 in these data. This script rebuilds the value under
 the literal wording, with the same de-duplication, shared-line rule and two-level imputation, maps it onto the same
 household-stack-weeks as b1, and re-estimates the planned weekly ratio, the ratio by third of pre-window spend and
 its top - bottom difference (P2), on the same household cluster bootstrap draws (same seed and household set).
 
-Inputs: the interim tables (transactions, coupons, redemptions) through b1's load(); data/derived/panel.parquet and
-hh_stack.parquet and results/b1_stacks.csv from b1; results/b2_estimates.json from b2.
+Inputs: b1's load() reads transactions, campaign_descriptions, campaigns, coupons and coupon_redemptions in
+data/interim/. Also required are data/derived/panel.parquet, data/derived/hh_stack.parquet, results/b1_stacks.csv
+and results/b2_estimates.json.
 Checks: the current rule, rebuilt here, must reproduce b1's coupon_campaign column and b2's ratios (all treated
 households, each third, and P2). Writes results/b7_posthoc_literal_matching.json. Run from the project root after b1
 and b2:
@@ -127,7 +128,7 @@ def main():
     b2_all = json.loads((ROOT / "results" / "b2_estimates.json").read_text())
 
     def same_as_b2(mine, theirs):
-        """The current rule must reproduce b2: same point estimate and the same interval (None marks an unbounded end)."""
+        """Compare point estimates and endpoints for the published data, where null endpoints are unbounded."""
         assert abs(mine["est"] - theirs["est"]) < 1e-9, (mine, theirs)
         for x, y in zip(mine["ci"], theirs["ci"]):
             assert (x is None and y is None) or (np.isinf(x) and y is None) or abs(x - y) < 1e-9, (mine, theirs)

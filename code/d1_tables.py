@@ -128,7 +128,7 @@ def build():
         [rrow("Planned weekly formula with the main positive-discount filter (Section 3.2)", "ratio_spend_per_coupon_dollar"),
          rrow("R4: spend winsorized at the 99th percentile", "ratio_R4_winsorized"),
          rrow("R5: weekly DiD in recorded coupon discounts from all sources as denominator", "ratio_R5_all_coupon_denominator"),
-         rrow("Post hoc: totals over the campaign instead of weekly averages", "posthoc_ratio_cumulative"),
+         rrow("Post hoc: campaign totals with the main positive-discount filter", "posthoc_ratio_cumulative"),
          rrow("Post hoc: coupons of campaigns starting on the first targeting date only, weekly", "posthoc_ratio_first_campaign_coupons"),
          rrow("Post hoc: coupons of campaigns starting on the first targeting date only, totals", "posthoc_ratio_cumulative_first_campaign_coupons"),
          rrow("Post hoc: shared lines split between redemptions", "posthoc_ratio_split_valuation")])
@@ -159,10 +159,10 @@ def build():
                 + [ec(b2["P1_theta_top_minus_bottom"]), f"{num(p2['est'], 0)} {ci(p2['ci'], 0, p2['ci_unbounded'])}", "next table"])
     T["panel_by_third"] = table(
         ["Pre-window spend", "Treated households", "Pre spend ($/week)", "Weekly spend DiD, during", "Weekly spend DiD, weeks 1–4 after",
-         "Weekly spend DiD, weeks 5–8 after", "Panel θ", "Weekly sales DiD / estimated coupon-value DiD",
+         "Weekly spend DiD, weeks 5–8 after", "Panel θ", "Weekly sales DiD / weekly estimated coupon-value DiD (main rule)",
          "Starting another campaign (during, post hoc / 1–4 / 5–8)"], rows)
     T["panel_by_third_other"] = table(
-        ["Top − bottom third", "During campaign", "Weeks 1–4 after", "Weeks 5–8 after"],
+        ["Top − bottom third (weekly DiD differences in dollars, window shares in pp)", "During campaign", "Weeks 1–4 after", "Weeks 5–8 after"],
         [[n] + [ec(tb[f"{o}|{w}"], d) for w in ("during", "post1", "post2")]
          for n, o, d in [("Spend on promoted products ($)", "spend_P", 2), ("Spend on other products ($)", "spend_other", 2),
                          ("Estimated campaign coupon value ($)", "coupon_campaign", 3),
@@ -174,7 +174,7 @@ def build():
     sfx = "_sample_active_in_base_weeks"
     n = b4["n_household_stacks"]
     T["placebo"] = table(
-        ["Placebo: weeks −4..−1 against weeks −8..−5, no campaign yet", "Main sample", "Positive spend in weeks −8..−5 (thirds re-formed)"],
+        ["Post hoc placebo, weeks −4 to −1 vs. −8 to −5 (spending gaps in $ per household-week)", "Main sample", "Positive spend in weeks −8..−5 (thirds re-formed)"],
         [["Household-stacks", f"{n['main']:,}", f"{n['active_in_base_weeks']:,}"],
          ["No split", ec(b4["overall_by_stack"][0]), ec(b4["overall_by_stack" + sfx][0])],
          ["Within prior-spend third", ec(b4["overall_within_tercile"][0]), ec(b4["overall_within_tercile" + sfx][0])],
@@ -183,7 +183,7 @@ def build():
 
     lt, pr = b5["linear_pretrend_adjusted"], b5["proportional"]
     T["trend_sensitivity"] = table(
-        ["Assumption about the untreated trend", "During campaign", "Weeks 1–4 after", "Weeks 5–8 after"],
+        ["Untreated trend (spending gaps in $ per household-week)", "During campaign", "Weeks 1–4 after", "Weeks 5–8 after"],
         [["Planned: common dollar trends, total spend"] + [ec(m[f"att_spend|{w}"]) for w in ("during", "post1", "post2")],
          ["Post hoc: linear pre-trend continues, total spend"] + [ec(lt[f"spend|{w}"]) for w in ("during", "post1", "post2")],
          ["… promoted products"] + [ec(lt[f"spend_P|{w}"]) for w in ("during", "post1", "post2")],
@@ -214,7 +214,7 @@ def build():
 
     T["literal_matching"] = table(
         ["Matching rule for campaign redemptions", "Positive coupon discount required (main)",
-         "Plan's literal wording (no discount condition)"],
+         "No positive-discount filter (literal wording, post hoc)"],
         [[f"Redemptions by treated households in their first windows (of {n_window})"]
          + [f"{b7['first_window_redemptions_by_treated'][r]['matched']} matched, "
             f"{b7['first_window_redemptions_by_treated'][r]['matched_at_zero']} of them at $0" for r in rules],
@@ -222,10 +222,10 @@ def build():
          + [num(b7["main"][r]["treated_mean_coupon_value_over_window"]) for r in rules],
          ["Weekly coupon value difference-in-differences ($)"]
          + [ec(b7["main"][r]["weekly_coupon_value_difference"], 3) for r in rules],
-         ["Ratio, all treated households"]
+         ["Weekly ratio, all treated households"]
          + [f"{num(b7['main'][r]['ratio']['est'], 1)} {ci(b7['main'][r]['ratio']['ci'], 0)}" for r in rules],
-         ["Ratio by pre-window third (bottom / middle / top)"] + [thirds(r) for r in rules],
-         ["P2: ratio, top − bottom third"]
+         ["Weekly ratio by pre-window third (bottom / middle / top)"] + [thirds(r) for r in rules],
+         ["P2, weekly ratio difference (top − bottom third)"]
          + [f"{num(b7['P2_ratio_top_minus_bottom'][r]['est'], 0)} "
             f"{ci(b7['P2_ratio_top_minus_bottom'][r]['ci'], 0, b7['P2_ratio_top_minus_bottom'][r]['ci_unbounded'])}"
             for r in rules]])
@@ -235,14 +235,14 @@ def build():
 def main():
     T = build()
     note = {k: " (planned)" for k in ("randomized_main", "randomized_by_third", "randomized_by_arm")}
-    note["panel_main"] = " (planned; entries marked post hoc are not in the plan)"
+    note["panel_main"] = " (planned; coupon values use the main matching filter, which the plan does not state; entries marked post hoc are not in the plan)"
     note["panel_ratio"] = " (row labels give the plan status; R4 and R5 are planned robustness checks)"
     note["panel_robustness"] = " (planned estimates; the pre-trend p-values for R1–R4 are post hoc)"
-    note["panel_by_third"] = " (planned, except the share starting another campaign during the window, post hoc)"
+    note["panel_by_third"] = " (planned; coupon values use the main matching filter, which the plan does not state; the share starting another campaign during the window is post hoc)"
     note["panel_by_third_other"] = note["panel_by_third"]
     note["placebo"] = " (post hoc, not in the plan)"
     note["literal_matching"] = (" (post hoc, not in the plan; the main column repeats the main estimates, which use"
-                                " the discount condition)")
+                                " the positive-discount filter)")
     for k in ("trend_sensitivity", "theta_concentration"):
         note[k] = " (post hoc, not in the plan, except the first row, which repeats the planned estimate)"
     (R / "tables.md").write_text("Generated by code/d1_tables.py from results/. Labels in parentheses give the plan status.\n\n"

@@ -16,6 +16,7 @@ import a1_hillstrom as a1  # noqa: E402
 import b1_build_panel as b1  # noqa: E402
 import b2_estimate as b2  # noqa: E402
 from stacked import Stacked  # noqa: E402
+from jsonio import clean  # noqa: E402
 
 
 def _valuation_fixture():
@@ -90,6 +91,34 @@ def test_ratio_summary_flags_unbounded_intervals_and_non_finite_draws():
     assert "ci_status" not in r
     nothing = b2.ratio_summary(np.nan, np.full(5, np.nan), np.zeros(5))   # every draw is 0/0: flagged, not unbounded
     assert nothing["ci_unbounded"] == [False, False] and nothing["ci_status"].startswith("not computable")
+    assert np.isnan(nothing["ci"]).all()
+    assert clean(nothing)["ci"] == [None, None]
+    assert clean(nothing)["ci_unbounded"] == [False, False]
+    assert clean(r)["ci"] == [2.0, None] and clean(r)["ci_unbounded"] == [False, True]
+
+
+@pytest.mark.skipif(not all((ROOT / "results" / n).exists() for n in
+                           ("b2_estimates.json", "b7_posthoc_literal_matching.json")), reason="b2 or b7 not run")
+def test_saved_main_matching_ratios_and_diagnostics_agree():
+    b = json.loads((ROOT / "results" / "b2_estimates.json").read_text())
+    alt = json.loads((ROOT / "results" / "b7_posthoc_literal_matching.json").read_text())
+    window = alt["first_window_redemptions_by_treated"]
+    assert window["current"]["n"] == window["literal"]["n"]
+    for key in ("main", "tercile_1", "tercile_2", "tercile_3", "P2_ratio_top_minus_bottom"):
+        x, y = b[key], alt[key]["current"]
+        if key != "P2_ratio_top_minus_bottom":
+            x, y = x["ratio_spend_per_coupon_dollar"], y["ratio"]
+            assert x["share_draws_denominator_le_0"] == y["share_draws_denominator_le_0"]
+        assert x["est"] == pytest.approx(y["est"], abs=1e-9)
+        assert x["ci_unbounded"] == y["ci_unbounded"]
+        assert x.get("ci_status") == y.get("ci_status")
+        assert x["share_draws_not_finite"] == y["share_draws_not_finite"]
+        assert len(x["ci"]) == len(y["ci"]) == 2
+        for a, c, unbounded in zip(x["ci"], y["ci"], x["ci_unbounded"]):
+            if unbounded:
+                assert a is None and c is None
+            else:
+                assert a is not None and a == pytest.approx(c, abs=1e-9)
 
 
 def _strict(_):
@@ -137,3 +166,17 @@ def test_event_weeks_are_complete_and_unique_and_first_campaign_coupons_are_a_su
         assert (g.groupby("household_id")["k"].nunique() == H + 8).all()
     assert (p["coupon_first"] <= p["coupon_campaign"] + 1e-9).all()
     assert (p["coupon_campaign_split"] <= p["coupon_campaign"] + 1e-9).all()
+
+
+@pytest.mark.skipif(not all((ROOT / "data" / "interim" / n).exists()
+                           for n in ("transactions.parquet", "coupon_redemptions.parquet")), reason="interim data absent")
+def test_interim_facts_stated_in_section_3():
+    """Facts the README states about the converted Complete Journey tables: no missing product ids in the
+    transactions (so the 17 products outside the product table are real ids), no negative manufacturer coupon
+    discounts (so the pre-plan check's nonzero condition and the main rule's positive condition select the same
+    lines), and a redemption table with no amount field."""
+    tr = pd.read_parquet(ROOT / "data" / "interim" / "transactions.parquet", columns=["product_id", "coupon_disc"])
+    assert tr["product_id"].notna().all()
+    assert (tr["coupon_disc"] >= 0).all()
+    cr = pd.read_parquet(ROOT / "data" / "interim" / "coupon_redemptions.parquet")
+    assert list(cr.columns) == ["household_id", "coupon_upc", "campaign_id", "redemption_date"]

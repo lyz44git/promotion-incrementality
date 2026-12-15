@@ -2,7 +2,8 @@
 
 The framework (`00_framework.md`) and plan (`01_analysis_plan.md`) are unchanged since their hashes were recorded in
 `logs/plan_hash.txt` (2026-12-13 18:53:21 CST). The hash record is the author's own; it shows the files are
-unchanged, not when the analysis was run. This file lists every difference between the plan and what was done.
+unchanged, not when the analysis was run. This file lists each difference between the plan and what was done that has
+been identified, and each revision.
 
 - **Version 1**: 2026-12-13, first release.
 - **Version 2**: 2026-12-14, after an external review of version 1.
@@ -12,6 +13,7 @@ unchanged, not when the analysis was run. This file lists every difference betwe
 - **Version 2.4**: 2026-12-14, after a fifth round of two reviews (below).
 - **Version 2.5**: 2026-12-14, after a sixth review (below).
 - **Version 2.6**: 2026-12-14, after a seventh review (below).
+- **Version 2.7**: 2026-12-14, after an eighth review (below).
 
 "Before results" means the decision was taken before any treated–control comparison was seen. "After results"
 means it was taken after.
@@ -26,7 +28,7 @@ means it was taken after.
 | 4 | Part B: each redemption is valued at the sum of `coupon_disc + coupon_match_disc` on the household's same-day lines of covered products. | Implemented with a de-duplication by product, without unique line ids. With the coupon-discount condition held fixed, it gives the same values as unique ids: no redemption matches two lines of the same product. In other data it would depend on row order. Both versions match only lines with `coupon_disc > 0`, a condition the plan's wording omits, although the plan's 46% unmatched share is the share under it (see Versions 2.4 and 2.5). | Unique line and redemption ids; the result does not depend on row order (tested). | After results (v2) | Unique ids: none; mean linked value $1.22 and total value unchanged. Discount condition: without it the total falls from $2,572 to $1,589 and the weekly ratio is 2.0 (CI −78 to 81) instead of 1.1 (post hoc, version 2.5). |
 | 5 | Part B: plan's valuation rule. | A line covered by two coupons redeemed on the same day counts for both (47 lines). | Kept as the main rule. Post hoc sensitivity: the line's discount is split equally between the two coupons. | After results (v2) | Mean linked value $1.18 instead of $1.22. Both weekly ratios round to 1.1 (1.09 and 1.12). |
 | 6 | Part B: "campaign coupon dollars", i.e. coupons of any campaign in the window. | As planned. | Adds coupons of the campaigns starting on the first targeting date only (post hoc). | After results (v2) | $0.25 of the $0.29 per household comes from those campaigns. |
-| 7 | Part B: per-dollar ratio = ATT(total spend, during) / ATT(campaign coupon dollars, during), both per week. The framework says "ATT on spend in the promotion window ÷ mean promotion dollars redeemed … in that window". | Weekly ratio only. | Weekly ratio kept as planned. Adds the ratio of campaign totals (post hoc); campaigns last 5–9 weeks, so the two weight stacks differently. | After results (v2) | 1.1 (CI −42 to 44) weekly; −1.4 (CI −45 to 41) on totals. |
+| 7 | Part B: per-dollar ratio = ATT(total spend, during) / ATT(campaign coupon dollars, during), both per week. The framework says "ATT on spend in the promotion window ÷ mean promotion dollars redeemed … in that window". | Weekly ratio only. | The planned weekly formula uses the main matching filter in row 4, which the plan does not state. Adds the ratio of campaign totals (post hoc); campaigns last 5–9 weeks, so the two weight stacks differently. | After results (v2) | 1.1 (CI −42 to 44) weekly; −1.4 (CI −45 to 41) on totals. |
 | 8 | Ratio intervals: percentile. | After the first run, ratio draws with a zero denominator gave NaN. The interval was switched to order statistics, without interpolation, before version 1 was released. | Also reports the shares of draws with a non-positive denominator or a non-finite ratio, and flags unbounded interval ends. Infinite values are written as null; results files are strict JSON (tested). | v1: after the first run; v2: after results | Bottom-third and top − bottom ratios are reported as unbounded. Point estimates are unchanged. |
 | 9 | Pre-trend Wald test "for total spend"; version 1 computed it for every outcome. | Campaign coupons are zero before the campaign, so the test is degenerate; the JSON reported p = 1.0. | Marked "not computable" when the pre-period covariance is rank-deficient. | After results (v2) | None (the README showed "–"). |
 | 10 | Part B heterogeneity: "the estimands above by tercile", with top − bottom differences. | Saved: spend by third; θ, ratio and spend top − bottom. Not saved: follow-on campaign shares by third; top − bottom for promoted-product spend, other spend and coupon value. | Saved and reported (Section 6). The top − bottom difference in follow-on campaign shares, with its bootstrap interval, was still missing and was added in version 2.2. | After results (v2, v2.2) | New numbers only. |
@@ -408,8 +410,8 @@ re-run from the interim data; the interim files were not changed. Of the 33 file
 and the interim and derived parquet files), 31 are byte-identical, including every results JSON and CSV, the three
 figures and the derived panel. The other two differ in labels only: `results/tables.md` (table headings and row
 labels; every value cell is unchanged) and the console log of b2 (one label renamed). SHA-256 digests of every
-results file and log before and after are in `logs/output_hashes_v2.6.txt`. As before, this is the author's own
-check: the review bundle cannot show it.
+results file and log before and after are in `logs/output_hashes_v2.6.txt`. [Corrected in version 2.7.] As before,
+this is the author's own check: the review bundle cannot show it.
 
 **Adopted.**
 - Matching condition: the README and this log now separate the planned weekly formula, the positive-discount filter
@@ -439,35 +441,138 @@ check: the review bundle cannot show it.
   - `code/b7_posthoc_literal_matching.py`: the docstring gives the review round and the interim and derived inputs;
     the script now checks each third and P2 against b2, not only the overall ratio.
   - `code/d1_tables.py`: reads the first-window count from the results instead of typing 222, and checks that both
-    rules count the same records.
+    rules count the same records. [Corrected in version 2.7.]
   - `code/b2_estimate.py`: console label; when every draw of a ratio is undefined (0/0), `qci` returns NaN and
     `ratio_summary` adds `ci_status: "not computable"` instead of an interval that looks unbounded. No ratio in these
-    data has that case, so no output changed.
+    data has that case, so no output changed. [Corrected in version 2.7.]
 - Tests: the zero-discount test also checks u3, whose imputed value falls from 2.75 to 0 because the new $0 match
   enters its campaign's mean; the ratio test checks the all-0/0 case. There are still 22 tests. With the data present
   all pass; without the derived panel and the raw Hillstrom file, 3 are skipped, as in the reviewer's environment.
 - Card bullets: B02 puts both trend alternatives under one post hoc label and names the rejected one; B04 gives the
-  ratio under both matching rules; B05 says pooled and top minus bottom.
+  ratio under both matching rules; B05 says pooled and top minus bottom. [Corrected in version 2.7.]
 
 **Changed from the patch.**
 - The patch's abstract dropped the research question, who ran the e-mail test, and the plan sentence. The abstract
-  keeps them, shortened, and takes the patch's corrections to the table.
+  keeps them, shortened, and takes the patch's corrections to the table. [Corrected in version 2.7.]
 - First-person sentences ("We use", "We match") are impersonal, as in the rest of the README, and curly apostrophes
   are straightened.
 - The closing advice in Section 9 is a statement, not an instruction, and adds offer depth: comparing depths needs
-  depth randomized within the same population.
+  depth randomized within the same population. [Corrected in version 2.7.]
 - "Original estimates" in Section 7 and the table title is "main estimates".
 - The patch's section "Editorial follow-up to version 2.5" is replaced by this section.
 
 **Not adopted, with reasons.**
 - The six-row abstract table keeps its row labels and plan-status words; each row carries the interval and label its
-  claim rests on. The paragraph above it was shortened in version 2.5.
+  claim rests on. [Corrected in version 2.7.] The paragraph above it was shortened in version 2.5.
 - The variable table's column "Meaning (source description)" is kept. The definitions follow the source's description
-  recorded in `data/README.md`.
+  recorded in `data/README.md`. [Corrected in version 2.7.]
 - No new count of missing product ids in a0. The anti-join drops missing ids first, and the transactions have none
-  (checked for this version).
+  (checked for this version). [Corrected in version 2.7.]
 - The redemption table's columns (household, coupon code, campaign, date; no amount) were checked for this version
   but are not added to the results files; no estimate depends on them beyond what `code/b1_build_panel.py` reads.
 - Section 7 keeps the placebo first. It is the diagnostic that changes the reading of Section 6; the valuation checks
   follow.
 - The reviewer's check script is not added to the repository. Its checks overlap with b7's assertions and the tests.
+
+## Version 2.7: changes after the eighth review (2026-12-14)
+
+One reviewer checked version 2.6 at commit 83ef5d2. The reviewer re-ran the saved-file and synthetic checks of the
+previous round, ran the tests without the data (19 passed, 3 skipped), built a synthetic case in which every
+bootstrap draw of a ratio is 0/0, and supplied an edit patch. The patch applied cleanly to 83ef5d2 and was adopted,
+then corrected where noted below. Statements in the version 2.6 section that this review showed to be inaccurate are
+marked there and corrected here; the rest of that section is left as written. No estimation code, sample definition,
+seed or bootstrap setting changed.
+
+**Adopted.**
+- Four ratio quantities are kept apart throughout: the planned weekly formula (weekly sales DiD over weekly DiD in
+  estimated campaign coupon value); the positive-discount filter of the main implementation, which the plan does not
+  state (weekly ratio 1.1); the post hoc weekly estimate without the filter (2.0); and the post hoc ratio of campaign
+  totals with the filter (−1.4). Section 3.2 returns to the main rule before the $1.22 mean; Section 6 reports the
+  weekly and campaign-total main-rule ratios together before pointing to the filter sensitivity; Section 10 names the
+  filter; row 7 of the table above limits the plan's role to the formula.
+- Units and labels: the placebo and trend tables give dollars per household-week; the by-third ratio column is weekly
+  and under the main rule; the top − bottom table separates dollars from percentage points; the literal-matching
+  table labels its ratio rows weekly and its second column post hoc; the campaign-total row of the ratio table names
+  the main filter; the first-window totals in Section 6 are a post hoc description under the main rule; the Section 6
+  heading is "Sales difference per estimated coupon dollar".
+- Section 3: the variable column is "Definition used here", since the source note does not define every variable; the
+  comparison-window sentence separates the pooled product list from the window length; the 709 unmatched redemptions
+  have no manufacturer coupon discount on their covered lines (a loyalty-card discount may still apply); a link to
+  the b7 results.
+- Section 9: randomizing depth within each segment is one design for comparing offer depths, not a requirement.
+- Abstract: spending changes are compared with spending changes; the table gives selected intervals.
+- Code comments: b1 and b7 distinguish the pre-plan check (`coupon_disc != 0`) from the main filter (`coupon_disc >
+  0`); b7 lists all five interim tables that b1's `load()` reads.
+- Tests: a new test compares the saved main-rule ratios of b2 and b7 (overall, by third and P2): point estimates,
+  interval ends, unbounded flags, status and shares of non-finite draws. The all-0/0 test also checks serialization
+  (null ends, both unbounded flags false).
+- File index: b2 writes post hoc checks as well as planned estimates.
+
+**Changed from the patch.**
+- Abstract: the patch's version is kept, with the research question as one sentence, the retailer named as the source
+  of the test, the comparison group defined by the end of each comparison window, an interval for the within-third
+  placebo, one sentence summarizing the findings, and the plan sentence specific about timing ("before comparing
+  targeted and untargeted customers"). It says the revision log records each deviation, not "every".
+- Product ids: the patch wrote "distinct nonmissing product ids" and "the lookup reports 17 entries". The
+  transactions were checked for this version: no product id is missing, so the 17 products outside the product table
+  are real ids, and the README says so.
+- Redemption fields: the patch wrote "according to the author". The converted redemption table was checked for this
+  version and has four fields (household, coupon code, campaign, date) and no amount; the README states this.
+- Pre-plan check: the patch's "None were negative" now says that no transaction line has a negative manufacturer
+  coupon discount, so the pre-plan check's nonzero condition and the main rule's positive condition keep the same
+  lines.
+- These three facts are asserted by a new test that runs when the interim files are present. The patch had put the
+  product-id check inside the event-week test, which is skipped without the derived panel; the facts now have their
+  own test. There are 24 tests, of which 4 need data files (raw Hillstrom file, interim tables or derived panel).
+- Table notes in `results/tables.md` are reworded ("coupon values use the main matching filter, which the plan does
+  not state").
+- The patch's sentence "The planned comparisons use the main filter for coupon values", inserted in the Section 6
+  paragraph on the placebo, is dropped; the by-third table heading says "(main rule)".
+- "The tests cover the following items." is reverted to "The tests check:", which fits the list that follows.
+- The patch rewrote the version 2.6 section in place. This log keeps that section as written, marks the inaccurate
+  statements and corrects them below, so the record shows what each version claimed.
+- The patch's section "Editorial follow-up to version 2.6" is replaced by this section.
+
+**Corrections to the version 2.6 record.**
+- Output check: `logs/output_hashes_v2.6.txt` covers 15 results files, three figures, six console logs and nine
+  parquet files, not every log; `logs/s00_convert.log` and `logs/plan_hash.txt` were not compared. Readers with both
+  commits can check the 24 tracked files; the parquet files are not in the repository. The version 2.6 commit message
+  ("every results file, figure and parquet file unchanged") is too broad, since `results/tables.md` changed in its
+  labels. The commit history is not rewritten.
+- d1 checks that both matching rules report the same number of first-window records, not that they are the same
+  records.
+- A ratio interval whose every draw is 0/0: `qci` and `ratio_summary` flag it, but the flag does not travel further.
+  b2's P2 entry has no `ci_status`, d1 prints a null end as unbounded, and b7's comparison with b2 fails on a null
+  point estimate. No saved result is affected: in the bottom third and for P2, 851 of 999 draws are finite and the
+  others include infinite draws at both ends, so those intervals are correctly reported as unbounded, not undefined.
+  An optional patch, kept outside the repository for review, carries the status through all three and adds a
+  regression test; applied to a copy of this version and re-run, it leaves every results file, `results/tables.md`
+  and the README byte-identical. It is not applied here because it changes running code rather than text.
+- Card bullet B02 referred to the rejected trend model only as "the latter"; B04 put one post hoc label after both
+  ratios.
+- The patch of the seventh review did not drop the plan sentence: it kept a pointer to Section 4 and the revision log
+  and mentioned the minimum detectable effect, dropping only the specific timing claim.
+- The placebo row of the abstract table had no interval; it now has one.
+- The variable definitions are not all in the source note, so the column was renamed.
+- a0's count of products outside the product table does not drop missing ids first. The count is unaffected because
+  no product id is missing (now tested).
+- Section 9 had stated that comparing offer depths requires randomizing depth.
+
+**Not adopted, with reasons.**
+- The reviewer's two-paragraph summary without a table is not used in the README: the table keeps estimates,
+  intervals and plan status side by side, and the new summary sentence gives the short reading. The reviewer offered
+  that version for a spoken summary.
+- The optional fix for all-undefined intervals is not applied in this version (see above).
+
+**Re-run and output verification.** The Python pipeline, from `code/s01_verify_structure.py` to `code/d1_tables.py`,
+was re-run from the interim data, which were not changed. `logs/output_hashes_v2.7.txt` compares 42 items with
+version 2.6: every file under `results/`, `figures/` and `logs/` at 83ef5d2 (15, 3 and 9), the console output of the
+six scripts whose logs are tracked, and the nine parquet files. 41 are byte-identical. `results/tables.md` differs in
+headings and row labels only; its 217 value cells are unchanged. All 24 tests pass with the data present. The
+previous reviewer's check script passes in saved-file and synthetic mode. The framework and plan still match
+`logs/plan_hash.txt`. Equal digests show equal bytes at two points; they are not a timestamp and do not show which
+code produced a file.
+
+**Remaining limitations.** Unchanged from Section 10 of the README. The design-stage minimum detectable effect is
+still missing; the timing of the plan rests on the author's own record; the all-undefined interval case is handled
+only by the optional patch.

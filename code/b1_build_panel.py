@@ -43,8 +43,9 @@ def value_redemptions(tr, cp, cr, positive_discount_only=True):
     same-day transaction lines whose product the coupon covers); unlinked redemptions get the campaign mean linked
     value. Lines and redemptions carry unique ids, so the result does not depend on row order.
 
-    Only lines with coupon_disc > 0 are matched, as in the structural checks made before the plan (s01). The plan's
-    wording does not state this condition. positive_discount_only=False drops it (post hoc sensitivity, used by
+    The main rule requires coupon_disc > 0. The pre-plan check in s01 used coupon_disc != 0 and reported no
+    negative discounts in these data. The written plan omits the filter. Setting positive_discount_only=False
+    removes the filter (post hoc sensitivity, used by
     code/b7_posthoc_literal_matching.py): every same-day line of a covered product then counts, so a redemption whose
     covered lines carry no coupon discount is matched at $0 instead of imputed.
 
