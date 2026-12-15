@@ -4,11 +4,13 @@
 
 Do promotions raise spending, and how much of the promoted spending would have occurred anyway? This project
 reanalyzes two public datasets. In the first, a retailer randomly assigned 64,000 customers to receive an e-mail
-featuring men's merchandise, one featuring women's merchandise or no e-mail. The source describes no discount. The
-second, an observational panel, covers 2,469 grocery households. Stacked difference-in-differences (DiD) compares
-spending changes around a household's first direct-mail coupon campaign with changes over the same weeks for
-households still untargeted at the end of the comparison window. Neither design identifies the share of discount or
-coupon dollars paid on purchases customers would have made anyway.
+featuring men's merchandise, one featuring women's merchandise or no e-mail. The second, an observational panel,
+covers 2,469 grocery households. Stacked difference-in-differences (DiD) compares spending changes around a
+household's first direct-mail coupon campaign with changes over the same weeks for households still untargeted at the
+end of the comparison window. In the e-mail test, much of the e-mailed customers' two-week spending would have
+occurred without the e-mails. Neither design identifies the share of discount or coupon dollars paid on purchases
+that would have occurred anyway: the e-mail source describes no discount, and the panel's spend ratio equals that
+share only under assumptions the data cannot check.
 
 | Comparison | Estimates and selected 95% intervals |
 |---|---|
@@ -17,11 +19,12 @@ coupon dollars paid on purchases customers would have made anyway.
 | First campaign window | Planned weekly total-spend DiD +$0.05 (−1.75 to 2.01) under common dollar trends. Post hoc estimates were +$4.31 under a linear extrapolation of the pre-trend and −$1.04 under common percentage trends. A pre-period test rejected the latter assumption. |
 | Promoted products | Estimated counterfactual-to-observed spend ratio 1.01 (0.95 to 1.07), dominated by one broad campaign. |
 | Weekly placebos before targeting (post hoc) | Within prior-spend thirds, +$7.38 (4.31 to 10.30) and positive under both sample rules. Without grouping, −$2.49 and sensitive to sample choice. |
-| Weekly sales DiD per estimated coupon dollar | The plan specified the formula but omitted the positive-discount filter for matching campaign redemptions. The ratio is 1.1 (−42 to 44) with the main filter and 2.0 (−78 to 81, post hoc) without it. Both are imprecise. Profit is unidentified. |
+| Weekly sales DiD per estimated coupon dollar | The plan specified the formula but omitted the positive-discount filter for matching campaign redemptions. The ratio is 1.1 (−42 to 44) with the main filter and 2.0 (−78 to 81, post hoc) without it. Both are imprecise. Profit is not identified because margins and the retailer's coupon cost are unobserved. |
 
-E-mail assignment raised spending in the randomized test. In the grocery panel, the confidence intervals for the
-sales difference per estimated coupon dollar are wide. Comparisons within prior-spend thirds fail a placebo test
-before targeting.
+E-mail assignment raised spending in the randomized test. In the grocery panel, the sales difference per estimated
+coupon dollar is imprecise because estimated campaign coupon values are small relative to the uncertainty in the
+spending difference. Within prior-spend thirds, a post hoc placebo before targeting shows a positive gap whose point
+estimate exceeds the estimate for the campaign window, weakening a causal reading of those comparisons.
 
 The author reports writing and hashing the plan before comparing targeted and untargeted customers (Section 4). The
 design-stage calculation of the minimum detectable effect is missing. Section 6 provides a post hoc approximation.
