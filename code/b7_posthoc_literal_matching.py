@@ -1,4 +1,4 @@
-"""POST HOC (added after the fifth review, 2026-12-14; not in the analysis plan): the per-dollar ratio under the
+"""POST HOC (added after the sixth review, 2026-12-14; not in the analysis plan): the per-dollar ratio under the
 plan's literal matching wording.
 
 The plan values a redemption at coupon_disc + coupon_match_disc on the household's same-day lines of covered
@@ -9,8 +9,11 @@ the literal wording, with the same de-duplication, shared-line rule and two-leve
 household-stack-weeks as b1, and re-estimates the planned weekly ratio, the ratio by third of pre-window spend and
 its top - bottom difference (P2), on the same household cluster bootstrap draws (same seed and household set).
 
-Checks: the current rule, rebuilt here, must reproduce b1's coupon_campaign column and b2's planned ratio.
-Writes results/b7_posthoc_literal_matching.json. Run from the project root after b1 and b2:
+Inputs: the interim tables (transactions, coupons, redemptions) through b1's load(); data/derived/panel.parquet and
+hh_stack.parquet and results/b1_stacks.csv from b1; results/b2_estimates.json from b2.
+Checks: the current rule, rebuilt here, must reproduce b1's coupon_campaign column and b2's ratios (all treated
+households, each third, and P2). Writes results/b7_posthoc_literal_matching.json. Run from the project root after b1
+and b2:
 python3 -I code/b7_posthoc_literal_matching.py
 """
 import json
@@ -121,15 +124,22 @@ def main():
     att, tm, batt = fit(f["stack"].astype(str).to_numpy())
     out["main"], _ = ratios(att, tm, batt)
     out["main"]["weekly_spend_difference"] = {"est": float(att[0, 0]), "ci": [float(x) for x in ci(batt[:, 0, 0])]}
-    b2 = json.loads((ROOT / "results" / "b2_estimates.json").read_text())["main"]["ratio_spend_per_coupon_dollar"]
-    assert abs(out["main"]["current"]["ratio"]["est"] - b2["est"]) < 1e-9 and \
-        np.allclose(out["main"]["current"]["ratio"]["ci"], b2["ci"]), (out["main"]["current"]["ratio"], b2)
+    b2_all = json.loads((ROOT / "results" / "b2_estimates.json").read_text())
+
+    def same_as_b2(mine, theirs):
+        """The current rule must reproduce b2: same point estimate and the same interval (None marks an unbounded end)."""
+        assert abs(mine["est"] - theirs["est"]) < 1e-9, (mine, theirs)
+        for x, y in zip(mine["ci"], theirs["ci"]):
+            assert (x is None and y is None) or (np.isinf(x) and y is None) or abs(x - y) < 1e-9, (mine, theirs)
+
+    same_as_b2(out["main"]["current"]["ratio"], b2_all["main"]["ratio_spend_per_coupon_dollar"])
 
     cell = (f["stack"].astype(str) + "_" + f["tercile"].astype(str)).to_numpy()
     att, tm, batt = fit(cell, f["tercile"].to_numpy() - 1)
     dr = {}
     for g in range(3):
         out[f"tercile_{g + 1}"], dr[g + 1] = ratios(att, tm, batt, g)
+        same_as_b2(out[f"tercile_{g + 1}"]["current"]["ratio"], b2_all[f"tercile_{g + 1}"]["ratio_spend_per_coupon_dollar"])
     out["P2_ratio_top_minus_bottom"] = {}
     for den in ["current", "literal"]:
         with np.errstate(invalid="ignore"):
@@ -139,6 +149,9 @@ def main():
             "est": out["tercile_3"][den]["ratio"]["est"] - out["tercile_1"][den]["ratio"]["est"], "ci": [lo, hi],
             "ci_unbounded": [bool(np.isinf(lo)), bool(np.isinf(hi))],
             "share_draws_not_finite": float((~np.isfinite(d)).mean())}
+        if np.isnan(lo):
+            out["P2_ratio_top_minus_bottom"][den]["ci_status"] = "not computable: every draw is undefined (0/0)"
+    same_as_b2(out["P2_ratio_top_minus_bottom"]["current"], b2_all["P2_ratio_top_minus_bottom"])
     write_json(ROOT / "results" / "b7_posthoc_literal_matching.json", out)
     print(json.dumps({k: out[k] for k in ["valuation", "first_window_redemptions_by_treated"]}, indent=1))
     for k in ["main", "tercile_1", "tercile_2", "tercile_3"]:

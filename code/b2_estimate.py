@@ -75,9 +75,11 @@ def build_features():
 
 def qci(x):
     """Percentile CI for ratio draws: order statistics (no interpolation, so +-inf draws from a zero denominator
-    are handled); undefined (0/0) draws are dropped."""
+    are handled); undefined (0/0) draws are dropped. If every draw is undefined, both ends are NaN."""
     x = np.asarray(x, float)
     x = x[~np.isnan(x)]
+    if x.size == 0:
+        return [float("nan"), float("nan")]
     return [float(v) for v in np.percentile(x, [2.5, 97.5], method="inverted_cdf")]
 
 
@@ -86,9 +88,12 @@ def ratio_summary(est, draws, den_draws):
     infinite is written as null and flagged, and the shares of draws with a non-positive denominator and with a
     non-finite ratio are reported."""
     lo, hi = qci(draws)
-    return {"est": float(est), "ci": [lo, hi], "ci_unbounded": [bool(np.isinf(lo)), bool(np.isinf(hi))],
-            "share_draws_denominator_le_0": float((den_draws <= 0).mean()),
-            "share_draws_not_finite": float((~np.isfinite(draws)).mean())}
+    out = {"est": float(est), "ci": [lo, hi], "ci_unbounded": [bool(np.isinf(lo)), bool(np.isinf(hi))],
+           "share_draws_denominator_le_0": float((den_draws <= 0).mean()),
+           "share_draws_not_finite": float((~np.isfinite(draws)).mean())}
+    if np.isnan(lo):  # not an unbounded interval: no draw defines the ratio
+        out["ci_status"] = "not computable: every draw is undefined (0/0)"
+    return out
 
 
 def run(meta, delta, level, names, rows=None, cell="stack", groups=None):
@@ -288,7 +293,7 @@ def main():
     for k in ["posthoc_ratio_cumulative", "posthoc_ratio_first_campaign_coupons",
               "posthoc_ratio_cumulative_first_campaign_coupons", "posthoc_ratio_split_valuation"]:
         print(k, m[k])
-    print("first-campaign coupons: cum", m["att_coupon_first|cum_during"], "share redeeming",
+    print("coupons from campaigns starting on the first targeting date: cum", m["att_coupon_first|cum_during"], "share redeeming",
           round(m["treated_share_redeeming_first_campaign_during"], 3))
     for g in [1, 2, 3]:
         r = res[f"tercile_{g}"]

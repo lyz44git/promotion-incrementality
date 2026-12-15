@@ -1,6 +1,6 @@
 """Write the README tables from the saved results, so no table number is typed by hand.
 
-Run from the project root after a1, b1, b2, b4, b5: python3 -I code/d1_tables.py
+Run from the project root after a1, b1, b2, b4, b5, b7: python3 -I code/d1_tables.py
 Each table replaces the text between `<!-- table:NAME -->` and `<!-- /table:NAME -->` in README.md and is also
 written to results/tables.md.
 """
@@ -112,7 +112,7 @@ def build():
             (num(p) + mark) if p is not None else "n/a"]
 
     T["panel_main"] = table(
-        ["Outcome per household-week", "During campaign", "Weeks 1–4 after", "Weeks 5–8 after", "Pre-trend p"],
+        ["Difference-in-differences per household-week", "During campaign", "Weeks 1–4 after", "Weeks 5–8 after", "Pre-trend p"],
         [prow("Total spend ($)", "spend"), prow("Spend on promoted products ($)", "spend_P"),
          prow("Spend on other products ($)", "spend_other"), prow("Trips (baskets, count)", "trips", 3),
          prow("Estimated campaign coupon value redeemed, any campaign ($)", "coupon_campaign", 3),
@@ -124,10 +124,10 @@ def build():
         return [label, num(r["est"], 1), ci(r["ci"], 0, r["ci_unbounded"]), pct(r["share_draws_denominator_le_0"], 1)]
 
     T["panel_ratio"] = table(
-        ["Weekly sales difference-in-differences / weekly estimated-coupon-value difference-in-differences", "Estimate", "95% interval", "Draws with denominator ≤ 0"],
-        [rrow("Planned: weekly averages, campaign coupons (matching requires a coupon discount, Section 3.2)", "ratio_spend_per_coupon_dollar"),
+        ["Sales DiD / coupon-value DiD (weekly campaign estimates unless otherwise specified)", "Estimate", "95% interval", "Draws with denominator ≤ 0"],
+        [rrow("Planned weekly formula with the main positive-discount filter (Section 3.2)", "ratio_spend_per_coupon_dollar"),
          rrow("R4: spend winsorized at the 99th percentile", "ratio_R4_winsorized"),
-         rrow("R5: change in coupon discounts from any source as denominator", "ratio_R5_all_coupon_denominator"),
+         rrow("R5: weekly DiD in recorded coupon discounts from all sources as denominator", "ratio_R5_all_coupon_denominator"),
          rrow("Post hoc: totals over the campaign instead of weekly averages", "posthoc_ratio_cumulative"),
          rrow("Post hoc: coupons of campaigns starting on the first targeting date only, weekly", "posthoc_ratio_first_campaign_coupons"),
          rrow("Post hoc: coupons of campaigns starting on the first targeting date only, totals", "posthoc_ratio_cumulative_first_campaign_coupons"),
@@ -142,7 +142,7 @@ def build():
                 + [ec(m[f"att_spend_w|{w}"]) for w in ("during", "post1", "post2")]
                 + [num(es["spend_w"]["pretrend_p"]) + " (post hoc)"])
     T["panel_robustness"] = table(
-        ["Total spend ($ per week)", "During campaign", "Weeks 1–4 after", "Weeks 5–8 after", "Pre-trend p"], rows)
+        ["Total-spend DiD ($ per treated household per week)", "During campaign", "Weeks 1–4 after", "Weeks 5–8 after", "Pre-trend p"], rows)
 
     rows = []
     for g, n in [(1, "Bottom third"), (2, "Middle third"), (3, "Top third")]:
@@ -158,8 +158,8 @@ def build():
     rows.append(["Top − bottom", "", ""] + [ec(tb[f"spend|{w}"]) for w in ("during", "post1", "post2")]
                 + [ec(b2["P1_theta_top_minus_bottom"]), f"{num(p2['est'], 0)} {ci(p2['ci'], 0, p2['ci_unbounded'])}", "next table"])
     T["panel_by_third"] = table(
-        ["Pre-window spend", "Treated households", "Pre spend ($/week)", "Spend, during", "Spend, weeks 1–4 after",
-         "Spend, weeks 5–8 after", "Panel θ", "Ratio to estimated coupon value",
+        ["Pre-window spend", "Treated households", "Pre spend ($/week)", "Weekly spend DiD, during", "Weekly spend DiD, weeks 1–4 after",
+         "Weekly spend DiD, weeks 5–8 after", "Panel θ", "Weekly sales DiD / estimated coupon-value DiD",
          "Starting another campaign (during, post hoc / 1–4 / 5–8)"], rows)
     T["panel_by_third_other"] = table(
         ["Top − bottom third", "During campaign", "Weeks 1–4 after", "Weeks 5–8 after"],
@@ -204,13 +204,18 @@ def build():
     b7 = load("b7_posthoc_literal_matching.json")
     rules = ("current", "literal")
 
+    window = b7["first_window_redemptions_by_treated"]
+    if window["current"]["n"] != window["literal"]["n"]:
+        raise ValueError("Matching rules must use the same number of records.")
+    n_window = window["current"]["n"]
+
     def thirds(r):
         return " / ".join(num(b7[f"tercile_{g}"][r]["ratio"]["est"], 0) for g in (1, 2, 3))
 
     T["literal_matching"] = table(
         ["Matching rule for campaign redemptions", "Positive coupon discount required (main)",
          "Plan's literal wording (no discount condition)"],
-        [["Redemptions by treated households in their first windows (of 222)"]
+        [[f"Redemptions by treated households in their first windows (of {n_window})"]
          + [f"{b7['first_window_redemptions_by_treated'][r]['matched']} matched, "
             f"{b7['first_window_redemptions_by_treated'][r]['matched_at_zero']} of them at $0" for r in rules],
          ["Estimated coupon value per treated household over the window ($)"]
@@ -236,7 +241,7 @@ def main():
     note["panel_by_third"] = " (planned, except the share starting another campaign during the window, post hoc)"
     note["panel_by_third_other"] = note["panel_by_third"]
     note["placebo"] = " (post hoc, not in the plan)"
-    note["literal_matching"] = (" (post hoc, not in the plan; the main column repeats the planned estimates, which use"
+    note["literal_matching"] = (" (post hoc, not in the plan; the main column repeats the main estimates, which use"
                                 " the discount condition)")
     for k in ("trend_sensitivity", "theta_concentration"):
         note[k] = " (post hoc, not in the plan, except the first row, which repeats the planned estimate)"

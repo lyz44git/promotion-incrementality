@@ -11,6 +11,7 @@ unchanged, not when the analysis was run. This file lists every difference betwe
 - **Version 2.3**: 2026-12-14, after a fourth round of two reviews (below).
 - **Version 2.4**: 2026-12-14, after a fifth round of two reviews (below).
 - **Version 2.5**: 2026-12-14, after a sixth review (below).
+- **Version 2.6**: 2026-12-14, after a seventh review (below).
 
 "Before results" means the decision was taken before any treated–control comparison was seen. "After results"
 means it was taken after.
@@ -43,7 +44,7 @@ means it was taken after.
 | Trend-adjusted estimate for non-promoted products | 2 | Needed to report the composition behind the trend-adjusted total. |
 | θ by campaign type | 1 | The θ interval is narrow for a single campaign panel. |
 | θ leaving out one stack at a time | 2 | Two Type A stacks hold 98% of the treated promoted-product spend. |
-| First-campaign coupons; split valuation; campaign-total ratio | 2 | See rows 5–7 above. |
+| Coupons from campaigns starting on the first targeting date, split valuation and campaign-total ratio | 2 | See rows 5–7 above. |
 | Per-dollar ratio, by third and P2 under the plan's literal matching wording | 2.5 | A reviewer asked for the ratio under the wording the plan states; the discount condition is not in it. |
 | Composition of the planned thirds ($68 vs $43 a week in the top third); sample needed for a ratio SE of one | 1 | Explaining the placebo and the per-dollar result. |
 
@@ -322,7 +323,8 @@ Section 11's tests. Both are lists again. An empty line inside the reproduction 
 
 One reviewer checked version 2.4. Every point below was checked against the code and data. No planned estimate
 changed: `code/b2_estimate.py` was re-run after a fix to its console output and reproduces
-`results/b2_estimates.json`, `results/b2_event_study.csv` and `results/b2_by_tercile.csv` byte for byte.
+`results/b2_estimates.json`, `results/b2_event_study.csv` and `results/b2_by_tercile.csv` byte for byte (the author's
+own check; version 2.6 re-ran the whole pipeline, below).
 
 **The per-dollar ratio under the plan's literal matching wording (post hoc).** The reviewer judged the version 2.4
 disclosure incomplete: it gave the total valuation without the discount condition, not the ratio on the estimation
@@ -335,12 +337,12 @@ Results are in `results/b7_posthoc_literal_matching.json` and a new table in Sec
   coupon value per treated household falls from $0.29 to $0.16, and the weekly coupon difference from $0.045 to
   $0.025.
 - The weekly ratio is 2.0 (CI −78 to 81) instead of 1.1 (CI −42 to 44). By third it is 176, 1,137 and 135 instead of
-  120, 552 and 75. P2 is −41 instead of −45 and still unbounded.
+  120, 552 and 75. P2 is −41 instead of −45. Both intervals remain unbounded.
 - The conclusion does not change: the ratio is uninformative under either rule.
 
-The plan itself gives 46% of redemptions as unmatched, the share under the discount condition (13% without it). The
-condition was therefore part of the rule the plan describes, although its wording omits it. The README states the
-condition and the literal-wording ratio in the abstract and in Sections 3.2, 6, 7, 8 and 10.
+The plan reports 46% unmatched, consistent with the discount filter. Without the filter, 13% are unmatched. The plan
+does not explicitly specify that filter. The abstract and Sections 7 and 10 report the literal-wording ratio. Section
+3.2 describes matching, Section 6 presents the main ratio, and Section 8 compares P2 under both rules.
 
 **Code.**
 - `code/b1_build_panel.py`: `value_redemptions` takes `positive_discount_only`, which defaults to `True`, the rule
@@ -389,7 +391,83 @@ condition and the literal-wording ratio in the abstract and in Sections 3.2, 6, 
 - "Receipts" for household-campaign records is kept and defined in Section 3.2. "Assignment" would clash with random
   assignment in the e-mail test.
 - The six-row abstract table is kept; the paragraph above it was shortened instead.
-- The reviewer's ratio audit script was not run or adopted. `code/b7_posthoc_literal_matching.py` computes the same
-  quantities from the raw data.
+- The reviewer's ratio audit script was not run or adopted. `code/b7_posthoc_literal_matching.py` uses the project's
+  interim records and derived panel to estimate the sensitivity.
 - The valuation details stay in Section 3.2, next to the data they describe; the reviewer suggested moving them to
   Section 4.
+
+## Version 2.6: changes after the seventh review (2026-12-14)
+
+One reviewer checked version 2.5 and supplied an edit patch and a check script. The patch applied cleanly and was
+adopted, then corrected where noted below. The check script was read before it was run. It reads the saved files and,
+with `--synthetic`, runs b1, b2 and b7 on generated data in a temporary folder. It passed on version 2.5 before any
+change and on version 2.6 after the full re-run.
+
+**Re-run and output check.** The Python pipeline, from `code/s01_verify_structure.py` to `code/d1_tables.py`, was
+re-run from the interim data; the interim files were not changed. Of the 33 files compared (results, figures, logs,
+and the interim and derived parquet files), 31 are byte-identical, including every results JSON and CSV, the three
+figures and the derived panel. The other two differ in labels only: `results/tables.md` (table headings and row
+labels; every value cell is unchanged) and the console log of b2 (one label renamed). SHA-256 digests of every
+results file and log before and after are in `logs/output_hashes_v2.6.txt`. As before, this is the author's own
+check: the review bundle cannot show it.
+
+**Adopted.**
+- Matching condition: the README and this log now separate the planned weekly formula, the positive-discount filter
+  used in the main implementation, and the post hoc estimate without the filter. The version 2.5 sentence "The
+  condition was therefore part of the rule the plan describes" is withdrawn: the plan's 46% unmatched share is
+  consistent with the filter, but the plan does not state it. The version 2.5 list of where the README reports the
+  literal-wording ratio is corrected.
+- Weekly and cumulative estimates: the headings of the panel, robustness and by-third tables say
+  difference-in-differences; the ratio table's heading covers its weekly and campaign-total rows; R5 names its
+  denominator, recorded coupon discounts from all sources.
+- Post hoc labels: the minimum detectable effect in Section 6 is a post hoc approximation; the literal-wording ratio
+  in Section 10 is labeled post hoc; P2 in Section 8 is the weekly sales difference per estimated coupon dollar, not
+  a "return".
+- Abstract: the comparison group is households not targeted through the end of each window; the panel rows say DiD;
+  the ratio row says which matching rule gives which estimate; the closing paragraph names two main departures from
+  the plan.
+- Section 2: the firm's net gain, and marginal customers as those the offer brings to the threshold.
+- Section 3: the field table says "bought"; relative precision; baskets; campaign receipts; Type A pools; why a
+  comparison window can run past a campaign's end; money fields; unmatched redemptions in three short paragraphs; the
+  first-window figures are under the main rule.
+- Sections 5 and 9: effects are of pooled assignment, not of being sent an e-mail; the Section 9 figures ($0.09 per
+  $100 and 480 times) are under the main matching rule; the closing advice names the costs and outcomes a net return
+  needs.
+- Section 7: the bottom-third denominator is non-positive in 148 of 999 draws under both rules, with a link to the
+  intervals by third.
+- Code:
+  - `code/b7_posthoc_literal_matching.py`: the docstring gives the review round and the interim and derived inputs;
+    the script now checks each third and P2 against b2, not only the overall ratio.
+  - `code/d1_tables.py`: reads the first-window count from the results instead of typing 222, and checks that both
+    rules count the same records.
+  - `code/b2_estimate.py`: console label; when every draw of a ratio is undefined (0/0), `qci` returns NaN and
+    `ratio_summary` adds `ci_status: "not computable"` instead of an interval that looks unbounded. No ratio in these
+    data has that case, so no output changed.
+- Tests: the zero-discount test also checks u3, whose imputed value falls from 2.75 to 0 because the new $0 match
+  enters its campaign's mean; the ratio test checks the all-0/0 case. There are still 22 tests. With the data present
+  all pass; without the derived panel and the raw Hillstrom file, 3 are skipped, as in the reviewer's environment.
+- Card bullets: B02 puts both trend alternatives under one post hoc label and names the rejected one; B04 gives the
+  ratio under both matching rules; B05 says pooled and top minus bottom.
+
+**Changed from the patch.**
+- The patch's abstract dropped the research question, who ran the e-mail test, and the plan sentence. The abstract
+  keeps them, shortened, and takes the patch's corrections to the table.
+- First-person sentences ("We use", "We match") are impersonal, as in the rest of the README, and curly apostrophes
+  are straightened.
+- The closing advice in Section 9 is a statement, not an instruction, and adds offer depth: comparing depths needs
+  depth randomized within the same population.
+- "Original estimates" in Section 7 and the table title is "main estimates".
+- The patch's section "Editorial follow-up to version 2.5" is replaced by this section.
+
+**Not adopted, with reasons.**
+- The six-row abstract table keeps its row labels and plan-status words; each row carries the interval and label its
+  claim rests on. The paragraph above it was shortened in version 2.5.
+- The variable table's column "Meaning (source description)" is kept. The definitions follow the source's description
+  recorded in `data/README.md`.
+- No new count of missing product ids in a0. The anti-join drops missing ids first, and the transactions have none
+  (checked for this version).
+- The redemption table's columns (household, coupon code, campaign, date; no amount) were checked for this version
+  but are not added to the results files; no estimate depends on them beyond what `code/b1_build_panel.py` reads.
+- Section 7 keeps the placebo first. It is the diagnostic that changes the reading of Section 6; the valuation checks
+  follow.
+- The reviewer's check script is not added to the repository. Its checks overlap with b7's assertions and the tests.

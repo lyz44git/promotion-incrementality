@@ -87,6 +87,9 @@ def test_ratio_summary_flags_unbounded_intervals_and_non_finite_draws():
     assert r["ci_unbounded"] == [False, True]
     assert r["share_draws_not_finite"] == pytest.approx(0.10)
     assert r["share_draws_denominator_le_0"] == pytest.approx(0.10)
+    assert "ci_status" not in r
+    nothing = b2.ratio_summary(np.nan, np.full(5, np.nan), np.zeros(5))   # every draw is 0/0: flagged, not unbounded
+    assert nothing["ci_unbounded"] == [False, False] and nothing["ci_status"].startswith("not computable")
 
 
 def _strict(_):
@@ -104,6 +107,10 @@ def test_matching_requires_a_coupon_discount_unless_the_literal_wording_is_used(
     lit = b1.value_redemptions(tr, cp, cr, positive_discount_only=False)[0].set_index("coupon_upc")
     assert lit.loc["u4", "linked"] and lit.loc["u4", "value"] == 0.0   # the plan's literal wording: matched at $0
     assert lit.loc["u1", "value"] == pytest.approx(v.loc["u1", "value"])  # lines with a discount are unchanged
+    # u3 remains unlinked. A new zero match in c2 replaces the global fallback with a campaign mean of zero.
+    assert not v.loc["u3", "linked"] and not lit.loc["u3", "linked"]
+    assert v.loc["u3", "value"] == pytest.approx(2.75)
+    assert lit.loc["u3", "value"] == pytest.approx(0.0)
 
 
 @pytest.mark.parametrize("name", sorted(p.name for p in (ROOT / "results").glob("*.json")))
