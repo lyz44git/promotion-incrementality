@@ -158,8 +158,7 @@ def main():
                      "att_visit": sk["visit"]["diff"], "att_visit_ci": pct_ci(dr[k]["att_visit"]),
                      "theta_spend": sk["theta_spend"], "theta_spend_ci": pct_ci(dr[k]["theta_spend"]),
                      "theta_conv": sk["theta_conv"], "theta_conv_ci": pct_ci(dr[k]["theta_conv"])}
-            rows.append({"arm": name, "tercile": k, **{kk: (vv if not isinstance(vv, list) else None)
-                                                       for kk, vv in by[k].items()},
+            rows.append({"arm": name, "tercile": k, **{kk: vv for kk, vv in by[k].items() if not isinstance(vv, list)},
                          "theta_spend_lo": by[k]["theta_spend_ci"][0], "theta_spend_hi": by[k]["theta_spend_ci"][1],
                          "theta_conv_lo": by[k]["theta_conv_ci"][0], "theta_conv_hi": by[k]["theta_conv_ci"][1],
                          "att_spend_lo": by[k]["att_spend_ci"][0], "att_spend_hi": by[k]["att_spend_ci"][1],

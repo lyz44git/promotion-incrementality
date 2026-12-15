@@ -77,10 +77,10 @@ def fig2():
     axes[0].set_ylabel("Treated − control, relative to week −1")
     axes[0].text(0, axes[0].get_ylim()[1] * 0.92, " inside every stack's window", fontsize=8, color=INK2)
     fig.text(0.01, -0.07, f"The Complete Journey (84.51°), {int(st['n_treated'].sum())} households first targeted "
-             "March–August 2017 in 12 stacks; controls never or not yet targeted. Campaign windows last 5–9 weeks by stack, "
-             "rounding campaign length up to whole weeks\n(shaded: weeks 0–4, inside every stack's window), so later weeks mix campaign and post-campaign weeks across stacks. Week −1 is "
-             "the reference. Band: pointwise 95% household-cluster bootstrap interval (999 draws). Targeting is not "
-             "random.", fontsize=8.5, color=INK2, va="top")
+             "March–August 2017 in 12 stacks; controls never or not yet targeted. Week −1 is the reference.\n"
+             "Campaign windows last 5–9 weeks by stack (campaign length rounded up to whole weeks): weeks 0–4 (shaded) are "
+             "inside every window, weeks 5–8 mix window and later weeks\nacross stacks, and weeks 9–12 are after every window. "
+             "Band: pointwise 95% household-cluster bootstrap interval (999 draws). Targeting is not random.", fontsize=8.5, color=INK2, va="top")
     fig.savefig(F / "fig2_event_study.png")
     plt.close(fig)
 
@@ -88,7 +88,7 @@ def fig2():
 def fig3():
     b2, b4, b5 = load("b2_estimates.json"), load("b4_posthoc_placebo.json"), load("b5_posthoc_sensitivity.json")
     rows = [("Planned: parallel trends in dollars", b2["main"]),
-            ("R2: no follow-on campaign", b2["R2_no_followon_campaign"]),
+            ("R2: no follow-on campaign (descriptive)", b2["R2_no_followon_campaign"]),
             ("R3: never-targeted controls only", b2["R3_never_treated_controls"]),
             ("R1: within prior-spend third", b2["R1_within_tercile"])]
     vals = []

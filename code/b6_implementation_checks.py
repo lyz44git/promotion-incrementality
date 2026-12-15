@@ -1,0 +1,108 @@
+"""Implementation checks added after the fourth review (2026-12-14); not in the analysis plan, no new estimates.
+
+Writes results/b6_implementation_checks.json so the claims in docs/02_deviations.md can be verified from the
+repository:
+ 1. The full campaign calendar (27 campaigns, inclusive lengths).
+ 2. Same-day campaigns: for each usable stack, the campaigns starting on its date in the full calendar against the
+    campaigns the code uses (those received by the households first targeted that day), and the window length in
+    weeks under each set.
+ 3. Window length: whole weeks from inclusive campaign length (the code) against exclusive length (end - start).
+ 4. Ties in the spend thirds: rank(method="first") breaks ties by row order. For each usable stack, the number of
+    household-stacks whose spend value is shared across a cut point, for the main analysis (8 pre weeks) and for
+    the post hoc placebo (weeks -8..-5, both samples), and the placebo point estimates with the tie order reversed.
+Run from the project root after b1: python3 -I code/b6_implementation_checks.py
+"""
+import sys
+from pathlib import Path
+
+import numpy as np
+import pandas as pd
+
+ROOT = Path(__file__).resolve().parents[1]
+sys.path.insert(0, str(ROOT / "code"))
+from stacked import Stacked  # noqa: E402
+from jsonio import write_json  # noqa: E402
+
+I, D, RES = ROOT / "data" / "interim", ROOT / "data" / "derived", ROOT / "results"
+
+
+def thirds(x):
+    return pd.qcut(x.rank(method="first"), 3, labels=[1, 2, 3]).astype(int)
+
+
+def ties_across_cuts(df, col):
+    out = {}
+    for s, g in df.groupby("stack"):
+        t = thirds(g[col])
+        n_tied = int(sum(m.sum() for v in g[col].unique()
+                         if t[(m := (g[col] == v).to_numpy())].nunique() > 1))
+        out[int(s)] = {"n": int(len(g)), "share_zero": round(float((g[col] == 0).mean()), 3),
+                       "n_tied_across_a_cut": n_tied}
+    return out
+
+
+def placebo_within_third(a, reverse=False):
+    b = a.iloc[::-1] if reverse else a
+    b = b.assign(tercile=b.groupby("stack")["base"].transform(thirds))
+    cell = (b["stack"].astype(str) + "_" + b["tercile"].astype(str)).to_numpy()
+    m = Stacked(cell, b["treated"].to_numpy(), b["household_id"].to_numpy(),
+                (b["placebo_post"] - b["base"]).to_numpy()[:, None], b[["placebo_post"]].to_numpy())
+    return float(m.estimate()[0][0, 0])
+
+
+def main():
+    cd = pd.read_parquet(I / "campaign_descriptions.parquet")
+    for c in ["start_date", "end_date"]:
+        cd[c] = pd.to_datetime(cd[c])
+    cd["len_days_inclusive"] = (cd["end_date"] - cd["start_date"]).dt.days + 1
+    cd["campaign_id"] = cd["campaign_id"].astype(str)
+    out = {"calendar": [{"campaign_id": int(r.campaign_id), "type": r.campaign_type, "start": str(r.start_date.date()),
+                         "end": str(r.end_date.date()), "len_days_inclusive": int(r.len_days_inclusive)}
+                        for r in cd.sort_values(["start_date", "campaign_id"]).itertuples()]}
+
+    st = pd.read_csv(RES / "b1_stacks.csv")
+    st = st[st["feasible"]]
+    same_day, window = [], []
+    for r in st.itertuples():
+        used = sorted(str(r.campaigns).split(","), key=int)
+        all_s = sorted(cd.loc[cd["start_date"] == pd.Timestamp(r.start), "campaign_id"], key=int)
+        L = cd.set_index("campaign_id")["len_days_inclusive"]
+        same_day.append({"stack": int(r.stack), "start": r.start, "campaigns_used": used,
+                         "campaigns_starting_that_day": all_s, "identical": used == all_s,
+                         "D_weeks_used": int(np.ceil(L[used].max() / 7)),
+                         "D_weeks_all_same_day": int(np.ceil(L[all_s].max() / 7))})
+        incl, excl = int(L[used].max()), int(L[used].max()) - 1
+        window.append({"stack": int(r.stack), "n_treated": int(r.n_treated), "D_weeks_inclusive": int(np.ceil(incl / 7)),
+                       "D_weeks_exclusive": int(np.ceil(excl / 7))})
+    out["same_day_campaigns"] = {"all_identical": all(x["identical"] for x in same_day), "by_stack": same_day}
+    out["window_length"] = {"stacks_where_inclusive_length_adds_a_week": [w for w in window
+                                                                           if w["D_weeks_inclusive"] != w["D_weeks_exclusive"]]}
+
+    hs = pd.read_parquet(D / "hh_stack.parquet")
+    p = pd.read_parquet(D / "panel.parquet")
+    p = p[p["k"] < 0]
+    key = ["stack", "household_id"]
+    a = p[p["k"] <= -5].groupby(key).agg(base=("spend", "mean"), treated=("treated", "first"))
+    a["placebo_post"] = p[p["k"] >= -4].groupby(key)["spend"].mean()
+    a = a.reset_index()
+    act = a[a["base"] > 0]
+    out["tercile_ties"] = {
+        "main_analysis_pre8": ties_across_cuts(hs, "pre_mean_spend"),
+        "placebo_main_sample_weeks_m8_m5": ties_across_cuts(a, "base"),
+        "placebo_active_sample_weeks_m8_m5": ties_across_cuts(act, "base"),
+        "placebo_within_third_point_estimate": {
+            "main_sample": {"original_order": placebo_within_third(a), "reversed_order": placebo_within_third(a, True)},
+            "active_sample": {"original_order": placebo_within_third(act),
+                              "reversed_order": placebo_within_third(act, True)}}}
+    write_json(RES / "b6_implementation_checks.json", out)
+    tt = out["tercile_ties"]
+    print("same-day sets identical in all usable stacks:", out["same_day_campaigns"]["all_identical"])
+    print("inclusive length adds a week:", out["window_length"]["stacks_where_inclusive_length_adds_a_week"])
+    for k in ["main_analysis_pre8", "placebo_main_sample_weeks_m8_m5", "placebo_active_sample_weeks_m8_m5"]:
+        print(k, "tied across a cut:", sum(v["n_tied_across_a_cut"] for v in tt[k].values()),
+              "max share zero:", max(v["share_zero"] for v in tt[k].values()))
+    print("placebo within third:", tt["placebo_within_third_point_estimate"])
+
+
+if __name__ == "__main__":
+    main()

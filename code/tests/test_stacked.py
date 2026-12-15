@@ -92,7 +92,8 @@ def test_controls_have_no_campaign_coupons_and_balanced_windows():
     assert (per_stack == 1).all()  # every household-stack has the full window
 
 
-@pytest.mark.skipif(not (ROOT / "data" / "raw" / "hillstrom").exists(), reason="Hillstrom data not downloaded")
+@pytest.mark.skipif(not (ROOT / "data" / "raw" / "hillstrom" / "hillstrom_2008.03.20.csv").is_file(),
+                    reason="Hillstrom data not downloaded")
 def test_hillstrom_file_and_arms():
     h = pd.read_csv(ROOT / "data" / "raw" / "hillstrom" / "hillstrom_2008.03.20.csv")
     assert len(h) == 64000

@@ -8,6 +8,7 @@ unchanged, not when the analysis was run. This file lists every difference betwe
 - **Version 2**: 2026-12-14, after an external review of version 1.
 - **Version 2.1**: 2026-12-14, a text revision (below).
 - **Version 2.2**: 2026-12-14, after two further external reviews (below).
+- **Version 2.3**: 2026-12-14, after a fourth round of two reviews (below).
 
 "Before results" means the decision was taken before any treated–control comparison was seen. "After results"
 means it was taken after.
@@ -27,7 +28,7 @@ means it was taken after.
 | 9 | Pre-trend Wald test "for total spend"; version 1 computed it for every outcome. | Campaign coupons are zero before the campaign, so the test is degenerate; the JSON reported p = 1.0. | Marked "not computable" when the pre-period covariance is rank-deficient. | After results (v2) | None (the README showed "–"). |
 | 10 | Part B heterogeneity: "the estimands above by tercile", with top − bottom differences. | Saved: spend by third; θ, ratio and spend top − bottom. Not saved: follow-on campaign shares by third; top − bottom for promoted-product spend, other spend and coupon value. | Saved and reported (Section 6). The top − bottom difference in follow-on campaign shares, with its bootstrap interval, was still missing and was added in version 2.2. | After results (v2, v2.2) | New numbers only. |
 | 11 | "A design-stage minimum detectable effect … from the bootstrap SE." | Reported as power. | Labeled approximate: 2.8 × the realized bootstrap SE. This is not a design-stage calculation. | After results (v2) | Wording only ($2.77). |
-| 12 | Tables. | Typed by hand. One upper bound was mis-rounded (0.70 [0.26, 1.15]; the bound is 1.1447). Tercile cut points were rounded to $91 and $255 with exact inequality signs. | The 11 results tables in the README are generated from `results/` by `code/d1_tables.py`; the data, prediction and summary tables are written by hand. Cut points are $91.14 and $254.61. | After results (v2) | Rounding only. |
+| 12 | Tables. | Typed by hand. One upper bound was mis-rounded (0.70 [0.26, 1.15]; under version 1's bootstrap the bound was 1.1447; under the version 2 three-arm bootstrap it is 1.1543). Tercile cut points were rounded to $91 and $255 with exact inequality signs. | The 11 results tables in the README are generated from `results/` by `code/d1_tables.py`; the data, prediction and summary tables are written by hand. Cut points are $91.14 and $254.61. | After results (v2) | Rounding only. |
 | 13 | – | 6 tests. | 19 test cases (the strict-JSON check runs once per results file): valuation, three-arm bootstrap, households in two stacks, ratio flags, strict JSON, degenerate pre-trend test, complete event weeks. | v2 | – |
 
 ## Post hoc analyses (not in the plan)
@@ -36,7 +37,7 @@ means it was taken after.
 |---|---|---|
 | Within-third placebo, weeks −4..−1 against −8..−5 | 1 | The planned estimates were positive in every third while the overall estimate was near zero. |
 | Same placebo on households active in weeks −8..−5 only | 2 | The main sample requires a purchase anywhere in weeks −8..−1, which includes the placebo's outcome weeks. |
-| Linear extrapolation of the pre-period trend; common percentage trends | 1 | The pre-period coefficients fall steadily, although the joint test passes. |
+| Linear extrapolation of the pre-period trend; common percentage trends | 1 | The pre-period coefficients fall from +3.5 to 0 over the eight weeks, although the joint test passes. |
 | Trend-adjusted estimate for non-promoted products | 2 | Needed to report the composition behind the trend-adjusted total. |
 | θ by campaign type | 1 | The θ interval is narrow for a single campaign panel. |
 | θ leaving out one stack at a time | 2 | Two Type A stacks hold 98% of the treated promoted-product spend. |
@@ -52,7 +53,7 @@ The ratio-of-means version replaced it. This is recorded in `code/b5_posthoc_sen
 - **θ in the randomized test.** θ_spend is stated as a ratio of mean spend without and with an e-mail. θ_conv is the
   share of e-mailed buyers who would have bought anyway only under monotonicity: no customer is deterred by the
   e-mail. Without it, θ_conv is an upper bound on that share. The sentence that carried θ over to discount dollars
-  was removed: the e-mails had no discount.
+  was removed: the source describes no discount in the e-mails.
 - **θ in the panel.** Reported as the ratio of counterfactual to actual promoted-product spend. It can exceed one.
   The framework's reading as a share of coupon dollars is no longer used. Version 1's "at least 95% of coupon
   dollars" was removed.
@@ -114,7 +115,7 @@ against the code and data before it was changed. No planned estimate changed.
   The README now says so.
 
 **Data description corrected.**
-- Type B and C campaigns cover 18 to 825 products each; 898 is the union of campaigns 11 and 12, which start on the
+- Type B and C campaigns in the sample cover 18 to 825 products each; 898 is the union of campaigns 11 and 12, which start on the
   same day.
 - Three of the 27 campaigns started in 2016; the text no longer says all ran in 2017.
 - The retailer match is 14% of the combined coupon discount (manufacturer plus match), not of the manufacturer
@@ -154,7 +155,83 @@ without stack 11, and the pre-trend p-values other than total spend. Spelling is
 Figure 2 now describes the shaded weeks as analysis windows, and Figure 3B's axis covers both the placebo and R1.
 
 **Not changed, with reasons.**
-- Section order: Framework stays before Data because the plan, written before any data were opened, defines the
+- Section order: Framework stays before Data because the framework, written before any data were opened, defines the
   estimands first.
-- Literature review: kept at its length; it motivates the two measurement problems the results illustrate.
+- Literature review: kept at its length; it motivates the three measurement problems the results illustrate.
 - The panel θ keeps the plan's symbol θ and is called "the panel θ" where it could be confused with θ_spend.
+
+## Version 2.3: changes after the fourth review (2026-12-14)
+
+Two reviewers checked version 2.2. Every point below was verified against the code and data before it was changed.
+No estimate changed: re-running `code/a1_hillstrom.py` reproduces `results/a1_hillstrom.json` byte for byte.
+
+**Checks made verifiable.** Version 2.2 reported two implementation checks that could not be verified from the
+repository. `code/b6_implementation_checks.py` (new, no estimates) writes `results/b6_implementation_checks.json`:
+- the full campaign calendar of 27 campaigns;
+- same-day campaigns: in all 12 usable stacks, the campaigns the code uses equal all campaigns starting that day;
+- ties in the spend thirds: none across a cut point in the main analysis or in the placebo's active sample; in the
+  placebo's main sample (weeks −8..−5, where 13% to 22% of each stack has zero spend, all below the lower cut), two
+  household-stacks in stack 7 share a value across a cut. Reversing the tie order changes the within-third placebo by
+  less than $0.000001.
+
+**Implementation details not disclosed before.**
+- Window length counts both the start and end dates of a campaign. The structural checks in `s01` computed length
+  without the end date. Only stack 6 (campaign 3, 3 treated households) changes: 9 weeks instead of 8.
+- Redemption matching counts only lines with a manufacturer coupon discount (`coupon_disc > 0`). The plan says
+  "lines of covered products"; without the condition, every same-day purchase of a covered product would count,
+  whether or not a coupon was used.
+- The share of treated households starting another campaign during the campaign window is reported with the planned
+  shares for the two later windows; the plan names only the later windows.
+- The pre-trend test is planned for the main specification. Its p-values for R1–R4 apply the same test to each
+  specification.
+
+**Outputs.**
+- `results/a1_by_tercile.csv` had five empty columns (`*_ci`); the interval ends were already in the `_lo` and `_hi`
+  columns. The empty columns were dropped. The README now points to `results/a1_hillstrom.json` for the top − bottom
+  differences by e-mail, which are not in the CSV.
+- `results/a0_data_description.json` adds the share of Hillstrom customers who bought neither men's nor women's
+  merchandise (none) and the distinct product and demographic household ids (92,331 and 801).
+- `results/tables.md` now gives the plan status in each heading. R2 is labeled descriptive in the tables and Figure 3.
+  Figure 2's footnote separates weeks 0–4 (inside every window), 5–8 (mixed) and 9–12 (after every window).
+- The Hillstrom test in `code/tests/test_stacked.py` now skips unless the data file itself exists.
+- With the new results file, the strict-JSON check runs once more: 20 test cases.
+
+**Text corrected or narrowed.**
+- Abstract: shorter; the summary table has six rows; the total-spend row is labeled "during the first campaign
+  window", with the planned and post hoc assumptions separated; the placebo row reports sensitivity to the sample rule
+  without attributing a cause. The MDE exception to "every planned analysis is reported" is stated.
+- The estimated redemption value "approximates" customer savings (shared lines count twice, unmatched values are
+  imputed); it is no longer called what customers saved. "Coupon outlay" became "estimated campaign redemptions".
+- The ratio paragraph no longer compares campaigns that "lose money" with ones that "return 40 dollars"; the interval
+  includes lower sales and $40 of extra sales per estimated coupon dollar.
+- Placebo: "does not come from the sample rule ... partly does" became "the no-split placebo is sensitive to the
+  sample rule, while the within-third placebo is positive under both; neither comparison identifies why".
+- The trend-adjusted estimate extrapolates the pooled slope; +$4.89 is on products outside the initial pool, which
+  later campaigns may cover; the bootstrap holds the mean distance in weeks fixed.
+- Section 4 adds what is estimated (first targeting, including follow-on campaigns), how the panel thirds are formed,
+  and the framework's timing. The sample flow names the excluded months.
+- Section 3: receipts are defined as campaign-table records; transaction lines, baskets and product ids are defined;
+  all redemptions fall within their campaign's dates and come from included households; the unverified frozen-vegetable
+  example was removed; the Hillstrom challenge questions were removed.
+- θ_spend: equal to the ratio of the e-mailed customers' counterfactual and actual totals, not of the two arms'
+  observed totals. ATT is defined. The panel θ is described as a ratio of counterfactual to actual spend under the
+  Section 4 assumptions.
+- The Type A caveat no longer says an effect would be "diluted": the dollar difference is unchanged, θ moves toward
+  one, and substitution within the pool could offset gains. The caveat is stated once in full.
+- Break-even: the firm bears the cost, later sales are discounted, and no other costs are assumed. The heavy-buyer
+  prediction is stated as a hypothesis added to the threshold model.
+- Discussion: the e-mail result is no longer a "baseline any promotion has to beat".
+- Smaller fixes: post-minus-during is "weeks 1–4 after minus the campaign window"; dollar signs on R1 and the
+  persistence difference; two decimals in Section 7; the percentage-trend placebo has its interval (−15.6% to −4.3%);
+  R5 is the change in coupon discounts; the men's θ_spend gradient is −0.004 (CI −0.41 to 0.34), not "flat"; the
+  P-table says "the source describes no offer value"; "panel θ" and "treated households" are used throughout the panel
+  results; three measurement problems in Section 1; the 1e-8 check is on synthetic data.
+
+**Not changed, with reasons.**
+- θ_panel: one reviewer proposed renaming the panel θ. It keeps the plan's symbol, now written "panel θ" throughout
+  the panel results.
+- Figure 3A does not show R4; the robustness table reports it, and its during estimate (−0.06) is close to the main one
+  (+0.05).
+- `BULLETS_FOR_REVIEW.md` exists only in the review bundle, never in the repository; it is now also listed in
+  `.gitignore`.
+- Why 46% of redemptions do not match a purchase line: the data do not show it, so no reason is given.

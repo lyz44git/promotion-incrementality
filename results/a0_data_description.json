@@ -20,6 +20,7 @@
     "share_bought_mens": 0.551,
     "share_bought_womens": 0.55,
     "share_bought_both": 0.101,
+    "share_bought_neither": 0.0,
     "history_segment_shares": {
       "1) $0 - $100": 0.359,
       "2) $100 - $200": 0.223,
@@ -56,7 +57,9 @@
     "baskets": 155848,
     "products_bought": 68509,
     "products_in_product_table": 92331,
+    "distinct_product_ids_in_product_table": 92331,
     "households_with_demographics": 801,
+    "distinct_households_in_demographics": 801,
     "days_covered": 365,
     "sales_value_total": 4596040,
     "retail_disc_total": 791651,

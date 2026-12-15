@@ -5,8 +5,8 @@ week -8 to 0 at week -1, and the post hoc placebo in b4 finds a relative decline
  1. Multiplicative common trends: the controls' growth factor is applied to the treated baseline, so that a
     common percentage shock moves heavy and light shoppers alike.
  2. Linear extrapolation of the pre-period event-study coefficients (levels), subtracted from each window.
- 3. Inframarginal share by campaign type: Type A coupons cover 17,000-36,000 products (most of the store); Type B
-    and C coupons cover a few hundred.
+ 3. Inframarginal share by campaign type: the two Type A pools in the sample cover 17,178 and 35,616 of the
+    92,331 products in the product table; single Type B and C campaigns in the sample cover 18 to 825.
 Run from the project root after b1 and b2: python3 -I code/b5_posthoc_sensitivity.py
 """
 import json

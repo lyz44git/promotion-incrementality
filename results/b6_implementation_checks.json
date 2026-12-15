@@ -1,0 +1,564 @@
+{
+  "calendar": [
+    {
+      "campaign_id": 24,
+      "type": "Type C",
+      "start": "2016-11-14",
+      "end": "2017-01-16",
+      "len_days_inclusive": 64
+    },
+    {
+      "campaign_id": 25,
+      "type": "Type B",
+      "start": "2016-12-06",
+      "end": "2017-02-05",
+      "len_days_inclusive": 62
+    },
+    {
+      "campaign_id": 26,
+      "type": "Type B",
+      "start": "2016-12-28",
+      "end": "2017-02-19",
+      "len_days_inclusive": 54
+    },
+    {
+      "campaign_id": 27,
+      "type": "Type A",
+      "start": "2017-02-08",
+      "end": "2017-03-26",
+      "len_days_inclusive": 47
+    },
+    {
+      "campaign_id": 1,
+      "type": "Type B",
+      "start": "2017-03-03",
+      "end": "2017-04-09",
+      "len_days_inclusive": 38
+    },
+    {
+      "campaign_id": 2,
+      "type": "Type B",
+      "start": "2017-03-08",
+      "end": "2017-04-09",
+      "len_days_inclusive": 33
+    },
+    {
+      "campaign_id": 3,
+      "type": "Type C",
+      "start": "2017-03-13",
+      "end": "2017-05-08",
+      "len_days_inclusive": 57
+    },
+    {
+      "campaign_id": 4,
+      "type": "Type B",
+      "start": "2017-03-29",
+      "end": "2017-04-30",
+      "len_days_inclusive": 33
+    },
+    {
+      "campaign_id": 5,
+      "type": "Type B",
+      "start": "2017-04-03",
+      "end": "2017-05-07",
+      "len_days_inclusive": 35
+    },
+    {
+      "campaign_id": 6,
+      "type": "Type C",
+      "start": "2017-04-19",
+      "end": "2017-05-21",
+      "len_days_inclusive": 33
+    },
+    {
+      "campaign_id": 7,
+      "type": "Type B",
+      "start": "2017-04-24",
+      "end": "2017-05-28",
+      "len_days_inclusive": 35
+    },
+    {
+      "campaign_id": 8,
+      "type": "Type A",
+      "start": "2017-05-08",
+      "end": "2017-06-25",
+      "len_days_inclusive": 49
+    },
+    {
+      "campaign_id": 9,
+      "type": "Type B",
+      "start": "2017-05-31",
+      "end": "2017-07-02",
+      "len_days_inclusive": 33
+    },
+    {
+      "campaign_id": 10,
+      "type": "Type B",
+      "start": "2017-06-28",
+      "end": "2017-07-30",
+      "len_days_inclusive": 33
+    },
+    {
+      "campaign_id": 11,
+      "type": "Type B",
+      "start": "2017-07-12",
+      "end": "2017-08-27",
+      "len_days_inclusive": 47
+    },
+    {
+      "campaign_id": 12,
+      "type": "Type B",
+      "start": "2017-07-12",
+      "end": "2017-08-13",
+      "len_days_inclusive": 33
+    },
+    {
+      "campaign_id": 13,
+      "type": "Type A",
+      "start": "2017-08-08",
+      "end": "2017-09-24",
+      "len_days_inclusive": 48
+    },
+    {
+      "campaign_id": 14,
+      "type": "Type C",
+      "start": "2017-09-04",
+      "end": "2017-11-08",
+      "len_days_inclusive": 66
+    },
+    {
+      "campaign_id": 15,
+      "type": "Type C",
+      "start": "2017-09-20",
+      "end": "2018-02-28",
+      "len_days_inclusive": 162
+    },
+    {
+      "campaign_id": 16,
+      "type": "Type B",
+      "start": "2017-10-04",
+      "end": "2017-11-05",
+      "len_days_inclusive": 33
+    },
+    {
+      "campaign_id": 17,
+      "type": "Type B",
+      "start": "2017-10-18",
+      "end": "2017-11-19",
+      "len_days_inclusive": 33
+    },
+    {
+      "campaign_id": 18,
+      "type": "Type A",
+      "start": "2017-10-30",
+      "end": "2017-12-24",
+      "len_days_inclusive": 56
+    },
+    {
+      "campaign_id": 19,
+      "type": "Type B",
+      "start": "2017-11-15",
+      "end": "2017-12-17",
+      "len_days_inclusive": 33
+    },
+    {
+      "campaign_id": 20,
+      "type": "Type C",
+      "start": "2017-11-27",
+      "end": "2018-02-05",
+      "len_days_inclusive": 71
+    },
+    {
+      "campaign_id": 21,
+      "type": "Type B",
+      "start": "2017-12-06",
+      "end": "2018-01-07",
+      "len_days_inclusive": 33
+    },
+    {
+      "campaign_id": 22,
+      "type": "Type B",
+      "start": "2017-12-06",
+      "end": "2018-01-07",
+      "len_days_inclusive": 33
+    },
+    {
+      "campaign_id": 23,
+      "type": "Type B",
+      "start": "2017-12-28",
+      "end": "2018-02-04",
+      "len_days_inclusive": 39
+    }
+  ],
+  "same_day_campaigns": {
+    "all_identical": true,
+    "by_stack": [
+      {
+        "stack": 4,
+        "start": "2017-03-03",
+        "campaigns_used": [
+          "1"
+        ],
+        "campaigns_starting_that_day": [
+          "1"
+        ],
+        "identical": true,
+        "D_weeks_used": 6,
+        "D_weeks_all_same_day": 6
+      },
+      {
+        "stack": 5,
+        "start": "2017-03-08",
+        "campaigns_used": [
+          "2"
+        ],
+        "campaigns_starting_that_day": [
+          "2"
+        ],
+        "identical": true,
+        "D_weeks_used": 5,
+        "D_weeks_all_same_day": 5
+      },
+      {
+        "stack": 6,
+        "start": "2017-03-13",
+        "campaigns_used": [
+          "3"
+        ],
+        "campaigns_starting_that_day": [
+          "3"
+        ],
+        "identical": true,
+        "D_weeks_used": 9,
+        "D_weeks_all_same_day": 9
+      },
+      {
+        "stack": 7,
+        "start": "2017-03-29",
+        "campaigns_used": [
+          "4"
+        ],
+        "campaigns_starting_that_day": [
+          "4"
+        ],
+        "identical": true,
+        "D_weeks_used": 5,
+        "D_weeks_all_same_day": 5
+      },
+      {
+        "stack": 8,
+        "start": "2017-04-03",
+        "campaigns_used": [
+          "5"
+        ],
+        "campaigns_starting_that_day": [
+          "5"
+        ],
+        "identical": true,
+        "D_weeks_used": 5,
+        "D_weeks_all_same_day": 5
+      },
+      {
+        "stack": 9,
+        "start": "2017-04-19",
+        "campaigns_used": [
+          "6"
+        ],
+        "campaigns_starting_that_day": [
+          "6"
+        ],
+        "identical": true,
+        "D_weeks_used": 5,
+        "D_weeks_all_same_day": 5
+      },
+      {
+        "stack": 10,
+        "start": "2017-04-24",
+        "campaigns_used": [
+          "7"
+        ],
+        "campaigns_starting_that_day": [
+          "7"
+        ],
+        "identical": true,
+        "D_weeks_used": 5,
+        "D_weeks_all_same_day": 5
+      },
+      {
+        "stack": 11,
+        "start": "2017-05-08",
+        "campaigns_used": [
+          "8"
+        ],
+        "campaigns_starting_that_day": [
+          "8"
+        ],
+        "identical": true,
+        "D_weeks_used": 7,
+        "D_weeks_all_same_day": 7
+      },
+      {
+        "stack": 12,
+        "start": "2017-05-31",
+        "campaigns_used": [
+          "9"
+        ],
+        "campaigns_starting_that_day": [
+          "9"
+        ],
+        "identical": true,
+        "D_weeks_used": 5,
+        "D_weeks_all_same_day": 5
+      },
+      {
+        "stack": 13,
+        "start": "2017-06-28",
+        "campaigns_used": [
+          "10"
+        ],
+        "campaigns_starting_that_day": [
+          "10"
+        ],
+        "identical": true,
+        "D_weeks_used": 5,
+        "D_weeks_all_same_day": 5
+      },
+      {
+        "stack": 14,
+        "start": "2017-07-12",
+        "campaigns_used": [
+          "11",
+          "12"
+        ],
+        "campaigns_starting_that_day": [
+          "11",
+          "12"
+        ],
+        "identical": true,
+        "D_weeks_used": 7,
+        "D_weeks_all_same_day": 7
+      },
+      {
+        "stack": 15,
+        "start": "2017-08-08",
+        "campaigns_used": [
+          "13"
+        ],
+        "campaigns_starting_that_day": [
+          "13"
+        ],
+        "identical": true,
+        "D_weeks_used": 7,
+        "D_weeks_all_same_day": 7
+      }
+    ]
+  },
+  "window_length": {
+    "stacks_where_inclusive_length_adds_a_week": [
+      {
+        "stack": 6,
+        "n_treated": 3,
+        "D_weeks_inclusive": 9,
+        "D_weeks_exclusive": 8
+      }
+    ]
+  },
+  "tercile_ties": {
+    "main_analysis_pre8": {
+      "4": {
+        "n": 911,
+        "share_zero": 0.0,
+        "n_tied_across_a_cut": 0
+      },
+      "5": {
+        "n": 935,
+        "share_zero": 0.0,
+        "n_tied_across_a_cut": 0
+      },
+      "6": {
+        "n": 915,
+        "share_zero": 0.0,
+        "n_tied_across_a_cut": 0
+      },
+      "7": {
+        "n": 986,
+        "share_zero": 0.0,
+        "n_tied_across_a_cut": 0
+      },
+      "8": {
+        "n": 1036,
+        "share_zero": 0.0,
+        "n_tied_across_a_cut": 0
+      },
+      "9": {
+        "n": 940,
+        "share_zero": 0.0,
+        "n_tied_across_a_cut": 0
+      },
+      "10": {
+        "n": 1000,
+        "share_zero": 0.0,
+        "n_tied_across_a_cut": 0
+      },
+      "11": {
+        "n": 1305,
+        "share_zero": 0.0,
+        "n_tied_across_a_cut": 0
+      },
+      "12": {
+        "n": 856,
+        "share_zero": 0.0,
+        "n_tied_across_a_cut": 0
+      },
+      "13": {
+        "n": 841,
+        "share_zero": 0.0,
+        "n_tied_across_a_cut": 0
+      },
+      "14": {
+        "n": 845,
+        "share_zero": 0.0,
+        "n_tied_across_a_cut": 0
+      },
+      "15": {
+        "n": 817,
+        "share_zero": 0.0,
+        "n_tied_across_a_cut": 0
+      }
+    },
+    "placebo_main_sample_weeks_m8_m5": {
+      "4": {
+        "n": 911,
+        "share_zero": 0.184,
+        "n_tied_across_a_cut": 0
+      },
+      "5": {
+        "n": 935,
+        "share_zero": 0.197,
+        "n_tied_across_a_cut": 0
+      },
+      "6": {
+        "n": 915,
+        "share_zero": 0.189,
+        "n_tied_across_a_cut": 0
+      },
+      "7": {
+        "n": 986,
+        "share_zero": 0.193,
+        "n_tied_across_a_cut": 2
+      },
+      "8": {
+        "n": 1036,
+        "share_zero": 0.181,
+        "n_tied_across_a_cut": 0
+      },
+      "9": {
+        "n": 940,
+        "share_zero": 0.198,
+        "n_tied_across_a_cut": 0
+      },
+      "10": {
+        "n": 1000,
+        "share_zero": 0.187,
+        "n_tied_across_a_cut": 0
+      },
+      "11": {
+        "n": 1305,
+        "share_zero": 0.132,
+        "n_tied_across_a_cut": 0
+      },
+      "12": {
+        "n": 856,
+        "share_zero": 0.223,
+        "n_tied_across_a_cut": 0
+      },
+      "13": {
+        "n": 841,
+        "share_zero": 0.153,
+        "n_tied_across_a_cut": 0
+      },
+      "14": {
+        "n": 845,
+        "share_zero": 0.211,
+        "n_tied_across_a_cut": 0
+      },
+      "15": {
+        "n": 817,
+        "share_zero": 0.164,
+        "n_tied_across_a_cut": 0
+      }
+    },
+    "placebo_active_sample_weeks_m8_m5": {
+      "4": {
+        "n": 743,
+        "share_zero": 0.0,
+        "n_tied_across_a_cut": 0
+      },
+      "5": {
+        "n": 751,
+        "share_zero": 0.0,
+        "n_tied_across_a_cut": 0
+      },
+      "6": {
+        "n": 742,
+        "share_zero": 0.0,
+        "n_tied_across_a_cut": 0
+      },
+      "7": {
+        "n": 796,
+        "share_zero": 0.0,
+        "n_tied_across_a_cut": 0
+      },
+      "8": {
+        "n": 849,
+        "share_zero": 0.0,
+        "n_tied_across_a_cut": 0
+      },
+      "9": {
+        "n": 754,
+        "share_zero": 0.0,
+        "n_tied_across_a_cut": 0
+      },
+      "10": {
+        "n": 813,
+        "share_zero": 0.0,
+        "n_tied_across_a_cut": 0
+      },
+      "11": {
+        "n": 1133,
+        "share_zero": 0.0,
+        "n_tied_across_a_cut": 0
+      },
+      "12": {
+        "n": 665,
+        "share_zero": 0.0,
+        "n_tied_across_a_cut": 0
+      },
+      "13": {
+        "n": 712,
+        "share_zero": 0.0,
+        "n_tied_across_a_cut": 0
+      },
+      "14": {
+        "n": 667,
+        "share_zero": 0.0,
+        "n_tied_across_a_cut": 0
+      },
+      "15": {
+        "n": 683,
+        "share_zero": 0.0,
+        "n_tied_across_a_cut": 0
+      }
+    },
+    "placebo_within_third_point_estimate": {
+      "main_sample": {
+        "original_order": 7.382419186104642,
+        "reversed_order": 7.382419295233201
+      },
+      "active_sample": {
+        "original_order": 7.857774549451689,
+        "reversed_order": 7.857774549451684
+      }
+    }
+  }
+}
