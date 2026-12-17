@@ -17,9 +17,9 @@ share only under assumptions the data cannot check.
 | E-mail assignment, both arms pooled | Two-week spending gain per customer $0.60 (0.38 to 0.82). Control mean spend was 52% of the pooled e-mail mean (39% to 67%). |
 | Mean spending ratio (no e-mail / e-mail) by prior-year spend | Top minus bottom third 0.12 (−0.24 to 0.44). |
 | First campaign window | Planned weekly total-spend DiD +$0.05 (−1.75 to 2.01) under common dollar trends. Post hoc estimates were +$4.31 under a linear extrapolation of the pre-trend and −$1.04 under common percentage trends. A pre-period test rejected the latter assumption. |
-| Promoted products | Estimated counterfactual-to-observed spend ratio 1.01 (0.95 to 1.07), dominated by one broad campaign. |
+| Promoted products | Estimated counterfactual-to-observed spend ratio 1.01 (0.95 to 1.07), mostly from one broad campaign. |
 | Weekly placebos before targeting (post hoc) | Within prior-spend thirds, +$7.38 (4.31 to 10.30) and positive under both sample rules. Without grouping, −$2.49 and sensitive to sample choice. |
-| Weekly sales DiD per estimated coupon dollar | The plan specified the formula but omitted the positive-discount filter for matching campaign redemptions. The ratio is 1.1 (−42 to 44) with the main filter and 2.0 (−78 to 81, post hoc) without it. Both are imprecise. Profit is not identified because margins and the retailer's coupon cost are unobserved. |
+| Weekly sales DiD per estimated coupon dollar | Planned formula: 1.1 (−42 to 44) with the main positive-discount filter for matching campaign redemptions, a filter the plan did not state, and 2.0 (−78 to 81, post hoc) without it. Both are imprecise. Profit is not identified because margins and the retailer's coupon cost are unobserved. |
 
 E-mail assignment raised spending in the randomized test. In the grocery panel, the sales difference per estimated
 coupon dollar is imprecise because estimated campaign coupon values are small relative to the uncertainty in the
@@ -353,15 +353,14 @@ not tested. The planned results for each e-mail that are not shown here are in
 <a id="panel"></a>
 ## 6. Results: grocery coupon campaigns
 
-**Scale of the coupons.** In a post hoc summary of first-window totals, spending averages $329 per treated
-household. Under the main rule, estimated campaign coupon value averages $0.29 per treated household (CI 0.22 to
-0.38), about 0.09% of average spending. In a post hoc split, $0.25 of that comes from campaigns starting on the
-household's first targeting date and the rest from campaigns starting later in the window. Overall, 10% of
-treated households redeem any campaign coupon, and 9% redeem one from a campaign starting on that date (both
-post hoc). Follow-on campaigns are common: another campaign starts for a quarter of treated households within
-the first campaign window (post hoc), for 36% in the four weeks after it, and for 58% in the four weeks after
-that (new starts only). The outcomes below therefore follow households through any later campaigns, and the
-design cannot separate their effects from those of the first campaign.
+**Scale of the coupons.** In a post hoc summary of first-window totals, spending averages $329 per treated household.
+Under the main rule, estimated campaign coupon value averages $0.29 per treated household (CI 0.22 to 0.38), about
+0.09% of average spending. In a post hoc split, $0.25 of that comes from campaigns starting on the household's first
+targeting date and the rest from campaigns starting later in the window. Overall, 10% of treated households redeem
+any campaign coupon, and 9% redeem one from a campaign starting on that date (both post hoc). Follow-on campaigns are
+common: another campaign starts for a quarter of treated households within the first campaign window (post hoc), for
+36% in the four weeks after it, and for 58% in the four weeks after that (new starts only). The outcomes below
+therefore follow households through any later campaigns and measure the first campaign together with them.
 
 ![Event study](figures/fig2_event_study.png)
 
@@ -382,7 +381,7 @@ design cannot separate their effects from those of the first campaign.
 Treated households spent $52.9 a week before the campaign. The post hoc approximation to the minimum detectable
 effect on weekly spend at 80% power is $2.77, or 5% of that spend; it is 2.8 times the realized bootstrap standard
 error, not a design-stage calculation. The plan applies the pre-trend test to total spend only. Applied to trips, it
-gives p = 0.02, so the trip estimates get no causal reading.
+gives p = 0.02, so the trip estimates are read descriptively.
 
 <a id="inframarginal"></a>
 **Spend on promoted products.** During the campaign, treated households spend $10.8 a week on promoted products, and
@@ -391,9 +390,9 @@ promoted-product spend is panel θ = 1.01 (CI 0.95 to 1.07). Under parallel tren
 assumptions, the interval excludes increases larger than about 5% of the treated households' observed
 promoted-product spend. Three qualifications apply:
 - Panel θ is a ratio of spend, not a share of coupon dollars.
-- One campaign dominates the estimate. Stack 11 (campaign 8, Type A, 504 households) holds 80% of the treated
-  households' promoted-product spend, the denominator of panel θ; without it, panel θ is 0.95 (CI 0.83 to 1.10; post
-  hoc, Section 7).
+- One campaign accounts for most of the estimate. Stack 11 (campaign 8, Type A, 504 households) holds 80% of the
+  treated households' promoted-product spend, the denominator of panel θ; without it, panel θ is 0.95 (CI 0.83 to
+  1.10; post hoc, Section 7).
 - For the Type A stacks, promoted products are the whole coupon pool, not each household's 16 coupons (Section 3.2).
   If the effect falls only on the products of those 16 coupons, the dollar difference is the same, but the rest of
   the pool adds spend to the denominator, so a nonzero effect gives a panel θ closer to one; substitution within the
@@ -418,13 +417,13 @@ promoted-product spend. Three qualifications apply:
 
 With the main positive-discount filter (Section 3.2), the planned weekly formula gives 1.1 (CI −42 to 44). Keeping
 this filter and using campaign totals gives −1.4 (CI −45 to 41, post hoc). Both main-rule numerators are close to
-zero (+$0.05 a week and −$0.41 over the campaign), so giving longer campaigns more weight flips the sign. The ratio
-of the per-week estimates is too imprecise to be informative. The standard error of the spending difference is $0.99
-a week, compared with a difference of $0.045 a week in estimated campaign coupon value. The interval includes both
-lower sales and $40 in additional sales per estimated coupon dollar. For the weekly ratio, the numerator is the
-weekly sales DiD and the denominator is the weekly DiD in estimated campaign coupon value. Margins and the retailer's
-coupon cost are not observed, so profit per coupon dollar is not identified. Section 7 separately removes the filter
-from the weekly calculation (post hoc).
+zero (+$0.05 a week and −$0.41 over the campaign), so giving longer campaigns more weight flips the sign. The
+per-week ratio is imprecise because the standard error of the spending difference is $0.99 a week, compared with a
+difference of $0.045 a week in estimated campaign coupon value. The interval includes both lower sales and $40 in
+additional sales per estimated coupon dollar. For the weekly ratio, the numerator is the weekly sales DiD and the
+denominator is the weekly DiD in estimated campaign coupon value. Margins and the retailer's coupon cost are not
+observed, so profit per coupon dollar is not identified. Section 7 separately removes the filter from the weekly
+calculation (post hoc).
 
 <a id="persistence"></a>
 **Spending in the two follow-up windows.**
@@ -443,13 +442,13 @@ from the weekly calculation (post hoc).
 
 Under the main specification, the weekly total-spend difference is −$1.25 in weeks 1–4 after the campaign window and
 −$2.19 in weeks 5–8 after; weeks 1–4 after minus the campaign window is −$1.30 a week (CI −3.64 to 0.78). All three
-intervals include zero. Those windows are not clean post-campaign periods, because follow-on campaigns reach many
-treated households in them. R2 keeps the 180 treated households that start no other campaign through week 8 after the
-window; because it selects on campaigns received after the event, it is descriptive. R2, R3 (only never-targeted
-controls) and R4 (spend winsorized at the 99th percentile) all give intervals that include zero. R1 shows +$3.90 a
-week (CI 0.57 to 7.10) in weeks 1–4 after, but the post hoc placebo in Section 7 weakens a causal reading of R1. The
-data do not rule out positive persistence. The pre-trend test is planned for the main specification only; its
-p-values for R1–R4 are post hoc.
+intervals include zero. Follow-on campaigns reach many treated households in those windows, so they also capture
+later campaigns. R2 keeps the 180 treated households that start no other campaign through week 8 after the window;
+because it selects on campaigns received after the event, it is descriptive. R2, R3 (only never-targeted controls)
+and R4 (spend winsorized at the 99th percentile) all give intervals that include zero. R1 shows +$3.90 a week (CI
+0.57 to 7.10) in weeks 1–4 after, but the post hoc placebo in Section 7 weakens a causal reading of R1. The data do
+not rule out positive persistence. The pre-trend test is planned for the main specification only; its p-values for
+R1–R4 are post hoc.
 
 <a id="panel-heterogeneity"></a>
 **By pre-window spend (planned).**
@@ -485,8 +484,8 @@ a week in the top third, means over household-stacks pooled across stacks; post 
 descriptive and does not by itself explain the change in the estimate. Heavy buyers are also more often targeted
 again: the top third is 38 percentage points (CI 29 to 44) more likely than the bottom third to start another
 campaign in the four weeks after the first. The post hoc placebo in Section 7 finds a within-third difference with a
-larger point estimate before any campaign. Given the placebo, the estimates by third have no causal interpretation,
-so the panel cannot test P1 to P3 causally by prior spend. The bottom-third ratio and the top − bottom difference in
+larger point estimate before any campaign. Given the placebo, the estimates by third are read descriptively, and the
+panel does not test P1 to P3 causally by prior spend. The bottom-third ratio and the top − bottom difference in
 ratios have unbounded intervals. In 15% of draws, the bottom third's estimated coupon value difference is
 nonpositive, so neither the bottom-third ratio nor the difference in ratios is finite. The share of households
 starting another campaign during the campaign window is post hoc; the plan names only the later windows.
